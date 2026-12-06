@@ -1,0 +1,667 @@
+import 'package:flutter/material.dart';
+import '../core/app_state.dart';
+import '../widgets/common.dart';
+
+class SalesScreen extends StatefulWidget {
+  const SalesScreen({super.key, required this.state});
+  final AppState state;
+  @override
+  State<SalesScreen> createState() => _SalesScreenState();
+}
+
+class _SalesScreenState extends State<SalesScreen> {
+  String _filter = 'All';
+  @override
+  Widget build(BuildContext context) {
+    final filtered = widget.state.sales
+        .where(
+          (raw) =>
+              _filter == 'All' ||
+              (raw as Map)['status'] == _filter.toUpperCase(),
+        )
+        .toList();
+    final today = DateTime.now();
+    final todaySales = widget.state.sales.where((raw) {
+      final date = DateTime.tryParse('${(raw as Map)['createdAt']}')?.toLocal();
+      return date != null &&
+          date.year == today.year &&
+          date.month == today.month &&
+          date.day == today.day &&
+          raw['status'] == 'COMPLETED';
+    }).toList();
+    final total = todaySales.fold<double>(
+      0,
+      (sum, raw) => sum + asDouble((raw as Map)['totalAmount']),
+    );
+    return Column(
+      children: [
+        PageHeader(
+          title: 'Sales',
+          subtitle: '${todaySales.length} today · ${money(total)}',
+          action: IconButton.filled(
+            onPressed: () => _checkout(context),
+            icon: const Icon(Icons.add_rounded),
+            tooltip: 'New sale',
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+          child: Row(
+            children: ['All', 'Completed', 'Voided']
+                .map(
+                  (label) => Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: ChoiceChip(
+                      label: Text(label),
+                      selected: _filter == label,
+                      onSelected: (_) => setState(() => _filter = label),
+                      selectedColor: const Color(0xffdcefeb),
+                      checkmarkColor: green,
+                    ),
+                  ),
+                )
+                .toList(),
+          ),
+        ),
+        Expanded(
+          child: RefreshIndicator(
+            onRefresh: widget.state.refresh,
+            child: filtered.isEmpty
+                ? ListView(
+                    children: [
+                      const SizedBox(height: 70),
+                      const EmptyState(
+                        title: 'No sales yet',
+                        message:
+                            'Tap New sale when a customer is ready to check out.',
+                        icon: Icons.point_of_sale_rounded,
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 24),
+                        child: PrimaryButton(
+                          label: 'Start a sale',
+                          icon: Icons.add_rounded,
+                          onPressed: () => _checkout(context),
+                        ),
+                      ),
+                    ],
+                  )
+                : ListView.separated(
+                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 26),
+                    itemCount: filtered.length,
+                    separatorBuilder: (_, __) => const SizedBox(height: 9),
+                    itemBuilder: (context, index) {
+                      final sale = Map<String, dynamic>.from(
+                        filtered[index] as Map,
+                      );
+                      return _SaleCard(
+                        sale: sale,
+                        onVoid: () => _confirmVoid(context, sale),
+                        showVoid: widget.state.isOwner,
+                      );
+                    },
+                  ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _checkout(BuildContext context) async {
+    if (widget.state.products.isEmpty) {
+      showMessage(
+        context,
+        'Add products to your inventory before creating a sale.',
+        error: true,
+      );
+      return;
+    }
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) =>
+          _CheckoutFormSheet(state: widget.state, parentContext: context),
+    );
+  }
+
+  Future<void> _confirmVoid(
+    BuildContext context,
+    Map<String, dynamic> sale,
+  ) async {
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Void this sale?'),
+        content: Text(
+          '${sale['receiptNumber']} will be removed from profit totals and its products returned to stock.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Keep sale'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Void sale'),
+          ),
+        ],
+      ),
+    );
+    if (confirm != true || !context.mounted) return;
+    await performAction(context, widget.state, () async {
+      await widget.state.api.post('/sales/${sale['id']}/void');
+      await widget.state.refresh();
+    }, success: 'Sale voided and stock returned');
+  }
+}
+
+class _SaleCard extends StatelessWidget {
+  const _SaleCard({
+    required this.sale,
+    required this.onVoid,
+    required this.showVoid,
+  });
+  final Map<String, dynamic> sale;
+  final VoidCallback onVoid;
+  final bool showVoid;
+
+  @override
+  Widget build(BuildContext context) {
+    final voided = sale['status'] == 'VOIDED';
+    final items = sale['items'] as List? ?? [];
+    final seller = saleSellerLabel(sale);
+    final discount = asDouble(sale['discount']);
+    return SurfaceCard(
+      padding: const EdgeInsets.all(15),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 41,
+                height: 41,
+                decoration: BoxDecoration(
+                  color: voided
+                      ? const Color(0xfff1f1ef)
+                      : const Color(0xffeaf3f1),
+                  borderRadius: BorderRadius.circular(13),
+                ),
+                child: Icon(
+                  Icons.receipt_long_outlined,
+                  color: voided ? muted : green,
+                  size: 19,
+                ),
+              ),
+              const SizedBox(width: 11),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '${sale['receiptNumber']}',
+                      style: const TextStyle(
+                        color: ink,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      '${dateLabel(sale['createdAt'])}${seller != null ? ' · Sold by $seller' : ''}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(color: muted, fontSize: 11),
+                    ),
+                  ],
+                ),
+              ),
+              Text(
+                money(sale['totalAmount']),
+                style: const TextStyle(
+                  color: ink,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ],
+          ),
+          if (items.isNotEmpty) ...[
+            const Divider(height: 20, color: line),
+            ...items.map((raw) {
+              final lineItem = raw as Map;
+              final product = lineItem['product'] as Map?;
+              final name = '${product?['name'] ?? 'Item'}';
+              final qty = asNum(lineItem['quantity']);
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 5),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '$name × $qty',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: voided ? muted : ink,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      money(lineItem['lineTotal']),
+                      style: TextStyle(
+                        color: muted,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }),
+            if (discount > 0)
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Row(
+                  children: [
+                    const Expanded(
+                      child: Text(
+                        'Discount',
+                        style: TextStyle(color: muted, fontSize: 12),
+                      ),
+                    ),
+                    Text(
+                      '− ${money(discount)}',
+                      style: const TextStyle(
+                        color: muted,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+          const Divider(height: 20, color: line),
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+                decoration: BoxDecoration(
+                  color: voided
+                      ? const Color(0xfff0f1ef)
+                      : const Color(0xffe9f4ec),
+                  borderRadius: BorderRadius.circular(40),
+                ),
+                child: Text(
+                  voided
+                      ? 'VOIDED'
+                      : '${sale['paymentMethod']}'.replaceAll('_', ' '),
+                  style: TextStyle(
+                    color: voided ? muted : green,
+                    fontSize: 9,
+                    letterSpacing: .4,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+              const Spacer(),
+              if (showVoid && !voided)
+                TextButton.icon(
+                  onPressed: onVoid,
+                  icon: const Icon(Icons.undo_rounded, size: 17),
+                  label: const Text('Void'),
+                  style: TextButton.styleFrom(
+                    foregroundColor: const Color(0xffac5149),
+                    visualDensity: VisualDensity.compact,
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PriceRow extends StatelessWidget {
+  const _PriceRow({
+    required this.label,
+    required this.value,
+    this.strong = false,
+  });
+  final String label, value;
+  final bool strong;
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      Expanded(
+        child: Text(
+          label,
+          style: TextStyle(
+            color: strong ? ink : muted,
+            fontWeight: strong ? FontWeight.w700 : FontWeight.w500,
+          ),
+        ),
+      ),
+      Text(
+        value,
+        style: TextStyle(
+          color: strong ? green : ink,
+          fontWeight: FontWeight.w800,
+          fontSize: strong ? 18 : 14,
+        ),
+      ),
+    ],
+  );
+}
+
+class _CheckoutSheet extends StatelessWidget {
+  const _CheckoutSheet({required this.title, required this.child});
+  final String title;
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => SafeArea(
+    child: ConstrainedBox(
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.sizeOf(context).height * .92,
+      ),
+      child: Container(
+        decoration: const BoxDecoration(
+          color: Color(0xfff7f8f7),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+        ),
+        child: SingleChildScrollView(
+          padding: EdgeInsets.fromLTRB(
+            20,
+            15,
+            20,
+            MediaQuery.viewInsetsOf(context).bottom + 22,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Center(
+                child: Container(
+                  width: 39,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: const Color(0xffd6dcda),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 18),
+              Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 22,
+                  color: ink,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 17),
+              child,
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+class _CheckoutFormSheet extends StatefulWidget {
+  const _CheckoutFormSheet({required this.state, required this.parentContext});
+  final AppState state;
+  final BuildContext parentContext;
+  @override
+  State<_CheckoutFormSheet> createState() => _CheckoutFormSheetState();
+}
+
+class _CheckoutFormSheetState extends State<_CheckoutFormSheet> {
+  final Map<String, int> _cart = {};
+  final _discount = TextEditingController(text: '0');
+  final _productSearch = TextEditingController();
+  String _payment = 'CASH';
+
+  @override
+  void dispose() {
+    _discount.dispose();
+    _productSearch.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final available = widget.state.products
+        .where((raw) => asNum((raw as Map)['quantity']) > 0)
+        .toList();
+    final query = _productSearch.text.trim().toLowerCase();
+    final selectedProducts = available.where((raw) {
+      return _cart.containsKey('${(raw as Map)['id']}');
+    });
+    final matchingProducts = available.where((raw) {
+      final item = raw as Map;
+      return !_cart.containsKey('${item['id']}') &&
+          query.isNotEmpty &&
+          '${item['name']}'.toLowerCase().contains(query);
+    }).take(20);
+    final visibleProducts = [...selectedProducts, ...matchingProducts];
+    final subtotal = _cart.entries.fold<double>(0, (sum, entry) {
+      final product =
+          widget.state.products.firstWhere(
+                (raw) => '${(raw as Map)['id']}' == entry.key,
+              )
+              as Map;
+      return sum + asDouble(product['sellingPrice']) * entry.value;
+    });
+    final discountValue = double.tryParse(_discount.text) ?? 0;
+    return _CheckoutSheet(
+      title: 'New sale',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (available.isEmpty)
+            const EmptyState(
+              title: 'Everything is out of stock',
+              message: 'Receive stock before checking out.',
+            ),
+          if (available.isNotEmpty) ...[
+            TextField(
+              controller: _productSearch,
+              decoration: InputDecoration(
+                labelText: 'Search products',
+                hintText: 'Type a product name',
+                prefixIcon: const Icon(Icons.search_rounded),
+                suffixIcon: _productSearch.text.isEmpty
+                    ? null
+                    : IconButton(
+                        tooltip: 'Clear search',
+                        onPressed: () {
+                          _productSearch.clear();
+                          setState(() {});
+                        },
+                        icon: const Icon(Icons.close_rounded),
+                      ),
+              ),
+              onChanged: (_) => setState(() {}),
+            ),
+            const SizedBox(height: 8),
+            if (visibleProducts.isEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: Text(
+                  query.isEmpty
+                      ? 'Search by product name to add items.'
+                      : 'No matching products in stock.',
+                  style: const TextStyle(color: muted),
+                ),
+              ),
+            ...visibleProducts.map((raw) {
+              final item = raw as Map;
+              final id = '${item['id']}';
+              final count = _cart[id] ?? 0;
+              final stock = asNum(item['quantity']);
+              return Container(
+                margin: const EdgeInsets.only(bottom: 7),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 8,
+                ),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(15),
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${item['name']}',
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w600,
+                              color: ink,
+                            ),
+                          ),
+                          Text(
+                            '${money(item['sellingPrice'])} · $stock in stock',
+                            style: const TextStyle(color: muted, fontSize: 11),
+                          ),
+                        ],
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: count == 0
+                          ? null
+                          : () => setState(() {
+                              if (count == 1) {
+                                _cart.remove(id);
+                              } else {
+                                _cart[id] = count - 1;
+                              }
+                            }),
+                      icon: const Icon(Icons.remove_circle_outline_rounded),
+                    ),
+                    Text(
+                      '$count',
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    IconButton(
+                      onPressed: count >= stock
+                          ? null
+                          : () => setState(() => _cart[id] = count + 1),
+                      icon: const Icon(Icons.add_circle_rounded, color: green),
+                    ),
+                  ],
+                ),
+              );
+            }),
+          ],
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(
+                child: TextFormField(
+                  controller: _discount,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  decoration: const InputDecoration(
+                    labelText: 'Discount',
+                    prefixText: '− ',
+                  ),
+                  onChanged: (_) => setState(() {}),
+                ),
+              ),
+              const SizedBox(width: 11),
+              Expanded(
+                child: DropdownButtonFormField<String>(
+                  initialValue: _payment,
+                  decoration: const InputDecoration(labelText: 'Payment'),
+                  items: const [
+                    DropdownMenuItem(value: 'CASH', child: Text('Cash')),
+                    DropdownMenuItem(value: 'CARD', child: Text('Card')),
+                    DropdownMenuItem(
+                      value: 'MOBILE_MONEY',
+                      child: Text('Mobile money'),
+                    ),
+                    DropdownMenuItem(value: 'CREDIT', child: Text('Credit')),
+                    DropdownMenuItem(value: 'OTHER', child: Text('Other')),
+                  ],
+                  onChanged: (value) => setState(() => _payment = value!),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 18),
+          Container(
+            padding: const EdgeInsets.all(15),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Column(
+              children: [
+                _PriceRow(label: 'Subtotal', value: money(subtotal)),
+                const SizedBox(height: 8),
+                _PriceRow(
+                  label: 'Total due',
+                  value: money(
+                    (subtotal - discountValue).clamp(0, double.infinity),
+                  ),
+                  strong: true,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          PrimaryButton(
+            label: 'Complete sale',
+            icon: Icons.check_rounded,
+            onPressed:
+                _cart.isEmpty || discountValue < 0 || discountValue > subtotal
+                ? null
+                : () async {
+                    final items = _cart.entries
+                        .map(
+                          (entry) => {
+                            'productId': entry.key,
+                            'quantity': entry.value,
+                          },
+                        )
+                        .toList();
+                    final paymentMethod = _payment;
+                    FocusScope.of(context).unfocus();
+                    Navigator.pop(context);
+                    await performAction(
+                      widget.parentContext,
+                      widget.state,
+                      () async {
+                        await widget.state.api.post('/sales', {
+                          'items': items,
+                          'discount': discountValue,
+                          'paymentMethod': paymentMethod,
+                        });
+                        await widget.state.refresh();
+                      },
+                      success: 'Sale completed',
+                    );
+                  },
+          ),
+        ],
+      ),
+    );
+  }
+}
