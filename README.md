@@ -1,6 +1,6 @@
-# Stockroom mobile app
+# Koo mobile app
 
-Flutter app for the Shop Inventory API. The app includes owner sign-in, a daily overview, product search and editing, stock adjustments and history, checkout, purchase receiving, expenses, and category management.
+Flutter app for the Koo API. The app includes owner sign-in, a daily overview, product search and editing, stock adjustments and history, checkout, purchase receiving, expenses, and category management.
 
 ## Connect to the backend
 

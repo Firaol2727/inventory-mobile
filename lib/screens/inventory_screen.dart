@@ -1,4 +1,8 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+import '../core/api_client.dart';
+import '../widgets/product_photo.dart';
 import '../core/app_state.dart';
 import '../widgets/common.dart';
 
@@ -33,17 +37,21 @@ class _InventoryScreenState extends State<InventoryScreen> {
       final item = raw as Map;
       return asNum(item['quantity']) <= asNum(item['reorderLevel']);
     }).length;
+    final isOwner = widget.state.isOwner;
     return Column(
       children: [
         PageHeader(
-          title: 'Inventory',
+          title: isOwner ? 'Inventory' : 'Stock',
           subtitle:
               '${widget.state.products.length} products · $lowCount need attention',
-          action: IconButton.filledTonal(
-            onPressed: () => _showProductForm(context),
-            icon: const Icon(Icons.add_rounded),
-            tooltip: 'Add product',
-          ),
+          // Sales staff can look up stock but only the owner changes it.
+          action: isOwner
+              ? IconButton.filledTonal(
+                  onPressed: () => _showProductForm(context),
+                  icon: const Icon(Icons.add_rounded),
+                  tooltip: 'Add product',
+                )
+              : null,
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 14),
@@ -82,9 +90,11 @@ class _InventoryScreenState extends State<InventoryScreen> {
                         title: _search.text.isEmpty
                             ? 'No products yet'
                             : 'Nothing found',
-                        message: _search.text.isEmpty
+                        message: _search.text.isNotEmpty
+                            ? 'Try another name or SKU.'
+                            : isOwner
                             ? 'Add your products to start keeping track.'
-                            : 'Try another name or SKU.',
+                            : 'The shop owner has not added products yet.',
                         icon: Icons.inventory_2_outlined,
                       ),
                     ],
@@ -94,6 +104,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                     itemCount: filtered.length,
                     separatorBuilder: (_, __) => const SizedBox(height: 9),
                     itemBuilder: (context, index) => _ProductTile(
+                      api: widget.state.api,
                       product: Map<String, dynamic>.from(
                         filtered[index] as Map,
                       ),
@@ -141,6 +152,17 @@ class _InventoryScreenState extends State<InventoryScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (product['imageFile'] != null) ...[
+              Center(
+                child: ProductPhoto(
+                  api: widget.state.api,
+                  product: product,
+                  size: 180,
+                  radius: 20,
+                ),
+              ),
+              const SizedBox(height: 14),
+            ],
             SurfaceCard(
               padding: const EdgeInsets.all(16),
               child: Row(
@@ -159,13 +181,22 @@ class _InventoryScreenState extends State<InventoryScreen> {
                       icon: Icons.sell_outlined,
                     ),
                   ),
-                  Expanded(
-                    child: _DetailStat(
-                      label: 'Cost',
-                      value: money(product['costPrice']),
-                      icon: Icons.payments_outlined,
+                  if (widget.state.isOwner)
+                    Expanded(
+                      child: _DetailStat(
+                        label: 'Cost',
+                        value: money(product['costPrice']),
+                        icon: Icons.payments_outlined,
+                      ),
+                    )
+                  else
+                    Expanded(
+                      child: _DetailStat(
+                        label: 'Reorder at',
+                        value: '${product['reorderLevel'] ?? 0}',
+                        icon: Icons.notifications_none_rounded,
+                      ),
                     ),
-                  ),
                 ],
               ),
             ),
@@ -174,54 +205,65 @@ class _InventoryScreenState extends State<InventoryScreen> {
               'Category · ${(product['category'] as Map?)?['name'] ?? 'Uncategorised'}',
               style: const TextStyle(color: muted),
             ),
-            const SizedBox(height: 17),
-            Row(
-              children: [
-                Expanded(
-                  child: PrimaryButton(
-                    label: 'Edit product',
-                    icon: Icons.edit_outlined,
-                    onPressed: () {
-                      Navigator.pop(sheetContext);
-                      _showEditProduct(context, product);
-                    },
+            if (!widget.state.isOwner) ...[
+              const SizedBox(height: 12),
+              Text(
+                asNum(product['quantity']) <= asNum(product['reorderLevel'])
+                    ? 'Running low. Let the shop owner know so it can be restocked.'
+                    : 'In stock.',
+                style: const TextStyle(color: muted, fontSize: 13),
+              ),
+            ],
+            if (widget.state.isOwner) ...[
+              const SizedBox(height: 17),
+              Row(
+                children: [
+                  Expanded(
+                    child: PrimaryButton(
+                      label: 'Edit product',
+                      icon: Icons.edit_outlined,
+                      onPressed: () {
+                        Navigator.pop(sheetContext);
+                        _showEditProduct(context, product);
+                      },
+                    ),
                   ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: PrimaryButton(
-                    label: 'Adjust stock',
-                    icon: Icons.tune_rounded,
-                    onPressed: () {
-                      Navigator.pop(sheetContext);
-                      _showAdjustment(context, product);
-                    },
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: PrimaryButton(
+                      label: 'Adjust stock',
+                      icon: Icons.tune_rounded,
+                      onPressed: () {
+                        Navigator.pop(sheetContext);
+                        _showAdjustment(context, product);
+                      },
+                    ),
                   ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            TextButton.icon(
-              onPressed: () async {
-                try {
-                  final rows =
-                      await widget.state.api.get(
-                            '/products/${product['id']}/movements',
-                          )
-                          as List;
-                  if (context.mounted) {
-                    Navigator.pop(sheetContext);
-                    _showMovements(context, product, rows);
+                ],
+              ),
+              const SizedBox(height: 8),
+              TextButton.icon(
+                onPressed: () async {
+                  try {
+                    final rows =
+                        await widget.state.api.get(
+                              '/products/${product['id']}/movements',
+                            )
+                            as List;
+                    if (context.mounted) {
+                      Navigator.pop(sheetContext);
+                      _showMovements(context, product, rows);
+                    }
+                  } catch (e) {
+                    if (context.mounted) {
+                      showMessage(context, e.toString(), error: true);
+                    }
                   }
-                } catch (e) {
-                  if (context.mounted) {
-                    showMessage(context, e.toString(), error: true);
-                  }
-                }
-              },
-              icon: const Icon(Icons.history_rounded),
-              label: const Text('View stock history'),
-            ),
+                },
+                icon: const Icon(Icons.history_rounded),
+                label: const Text('View stock history'),
+              ),
+            ],
           ],
         ),
       ),
@@ -323,7 +365,12 @@ class _InventoryScreenState extends State<InventoryScreen> {
 }
 
 class _ProductTile extends StatelessWidget {
-  const _ProductTile({required this.product, required this.onTap});
+  const _ProductTile({
+    required this.api,
+    required this.product,
+    required this.onTap,
+  });
+  final ApiClient api;
   final Map<String, dynamic> product;
   final VoidCallback onTap;
   @override
@@ -338,15 +385,7 @@ class _ProductTile extends StatelessWidget {
         padding: const EdgeInsets.all(14),
         child: Row(
           children: [
-            Container(
-              width: 46,
-              height: 46,
-              decoration: BoxDecoration(
-                color: const Color(0xffeaf3f1),
-                borderRadius: BorderRadius.circular(15),
-              ),
-              child: const Icon(Icons.inventory_2_outlined, color: green),
-            ),
+            ProductPhoto(api: api, product: product),
             const SizedBox(width: 13),
             Expanded(
               child: Column(
@@ -549,8 +588,106 @@ class _ProductFormSheetState extends State<_ProductFormSheet> {
   late final TextEditingController _opening;
   late final TextEditingController _reorder;
   late String _categoryId;
+  File? _photo; // newly picked photo, already resized/compressed by the picker
+  bool _removePhoto = false;
 
   bool get _isEdit => widget.product != null;
+  bool get _hasExistingPhoto =>
+      !_removePhoto && widget.product?['imageFile'] != null;
+
+  Future<void> _pickPhoto(ImageSource source) async {
+    try {
+      // Shrink on the phone first to save mobile data; the server re-compresses to WebP.
+      final picked = await ImagePicker().pickImage(
+        source: source,
+        maxWidth: 1280,
+        maxHeight: 1280,
+        imageQuality: 75,
+      );
+      if (picked != null && mounted) {
+        setState(() {
+          _photo = File(picked.path);
+          _removePhoto = false;
+        });
+      }
+    } catch (error) {
+      if (mounted) {
+        final where = source == ImageSource.camera ? 'camera' : 'photo library';
+        showMessage(context, 'Could not open the $where: $error', error: true);
+      }
+    }
+  }
+
+  Widget _photoPicker() {
+    const size = 72.0;
+    final Widget preview = _photo != null
+        ? ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: Image.file(
+              _photo!,
+              width: size,
+              height: size,
+              fit: BoxFit.cover,
+            ),
+          )
+        : _hasExistingPhoto
+        ? ProductPhoto(
+            api: widget.state.api,
+            product: widget.product!,
+            size: size,
+            radius: 16,
+          )
+        : Container(
+            width: size,
+            height: size,
+            decoration: BoxDecoration(
+              color: const Color(0xffeaf3f1),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: const Icon(Icons.add_a_photo_outlined, color: green),
+          );
+    final hasPhoto = _photo != null || _hasExistingPhoto;
+    return Row(
+      children: [
+        preview,
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Photo (optional)',
+                style: TextStyle(color: ink, fontWeight: FontWeight.w600),
+              ),
+              Wrap(
+                spacing: 4,
+                children: [
+                  TextButton.icon(
+                    onPressed: () => _pickPhoto(ImageSource.camera),
+                    icon: const Icon(Icons.photo_camera_outlined, size: 18),
+                    label: const Text('Camera'),
+                  ),
+                  TextButton.icon(
+                    onPressed: () => _pickPhoto(ImageSource.gallery),
+                    icon: const Icon(Icons.photo_library_outlined, size: 18),
+                    label: const Text('Gallery'),
+                  ),
+                  if (hasPhoto)
+                    TextButton(
+                      onPressed: () => setState(() {
+                        _photo = null;
+                        _removePhoto = _isEdit;
+                      }),
+                      child: const Text('Remove'),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
 
   @override
   void initState() {
@@ -587,6 +724,8 @@ class _ProductFormSheetState extends State<_ProductFormSheet> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          _photoPicker(),
+          const SizedBox(height: 14),
           TextFormField(
             controller: _name,
             decoration: const InputDecoration(labelText: 'Product name'),
@@ -689,19 +828,46 @@ class _ProductFormSheetState extends State<_ProductFormSheet> {
                 if (!_isEdit) 'quantity': int.parse(_opening.text),
                 'reorderLevel': int.parse(_reorder.text),
               };
+              final photo = _photo;
+              final removePhoto = _removePhoto;
+              final isEdit = _isEdit;
+              final api = widget.state.api;
+              final parentContext = widget.parentContext;
+              String? photoError;
               FocusScope.of(context).unfocus();
               Navigator.pop(context);
-              await performAction(widget.parentContext, widget.state, () async {
-                if (_isEdit) {
-                  await widget.state.api.patch(
-                    '/products/${widget.product!['id']}',
-                    payload,
-                  );
+              await performAction(parentContext, widget.state, () async {
+                final String productId;
+                if (isEdit) {
+                  productId = '${widget.product!['id']}';
+                  await api.patch('/products/$productId', payload);
                 } else {
-                  await widget.state.api.post('/products', payload);
+                  final created = await api.post('/products', payload) as Map;
+                  productId = '${created['id']}';
+                }
+                // The product is saved even if the photo step fails.
+                try {
+                  if (photo != null) {
+                    await api.uploadFile(
+                      '/products/$productId/image',
+                      field: 'image',
+                      file: photo,
+                    );
+                  } else if (removePhoto) {
+                    await api.delete('/products/$productId/image');
+                  }
+                } on ApiException catch (error) {
+                  photoError = error.message;
                 }
                 await widget.state.refresh();
-              }, success: _isEdit ? 'Product updated' : 'Product added');
+              }, success: isEdit ? 'Product updated' : 'Product added');
+              if (photoError != null && parentContext.mounted) {
+                showMessage(
+                  parentContext,
+                  'The product was saved, but its photo was not: $photoError',
+                  error: true,
+                );
+              }
             },
           ),
         ],

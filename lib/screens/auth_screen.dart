@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../core/app_state.dart';
 import '../widgets/common.dart';
+import 'forgot_password_screen.dart';
 
 class AuthScreen extends StatefulWidget {
   const AuthScreen({super.key, required this.state});
@@ -154,6 +155,27 @@ class _AuthScreenState extends State<AuthScreen> {
                           : null,
                       onFieldSubmitted: (_) => _submit(),
                     ),
+                    if (!_register)
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: TextButton(
+                          onPressed: state.busy
+                              ? null
+                              : () {
+                                  state.clearError();
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => ForgotPasswordScreen(
+                                        state: state,
+                                        initialEmail: _email.text,
+                                      ),
+                                    ),
+                                  );
+                                },
+                          child: const Text('Forgot password?'),
+                        ),
+                      ),
                     if (state.error != null) ...[
                       const SizedBox(height: 14),
                       Container(

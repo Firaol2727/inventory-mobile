@@ -1,4 +1,4 @@
-package com.stockroom.inventory
+package com.koo.app
 
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
@@ -13,10 +13,10 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
 class MainActivity : FlutterActivity() {
-  private val channelName = "shop_inventory/secure_storage"
-  private val prefsName = "shop_inventory_secure"
+  private val channelName = "koo/secure_storage"
+  private val prefsName = "koo_secure"
   private val tokenKey = "access_token"
-  private val keyAlias = "shop_inventory_token_key"
+  private val keyAlias = "koo_token_key"
 
   override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
     super.configureFlutterEngine(flutterEngine)
@@ -30,10 +30,18 @@ class MainActivity : FlutterActivity() {
             else { writeToken(value); result.success(null) }
           }
           "deleteToken" -> { getSharedPreferences(prefsName, MODE_PRIVATE).edit().remove(tokenKey).apply(); result.success(null) }
+          // Generic encrypted key/value storage (used for the optional app-lock PIN).
+          "read" -> result.success(readEncrypted(itemKey(call.argument<String>("key"))))
+          "write" -> {
+            val value = call.argument<String>("value")
+            if (value == null) result.error("invalid_value", "Value must be text", null)
+            else { writeEncrypted(itemKey(call.argument<String>("key")), value); result.success(null) }
+          }
+          "delete" -> { getSharedPreferences(prefsName, MODE_PRIVATE).edit().remove(itemKey(call.argument<String>("key"))).apply(); result.success(null) }
           else -> result.notImplemented()
         }
       } catch (error: Exception) {
-        result.error("secure_storage", "Could not access secure token storage", error.message)
+        result.error("secure_storage", "Could not access secure storage", error.message)
       }
     }
   }
@@ -47,16 +55,25 @@ class MainActivity : FlutterActivity() {
     return generator.generateKey()
   }
 
-  private fun writeToken(value: String) {
+  private fun itemKey(key: String?): String {
+    require(key != null && Regex("^[a-z_]{1,40}$").matches(key)) { "Invalid storage key" }
+    return "item_$key"
+  }
+
+  private fun writeToken(value: String) = writeEncrypted(tokenKey, value)
+
+  private fun readToken(): String? = readEncrypted(tokenKey)
+
+  private fun writeEncrypted(prefKey: String, value: String) {
     val cipher = Cipher.getInstance("AES/GCM/NoPadding")
     cipher.init(Cipher.ENCRYPT_MODE, encryptionKey())
     val encrypted = cipher.doFinal(value.toByteArray(Charsets.UTF_8))
     val bytes = cipher.iv + encrypted
-    getSharedPreferences(prefsName, MODE_PRIVATE).edit().putString(tokenKey, Base64.encodeToString(bytes, Base64.NO_WRAP)).apply()
+    getSharedPreferences(prefsName, MODE_PRIVATE).edit().putString(prefKey, Base64.encodeToString(bytes, Base64.NO_WRAP)).apply()
   }
 
-  private fun readToken(): String? {
-    val stored = getSharedPreferences(prefsName, MODE_PRIVATE).getString(tokenKey, null) ?: return null
+  private fun readEncrypted(prefKey: String): String? {
+    val stored = getSharedPreferences(prefsName, MODE_PRIVATE).getString(prefKey, null) ?: return null
     val bytes = Base64.decode(stored, Base64.NO_WRAP)
     if (bytes.size < 13) return null
     val iv = bytes.copyOfRange(0, 12)

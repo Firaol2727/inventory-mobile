@@ -1,12 +1,16 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'api_client.dart';
+import 'app_lock.dart';
 import 'token_store.dart';
 
 class AppState extends ChangeNotifier {
-  AppState(this.api, this.tokenStore);
+  AppState(this.api, this.tokenStore, {this.appLock});
   final ApiClient api;
   final TokenStore tokenStore;
+
+  /// Optional local PIN lock (null in tests).
+  final AppLock? appLock;
   bool ready = false;
   bool busy = false;
   String? error;
@@ -21,11 +25,31 @@ class AppState extends ChangeNotifier {
   List<dynamic> purchases = [];
   List<dynamic> expenses = [];
 
+  /// Every shop this account belongs to (from GET /shops/mine). The token is
+  /// scoped to one of them at a time; switching issues a new token.
+  List<dynamic> shops = [];
+  int maxOwnedShops = 3;
+  int ownedShopCount = 0;
+
+  /// Product ids ranked by units sold in the last 90 days (best sellers first).
+  List<String> topProductIds = [];
+
   bool get signedIn => api.token != null;
   bool get isOwner => role == 'OWNER';
+  bool get canAddShop => ownedShopCount < maxOwnedShops;
+
+  /// Only shop owners may open more shops; sales staff never can.
+  bool get canCreateShops => isOwner && ownedShopCount > 0;
+  Map? get currentShop {
+    for (final shop in shops) {
+      if (shop is Map && shop['current'] == true) return shop;
+    }
+    return null;
+  }
 
   Future<void> initialize() async {
     try {
+      await appLock?.load();
       api.token = await tokenStore.read();
       if (api.token != null) {
         final claims = _claimsFromToken(api.token!);
@@ -67,16 +91,49 @@ class AppState extends ChangeNotifier {
                   'shopName': shopName!.trim(),
               })
               as Map;
-      api.token = response['accessToken'] as String;
-      this.email = (response['user'] as Map?)?['email'] as String? ?? email;
-      role = (response['user'] as Map?)?['role'] as String? ?? 'OWNER';
-      selectedTab = 0;
-      await tokenStore.write(api.token!);
-      await refresh();
+      await _applySession(response, fallbackEmail: email);
     });
   }
 
+  /// Switches the session to another shop the user belongs to.
+  /// Call through [runAction] (e.g. performAction) so errors reach the UI.
+  Future<void> switchShop(String shopId) async {
+    final response = await api.post('/shops/$shopId/switch') as Map;
+    await _applySession(response);
+  }
+
+  /// Creates a new shop owned by this user and switches to it.
+  Future<void> createShop(String name) async {
+    final response = await api.post('/shops', {'name': name.trim()}) as Map;
+    await _applySession(response);
+  }
+
+  Future<void> _applySession(Map response, {String? fallbackEmail}) async {
+    api.token = response['accessToken'] as String;
+    final user = response['user'] as Map?;
+    email = user?['email'] as String? ?? fallbackEmail ?? email;
+    role = user?['role'] as String? ?? 'OWNER';
+    selectedTab = 0;
+    await tokenStore.write(api.token!);
+    await refresh();
+  }
+
+  void _applyTopProducts(dynamic result) {
+    topProductIds = [
+      for (final row in result as List) '${(row as Map)['productId']}',
+    ];
+  }
+
+  void _applyShops(dynamic result) {
+    final data = Map<String, dynamic>.from(result as Map);
+    shops = List<dynamic>.from(data['shops'] as List? ?? []);
+    maxOwnedShops = (data['maxOwnedShops'] as num?)?.toInt() ?? 3;
+    ownedShopCount = (data['ownedCount'] as num?)?.toInt() ?? 0;
+  }
+
   Future<void> signOut() async {
+    // The PIN belongs to this sign-in; the next account starts without one.
+    await appLock?.clear();
     api.token = null;
     email = null;
     role = 'OWNER';
@@ -88,6 +145,9 @@ class AppState extends ChangeNotifier {
     sales = [];
     purchases = [];
     expenses = [];
+    shops = [];
+    ownedShopCount = 0;
+    topProductIds = [];
     selectedTab = 0;
     notifyListeners();
   }
@@ -110,12 +170,16 @@ class AppState extends ChangeNotifier {
         api.get('/sales'),
         api.get('/categories'),
         api.get('/shops/me/subscription'),
+        api.get('/shops/mine'),
+        api.get('/sales/top-products'),
       ]);
       products = List<dynamic>.from(results[0] as List);
       sales = List<dynamic>.from(results[1] as List);
       categories = List<dynamic>.from(results[2] as List);
       dashboard = {};
       subscription = Map<String, dynamic>.from(results[3] as Map);
+      _applyShops(results[4]);
+      _applyTopProducts(results[5]);
       purchases = [];
       expenses = [];
       notifyListeners();
@@ -129,6 +193,8 @@ class AppState extends ChangeNotifier {
       api.get('/purchases'),
       api.get('/expenses'),
       api.get('/shops/me/subscription'),
+      api.get('/shops/mine'),
+      api.get('/sales/top-products'),
     ]);
     categories = List<dynamic>.from(loadedCategories as List);
     dashboard = Map<String, dynamic>.from(results[0] as Map);
@@ -137,6 +203,8 @@ class AppState extends ChangeNotifier {
     purchases = List<dynamic>.from(results[3] as List);
     expenses = List<dynamic>.from(results[4] as List);
     subscription = Map<String, dynamic>.from(results[5] as Map);
+    _applyShops(results[6]);
+    _applyTopProducts(results[7]);
     notifyListeners();
   }
 

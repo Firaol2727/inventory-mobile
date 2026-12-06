@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/product_photo.dart';
 import '../core/app_state.dart';
 import '../widgets/common.dart';
 
@@ -450,12 +451,36 @@ class _CheckoutFormSheetState extends State<_CheckoutFormSheet> {
     final selectedProducts = available.where((raw) {
       return _cart.containsKey('${(raw as Map)['id']}');
     });
-    final matchingProducts = available.where((raw) {
-      final item = raw as Map;
-      return !_cart.containsKey('${item['id']}') &&
-          query.isNotEmpty &&
-          '${item['name']}'.toLowerCase().contains(query);
-    }).take(20);
+    // Best sellers first; products that haven't sold recently follow by name.
+    final rank = {
+      for (final (index, id) in widget.state.topProductIds.indexed) id: index,
+    };
+    int byRank(dynamic a, dynamic b) {
+      final ra = rank['${(a as Map)['id']}'];
+      final rb = rank['${(b as Map)['id']}'];
+      if (ra != null && rb != null) return ra.compareTo(rb);
+      if (ra != null) return -1;
+      if (rb != null) return 1;
+      return '${a['name']}'.toLowerCase().compareTo(
+        '${b['name']}'.toLowerCase(),
+      );
+    }
+
+    final notInCart =
+        available
+            .where((raw) => !_cart.containsKey('${(raw as Map)['id']}'))
+            .toList()
+          ..sort(byRank);
+    // Before typing: the 10 best sellers. While typing: match name or item code (SKU).
+    final matchingProducts = query.isEmpty
+        ? notInCart.take(10)
+        : notInCart
+              .where((raw) {
+                final item = raw as Map;
+                return '${item['name']}'.toLowerCase().contains(query) ||
+                    '${item['sku']}'.toLowerCase().contains(query);
+              })
+              .take(20);
     final visibleProducts = [...selectedProducts, ...matchingProducts];
     final subtotal = _cart.entries.fold<double>(0, (sum, entry) {
       final product =
@@ -481,7 +506,7 @@ class _CheckoutFormSheetState extends State<_CheckoutFormSheet> {
               controller: _productSearch,
               decoration: InputDecoration(
                 labelText: 'Search products',
-                hintText: 'Type a product name',
+                hintText: 'Product name or item code',
                 prefixIcon: const Icon(Icons.search_rounded),
                 suffixIcon: _productSearch.text.isEmpty
                     ? null
@@ -497,13 +522,27 @@ class _CheckoutFormSheetState extends State<_CheckoutFormSheet> {
               onChanged: (_) => setState(() {}),
             ),
             const SizedBox(height: 8),
+            if (query.isEmpty && matchingProducts.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Text(
+                  widget.state.topProductIds.isEmpty
+                      ? 'Products in stock'
+                      : 'Best sellers',
+                  style: const TextStyle(
+                    color: muted,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
             if (visibleProducts.isEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 child: Text(
                   query.isEmpty
-                      ? 'Search by product name to add items.'
-                      : 'No matching products in stock.',
+                      ? 'Search by product name or item code to add items.'
+                      : 'No products in stock match "$query".',
                   style: const TextStyle(color: muted),
                 ),
               ),
@@ -524,6 +563,13 @@ class _CheckoutFormSheetState extends State<_CheckoutFormSheet> {
                 ),
                 child: Row(
                   children: [
+                    ProductPhoto(
+                      api: widget.state.api,
+                      product: item,
+                      size: 38,
+                      radius: 11,
+                    ),
+                    const SizedBox(width: 10),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -536,7 +582,7 @@ class _CheckoutFormSheetState extends State<_CheckoutFormSheet> {
                             ),
                           ),
                           Text(
-                            '${money(item['sellingPrice'])} · $stock in stock',
+                            '${item['sku']} · ${money(item['sellingPrice'])} · $stock in stock',
                             style: const TextStyle(color: muted, fontSize: 11),
                           ),
                         ],

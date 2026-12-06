@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import '../core/app_state.dart';
 import '../widgets/common.dart';
+import 'app_lock_screen.dart';
+import 'shops_screen.dart';
+import 'staff_performance_screen.dart';
 import 'subscription_screen.dart';
 
 class MoreScreen extends StatelessWidget {
@@ -16,11 +19,17 @@ class MoreScreen extends StatelessWidget {
           ),
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-            sliver: SliverToBoxAdapter(
-              child: _AccountCard(
-                email: state.email ?? '',
-                onSignOut: state.signOut,
-              ),
+            sliver: SliverList(
+              delegate: SliverChildListDelegate([
+                _AccountCard(
+                  email: state.email ?? '',
+                  onSignOut: state.signOut,
+                ),
+                const SizedBox(height: 12),
+                _ShopsTile(state: state),
+                const SizedBox(height: 8),
+                _AppLockTile(state: state),
+              ]),
             ),
           ),
         ],
@@ -42,8 +51,17 @@ class MoreScreen extends StatelessWidget {
               const SizedBox(height: 16),
               _SubscriptionCard(
                 subscription: state.subscription,
-                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => SubscriptionScreen(state: state))),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => SubscriptionScreen(state: state),
+                  ),
+                ),
               ),
+              const SizedBox(height: 8),
+              _ShopsTile(state: state),
+              const SizedBox(height: 8),
+              _AppLockTile(state: state),
               const SizedBox(height: 18),
               const SectionTitle('Shop operations'),
               const SizedBox(height: 11),
@@ -85,6 +103,19 @@ class MoreScreen extends StatelessWidget {
                   context,
                   MaterialPageRoute(
                     builder: (_) => SalesStaffManager(state: state),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              _OperationTile(
+                icon: Icons.leaderboard_outlined,
+                title: 'Staff performance',
+                subtitle: 'Sales and profit by person, today to this month',
+                tint: const Color(0xffe5f2ef),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => StaffPerformanceScreen(state: state),
                   ),
                 ),
               ),
@@ -657,7 +688,12 @@ class _SalesStaffManagerState extends State<SalesStaffManager> {
               itemBuilder: (context, index) {
                 final user = _staff[index] as Map;
                 return SurfaceCard(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 15,
+                    vertical: 5,
+                  ),
                   child: ListTile(
+                    contentPadding: EdgeInsets.zero,
                     leading: const CircleAvatar(
                       backgroundColor: Color(0xffe5f2ef),
                       child: Icon(Icons.point_of_sale_rounded, color: green),
@@ -670,6 +706,14 @@ class _SalesStaffManagerState extends State<SalesStaffManager> {
                       ),
                     ),
                     subtitle: Text('${user['email']} · Sales access'),
+                    trailing: IconButton(
+                      onPressed: () => _delete(context, user),
+                      icon: const Icon(
+                        Icons.delete_outline_rounded,
+                        size: 20,
+                        color: Color(0xffac5149),
+                      ),
+                    ),
                   ),
                 );
               },
@@ -753,6 +797,33 @@ class _SalesStaffManagerState extends State<SalesStaffManager> {
     }, success: 'Sales staff login created');
     if (context.mounted) await _load();
   }
+
+  Future<void> _delete(BuildContext context, Map user) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Remove sales staff?'),
+        content: Text(
+          'Remove ${user['fullName'] ?? user['email']} from sales staff? They will no longer be able to access this shop.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Remove'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    await performAction(context, widget.state, () async {
+      await widget.state.api.delete('/auth/sales-users/${user['id']}');
+    }, success: 'Sales staff removed');
+    if (context.mounted) await _load();
+  }
 }
 
 class _AccountCard extends StatelessWidget {
@@ -797,7 +868,9 @@ class _SubscriptionCard extends StatelessWidget {
     final status = '${subscription['status'] ?? 'loading'}';
     final days = subscription['daysRemaining'];
     final detail = status == 'trialing' && days is num
-        ? (days == 0 ? 'Your free trial has ended' : '${days.toInt()} days left in your free trial')
+        ? (days == 0
+              ? 'Your free trial has ended'
+              : '${days.toInt()} days left in your free trial')
         : status == 'active'
         ? 'Your subscription is active'
         : status == 'expired'
@@ -813,22 +886,96 @@ class _SubscriptionCard extends StatelessWidget {
           children: [
             const CircleAvatar(
               backgroundColor: Color(0xfffff0dc),
-              child: Icon(Icons.workspace_premium_outlined, color: Color(0xffac6a1b)),
+              child: Icon(
+                Icons.workspace_premium_outlined,
+                color: Color(0xffac6a1b),
+              ),
             ),
             const SizedBox(width: 11),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('${shop?['name'] ?? 'Shop plan'}', style: const TextStyle(color: ink, fontWeight: FontWeight.w700)),
-                  Text(detail, style: const TextStyle(color: muted, fontSize: 12)),
+                  Text(
+                    '${shop?['name'] ?? 'Shop plan'}',
+                    style: const TextStyle(
+                      color: ink,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  Text(
+                    detail,
+                    style: const TextStyle(color: muted, fontSize: 12),
+                  ),
                 ],
               ),
             ),
-            Text(status == 'trialing' ? 'Trial' : status == 'active' ? 'Active' : status == 'expired' ? 'Expired' : '—', style: const TextStyle(color: green, fontWeight: FontWeight.w700, fontSize: 12)),
+            Text(
+              status == 'trialing'
+                  ? 'Trial'
+                  : status == 'active'
+                  ? 'Active'
+                  : status == 'expired'
+                  ? 'Expired'
+                  : '—',
+              style: const TextStyle(
+                color: green,
+                fontWeight: FontWeight.w700,
+                fontSize: 12,
+              ),
+            ),
             const SizedBox(width: 6),
             const Icon(Icons.chevron_right_rounded, color: muted),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Opens the shop switcher; shows the current shop and how many shops the user has.
+class _ShopsTile extends StatelessWidget {
+  const _ShopsTile({required this.state});
+  final AppState state;
+  @override
+  Widget build(BuildContext context) {
+    final count = state.shops.length;
+    final current = state.currentShop?['name'];
+    return _OperationTile(
+      icon: Icons.storefront_outlined,
+      title: 'Your shops',
+      subtitle: current == null
+          ? 'Switch shops or add a new one'
+          : '$current · $count shop${count == 1 ? '' : 's'}',
+      tint: const Color(0xffe5f2ef),
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => ShopsScreen(state: state)),
+      ),
+    );
+  }
+}
+
+/// Opens the optional app-lock (PIN) settings.
+class _AppLockTile extends StatelessWidget {
+  const _AppLockTile({required this.state});
+  final AppState state;
+  @override
+  Widget build(BuildContext context) {
+    final lock = state.appLock;
+    if (lock == null) return const SizedBox.shrink();
+    return ListenableBuilder(
+      listenable: lock,
+      builder: (context, _) => _OperationTile(
+        icon: Icons.lock_outline_rounded,
+        title: 'App lock',
+        subtitle: lock.enabled
+            ? 'PIN on · locks when you leave Koo'
+            : 'Off · add a PIN to protect Koo on this phone',
+        tint: const Color(0xffe7eef8),
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => AppLockScreen(lock: lock)),
         ),
       ),
     );

@@ -33,11 +33,57 @@ class ApiClient {
       _send('PATCH', path, body: body);
   Future<dynamic> delete(String path) => _send('DELETE', path);
 
+  /// Uploads one file as multipart/form-data (field [field]).
+  Future<dynamic> uploadFile(
+    String path, {
+    required String field,
+    required File file,
+  }) async {
+    final boundary = 'koo-${DateTime.now().microsecondsSinceEpoch}';
+    final name = file.uri.pathSegments.last.replaceAll('"', '');
+    const crlf = '\r\n';
+    final head = utf8.encode(
+      '--$boundary$crlf'
+      'Content-Disposition: form-data; name="$field"; filename="$name"$crlf'
+      'Content-Type: ${_imageType(name)}$crlf$crlf',
+    );
+    final tail = utf8.encode('$crlf--$boundary--$crlf');
+    return _send(
+      'POST',
+      path,
+      rawBody: [...head, ...await file.readAsBytes(), ...tail],
+      rawContentType: 'multipart/form-data; boundary=$boundary',
+    );
+  }
+
+  /// Authorization header for requests made outside [_send], e.g. Image.network.
+  Map<String, String> get authHeaders => {
+    if (token != null) HttpHeaders.authorizationHeader: 'Bearer $token',
+  };
+
+  /// URL of a product photo. The file name changes when the photo is replaced,
+  /// so it doubles as a cache key.
+  String productImageUrl(Object productId, Object imageFile) =>
+      '$baseUrl/products/$productId/image?v=$imageFile';
+
+  static String _imageType(String fileName) {
+    final extension = fileName.split('.').last.toLowerCase();
+    return switch (extension) {
+      'png' => 'image/png',
+      'webp' => 'image/webp',
+      'heic' => 'image/heic',
+      'heif' => 'image/heif',
+      _ => 'image/jpeg',
+    };
+  }
+
   Future<dynamic> _send(
     String method,
     String path, {
     Object? body,
     Map<String, String>? query,
+    List<int>? rawBody,
+    String? rawContentType,
   }) async {
     final uri = Uri.parse('$baseUrl$path').replace(queryParameters: query);
     try {
@@ -48,7 +94,11 @@ class ApiClient {
       if (token != null) {
         request.headers.set(HttpHeaders.authorizationHeader, 'Bearer $token');
       }
-      if (body != null) {
+      if (rawBody != null) {
+        request.headers.set(HttpHeaders.contentTypeHeader, rawContentType!);
+        request.contentLength = rawBody.length;
+        request.add(rawBody);
+      } else if (body != null) {
         request.headers.contentType = ContentType.json;
         request.write(jsonEncode(body));
       }

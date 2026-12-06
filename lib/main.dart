@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'core/api_client.dart';
+import 'core/app_lock.dart';
+import 'core/secure_store.dart';
 import 'core/app_state.dart';
 import 'core/token_store.dart';
 import 'screens/auth_screen.dart';
+import 'screens/lock_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/inventory_screen.dart';
 import 'screens/more_screen.dart';
@@ -10,17 +13,54 @@ import 'screens/reports_screen.dart';
 import 'screens/sales_screen.dart';
 import 'screens/platform_admin_screen.dart';
 import 'widgets/common.dart';
+import 'widgets/active_shop_bar.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  final state = AppState(ApiClient(), TokenStore());
+  final state = AppState(
+    ApiClient(),
+    TokenStore(),
+    appLock: AppLock(ChannelSecureStore()),
+  );
   runApp(InventoryApp(state: state));
   state.initialize();
 }
 
-class InventoryApp extends StatelessWidget {
+class InventoryApp extends StatefulWidget {
   const InventoryApp({super.key, required this.state});
   final AppState state;
+
+  @override
+  State<InventoryApp> createState() => _InventoryAppState();
+}
+
+class _InventoryAppState extends State<InventoryApp>
+    with WidgetsBindingObserver {
+  AppState get state => widget.state;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState lifecycle) {
+    final lock = state.appLock;
+    if (lock == null) return;
+    if (lifecycle == AppLifecycleState.paused ||
+        lifecycle == AppLifecycleState.hidden) {
+      lock.appPaused();
+    } else if (lifecycle == AppLifecycleState.resumed) {
+      lock.appResumed();
+    }
+  }
 
   static final ThemeData _theme = ThemeData(
     useMaterial3: true,
@@ -74,9 +114,30 @@ class InventoryApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'Stockroom',
+    title: 'Koo',
     debugShowCheckedModeBanner: false,
     theme: _theme,
+    // The lock screen sits above the navigator so open screens keep their state.
+    builder: (context, child) => ListenableBuilder(
+      listenable: Listenable.merge([
+        state,
+        if (state.appLock != null) state.appLock!,
+      ]),
+      builder: (context, _) {
+        final lock = state.appLock;
+        final showLock =
+            lock != null && lock.locked && state.ready && state.signedIn;
+        return Stack(
+          children: [
+            ExcludeSemantics(excluding: showLock, child: child!),
+            if (showLock)
+              Positioned.fill(
+                child: LockScreen(lock: lock, state: state),
+              ),
+          ],
+        );
+      },
+    ),
     home: AnimatedBuilder(
       animation: state,
       builder: (context, _) => !state.ready
@@ -94,7 +155,9 @@ class HomeShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (state.role == 'SUPERADMIN') {
-      return Scaffold(body: SafeArea(child: PlatformAdminScreen(state: state)));
+      return Scaffold(
+        body: SafeArea(child: PlatformAdminScreen(state: state)),
+      );
     }
     final isOwner = state.isOwner;
     final pages = isOwner
@@ -107,6 +170,7 @@ class HomeShell extends StatelessWidget {
           ]
         : [
             SalesScreen(state: state),
+            InventoryScreen(state: state),
             ReportsScreen(state: state),
             MoreScreen(state: state),
           ];
@@ -139,8 +203,12 @@ class HomeShell extends StatelessWidget {
               label: 'Sales',
             ),
             NavigationDestination(
+              icon: Icon(Icons.inventory_2_outlined),
+              label: 'Stock',
+            ),
+            NavigationDestination(
               icon: Icon(Icons.bar_chart_rounded),
-              label: 'Reports',
+              label: 'My sales',
             ),
             NavigationDestination(
               icon: Icon(Icons.account_circle_outlined),
@@ -149,7 +217,14 @@ class HomeShell extends StatelessWidget {
           ];
     return Scaffold(
       body: SafeArea(
-        child: IndexedStack(index: state.selectedTab, children: pages),
+        child: Column(
+          children: [
+            ActiveShopBar(state: state),
+            Expanded(
+              child: IndexedStack(index: state.selectedTab, children: pages),
+            ),
+          ],
+        ),
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: state.selectedTab,
