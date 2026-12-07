@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../core/api_client.dart';
 import '../core/app_state.dart';
 import '../core/identity.dart';
+import '../l10n/l10n.dart';
 import '../widgets/common.dart';
 
 /// Lets people add the phone number or email they don't have yet (or change
@@ -51,7 +52,7 @@ class _ContactScreenState extends State<ContactScreen> {
         currentPassword: _password.text,
       );
       if (!mounted) return;
-      showMessage(context, 'Sign-in details saved');
+      showMessage(context, context.l10n.contactSaved);
       Navigator.pop(context);
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.message);
@@ -64,7 +65,7 @@ class _ContactScreenState extends State<ContactScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Sign-in details')),
+    appBar: AppBar(title: Text(context.l10n.contactTitle)),
     body: SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(22, 8, 22, 24),
@@ -73,30 +74,30 @@ class _ContactScreenState extends State<ContactScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text(
-                'You can sign in with either one. Reset codes go by SMS to your phone or by email.',
-                style: TextStyle(color: muted, height: 1.5, fontSize: 14),
+              Text(
+                context.l10n.contactIntro,
+                style: const TextStyle(color: muted, height: 1.5, fontSize: 14),
               ),
               const SizedBox(height: 20),
               TextFormField(
                 controller: _phone,
                 keyboardType: TextInputType.phone,
                 autofillHints: const [AutofillHints.telephoneNumber],
-                decoration: const InputDecoration(
-                  labelText: 'Phone number',
+                decoration: InputDecoration(
+                  labelText: context.l10n.contactPhoneLabel,
                   hintText: '0911 223 344',
-                  prefixIcon: Icon(Icons.phone_iphone_rounded),
+                  prefixIcon: const Icon(Icons.phone_iphone_rounded),
                 ),
                 validator: (value) {
                   final text = (value ?? '').trim();
                   if (text.isEmpty) {
                     return _email.text.trim().isEmpty
-                        ? 'Keep a phone number or an email'
+                        ? context.l10n.contactKeepOne
                         : null;
                   }
                   return isValidPhone(text)
                       ? null
-                      : 'Enter a valid phone number, like 0911 223 344';
+                      : context.l10n.identifierBadPhone;
                 },
               ),
               const SizedBox(height: 13),
@@ -104,16 +105,16 @@ class _ContactScreenState extends State<ContactScreen> {
                 controller: _email,
                 keyboardType: TextInputType.emailAddress,
                 autofillHints: const [AutofillHints.email],
-                decoration: const InputDecoration(
-                  labelText: 'Email',
-                  prefixIcon: Icon(Icons.mail_outline_rounded),
+                decoration: InputDecoration(
+                  labelText: context.l10n.contactEmailLabel,
+                  prefixIcon: const Icon(Icons.mail_outline_rounded),
                 ),
                 validator: (value) {
                   final text = (value ?? '').trim();
                   if (text.isEmpty) return null;
                   return isValidEmail(text)
                       ? null
-                      : 'Enter a valid email address';
+                      : context.l10n.identifierBadEmail;
                 },
               ),
               const SizedBox(height: 22),
@@ -122,11 +123,13 @@ class _ContactScreenState extends State<ContactScreen> {
                 obscureText: _obscure,
                 autofillHints: const [AutofillHints.password],
                 decoration: InputDecoration(
-                  labelText: 'Current password',
-                  helperText: 'Needed to change how you sign in',
+                  labelText: context.l10n.contactCurrentPasswordLabel,
+                  helperText: context.l10n.contactCurrentPasswordHelper,
                   prefixIcon: const Icon(Icons.lock_outline_rounded),
                   suffixIcon: IconButton(
-                    tooltip: _obscure ? 'Show password' : 'Hide password',
+                    tooltip: _obscure
+                        ? context.l10n.showPassword
+                        : context.l10n.hidePassword,
                     onPressed: () => setState(() => _obscure = !_obscure),
                     icon: Icon(
                       _obscure
@@ -136,7 +139,7 @@ class _ContactScreenState extends State<ContactScreen> {
                   ),
                 ),
                 validator: (value) => (value ?? '').isEmpty
-                    ? 'Enter your current password'
+                    ? context.l10n.contactCurrentPasswordEmpty
                     : null,
                 onFieldSubmitted: (_) => _save(),
               ),
@@ -159,7 +162,7 @@ class _ContactScreenState extends State<ContactScreen> {
                 ),
               const SizedBox(height: 20),
               PrimaryButton(
-                label: 'Save',
+                label: context.l10n.save,
                 icon: Icons.check_rounded,
                 loading: _busy,
                 onPressed: _save,

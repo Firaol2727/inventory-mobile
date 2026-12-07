@@ -1,0 +1,20 @@
+{
+  "authTitleSignIn": "Baga nagaan dhuftan",
+  "authTitleRegister": "Suuqii keessan qopheessaa",
+  "authSubtitleSignIn": "Waan suuqii keessan keessatti ta'aa jiru ilaaluuf seenaa.",
+  "authSubtitleRegister": "Jalqabuuf herrega abbaa suuqii keessanii uumaa.",
+  "authNameLabel": "Maqaa keessan",
+  "authNameEmpty": "Maqaa keessan galchaa",
+  "authShopNameLabel": "Maqaa suuqii",
+  "authIdentifierLabel": "Bilbila ykn imeelii",
+  "authIdentifierHint": "0911 223 344 ykn name@example.com",
+  "authIdentifierHelperRegister": "Isa kaan booda dabaluu dandeessu",
+  "authPasswordLabel": "Jecha icciitii",
+  "authPasswordTooShort": "Yoo xiqqaate qubee 10 fayyadamaa",
+  "authForgotPassword": "Jecha icciitii keessan irraanfattanii?",
+  "authCreateAccountButton": "Herrega suuqii uumi",
+  "authSignInButton": "Seeni",
+  "authSwitchToSignIn": "Herrega qabduu? Seeni",
+  "authSwitchToRegister": "Yeroo jalqabaatii? Herrega suuqii uumi",
+  "authFreeTrialNote": "Suuqiin keessan yeroo yaalii bilisaatiin jalqaba."
+}

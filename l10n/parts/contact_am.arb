@@ -1,0 +1,11 @@
+{
+  "contactTitle": "የመግቢያ መረጃ",
+  "contactIntro": "በሁለቱም መግባት ይችላሉ። የይለፍ ቃል መቀየሪያ ኮዶች በSMS ወደ ስልክዎ ወይም በኢሜይል ይላካሉ።",
+  "contactPhoneLabel": "ስልክ ቁጥር",
+  "contactKeepOne": "ስልክ ቁጥር ወይም ኢሜይል ቢያንስ አንዱ ያስፈልጋል",
+  "contactEmailLabel": "ኢሜይል",
+  "contactCurrentPasswordLabel": "የአሁኑ የይለፍ ቃል",
+  "contactCurrentPasswordHelper": "የመግቢያ መንገድዎን ለመቀየር ያስፈልጋል",
+  "contactCurrentPasswordEmpty": "የአሁኑን የይለፍ ቃልዎን ያስገቡ",
+  "contactSaved": "የመግቢያ መረጃ ተቀምጧል"
+}

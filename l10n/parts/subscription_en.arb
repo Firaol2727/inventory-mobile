@@ -1,0 +1,66 @@
+{
+  "subscriptionTitle": "Subscription",
+  "subscriptionYourShop": "Your shop",
+  "subscriptionChoosePlan": "Choose a plan",
+  "subscriptionPlansConfiguring": "Plans are being configured",
+  "subscriptionPlansConfiguringMessage": "The platform admin will publish prices and payment instructions here.",
+  "subscriptionPaymentRequests": "Payment requests",
+  "subscriptionNoRequests": "No payment requests yet.",
+  "subscriptionSafetyNote": "Only submit the payer name, bank or mobile-money provider, and transaction reference. Never enter a PIN, password, card number, or banking login.",
+  "subscriptionTrialEnded": "Trial has ended",
+  "subscriptionTrialDaysLeft": "{days, plural, =1{1 day left in your trial} other{{days} days left in your trial}}",
+  "@subscriptionTrialDaysLeft": {
+    "placeholders": { "days": { "type": "int" } }
+  },
+  "subscriptionPaidThrough": "Paid through {date}",
+  "@subscriptionPaidThrough": {
+    "description": "When the paid plan ends. date is already formatted.",
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "subscriptionStatusTrialing": "Free trial",
+  "subscriptionStatusActive": "Active",
+  "subscriptionStatusExpired": "Expired",
+  "subscriptionStatusPastDue": "Payment overdue",
+  "subscriptionStatusCanceled": "Canceled",
+  "subscriptionCurrentPlan": "Current plan",
+  "subscriptionPlanMonths": "{months, plural, =1{1 month} other{{months} months}}",
+  "@subscriptionPlanMonths": {
+    "description": "Length of a subscription plan.",
+    "placeholders": { "months": { "type": "int" } }
+  },
+  "subscriptionAwaitingReview": "Request awaiting review",
+  "subscriptionIHavePaid": "I have paid",
+  "subscriptionRequestTitle": "{months} month plan · {amount}",
+  "@subscriptionRequestTitle": {
+    "description": "A payment request line. amount includes the currency code, e.g. 'ETB 300.00'.",
+    "placeholders": { "months": { "type": "String" }, "amount": { "type": "String" } }
+  },
+  "subscriptionRequestPending": "Pending",
+  "subscriptionRequestApproved": "Approved",
+  "subscriptionRequestRejected": "Rejected",
+  "subscriptionTransaction": "Transaction: {number}",
+  "@subscriptionTransaction": {
+    "placeholders": { "number": { "type": "String" } }
+  },
+  "subscriptionNote": "Note: {note}",
+  "@subscriptionNote": {
+    "description": "Note written by the reviewer.",
+    "placeholders": { "note": { "type": "String" } }
+  },
+  "subscriptionRequestSent": "Payment request sent for review",
+  "subscriptionSubmitPayment": "Submit payment",
+  "subscriptionPlanTotal": "Plan total: {amount}",
+  "@subscriptionPlanTotal": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "subscriptionPayerName": "Payer name",
+  "subscriptionPaymentChannel": "Payment channel",
+  "subscriptionChannelBank": "Bank transfer",
+  "subscriptionChannelMobileMoney": "Mobile money",
+  "subscriptionChannelOther": "Other",
+  "subscriptionProviderName": "Bank or provider name",
+  "subscriptionTransactionNumber": "Transaction number / reference",
+  "subscriptionNoSecrets": "Do not enter a bank password, PIN, or card details.",
+  "subscriptionSendForReview": "Send for review",
+  "subscriptionRequired": "Required"
+}

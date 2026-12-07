@@ -1,0 +1,29 @@
+{
+  "authTitleSignIn": "Welcome back",
+  "authTitleRegister": "Set up your shop",
+  "authSubtitleSignIn": "Sign in to see what’s happening in your shop.",
+  "authSubtitleRegister": "Create your owner account to get started.",
+  "authNameLabel": "Your name",
+  "authNameEmpty": "Enter your name",
+  "authShopNameLabel": "Shop name",
+  "authIdentifierLabel": "Phone or email",
+  "@authIdentifierLabel": {
+    "description": "Label of the single sign-in field that takes a phone number or an email. Also used on the reset password screen."
+  },
+  "authIdentifierHint": "0911 223 344 or name@example.com",
+  "authIdentifierHelperRegister": "You can add the other one later",
+  "@authIdentifierHelperRegister": {
+    "description": "Under the phone-or-email field when creating an account: the phone or email they did not type can be added later."
+  },
+  "authPasswordLabel": "Password",
+  "authPasswordTooShort": "Use at least 10 characters",
+  "@authPasswordTooShort": {
+    "description": "Password validation error. Also used on the reset password screen."
+  },
+  "authForgotPassword": "Forgot password?",
+  "authCreateAccountButton": "Create shop account",
+  "authSignInButton": "Sign in",
+  "authSwitchToSignIn": "Already set up? Sign in",
+  "authSwitchToRegister": "First time here? Create a shop account",
+  "authFreeTrialNote": "Your shop starts with a free trial."
+}

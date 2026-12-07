@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:koo/l10n/l10n.dart';
 import 'package:koo/core/api_client.dart';
 import 'package:koo/core/app_state.dart';
 import 'package:koo/core/token_store.dart';
@@ -10,7 +11,11 @@ AppState _state({required List<Map<String, dynamic>> shops}) =>
       ..shops = shops;
 
 Future<void> _pump(WidgetTester tester, AppState state) => tester.pumpWidget(
-  MaterialApp(home: Scaffold(body: ActiveShopBar(state: state))),
+  MaterialApp(
+    localizationsDelegates: KooLocalizations.delegates,
+    supportedLocales: KooLocalizations.supportedLocales,
+    home: Scaffold(body: ActiveShopBar(state: state)),
+  ),
 );
 
 void main() {

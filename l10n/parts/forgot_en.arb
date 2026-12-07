@@ -1,0 +1,29 @@
+{
+  "forgotTitle": "Reset password",
+  "forgotHeading": "Forgot your password?",
+  "forgotIntro": "Enter the phone number or email you sign in with. We’ll send you a 6-digit code by SMS or email.",
+  "forgotSendCode": "Send code",
+  "forgotCodeSentFallback": "Check your messages for a 6-digit code.",
+  "forgotPasswordChanged": "Password changed",
+  "forgotCheckPhone": "Check your phone",
+  "forgotCheckEmail": "Check your email",
+  "forgotEnterCodeFor": "Enter the code we sent to {identifier} and choose a new password.",
+  "@forgotEnterCodeFor": {
+    "description": "identifier is the phone number or email the code was sent to.",
+    "placeholders": { "identifier": { "type": "String" } }
+  },
+  "forgotCodeLabel": "6-digit code",
+  "forgotCodeInvalid": "Enter the 6 digits we sent you",
+  "forgotNewPasswordLabel": "New password",
+  "forgotNewPasswordHelper": "At least 10 characters",
+  "forgotPasswordTooLong": "Use at most 128 characters",
+  "forgotSetNewPassword": "Set new password",
+  "forgotResendIn": "Send a new code in {seconds}s",
+  "@forgotResendIn": {
+    "description": "Disabled button with a countdown in seconds until a new code can be sent.",
+    "placeholders": { "seconds": { "type": "int" } }
+  },
+  "forgotResend": "Send a new code",
+  "forgotChangePhone": "Change phone",
+  "forgotChangeEmail": "Change email"
+}

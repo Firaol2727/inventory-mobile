@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../core/api_client.dart';
+import '../l10n/l10n.dart';
 import '../widgets/product_photo.dart';
 import '../core/app_state.dart';
 import '../widgets/common.dart';
@@ -38,18 +39,21 @@ class _InventoryScreenState extends State<InventoryScreen> {
       return asNum(item['quantity']) <= asNum(item['reorderLevel']);
     }).length;
     final isOwner = widget.state.isOwner;
+    final l10n = context.l10n;
     return Column(
       children: [
         PageHeader(
-          title: isOwner ? 'Inventory' : 'Stock',
-          subtitle:
-              '${widget.state.products.length} products · $lowCount need attention',
+          title: isOwner ? l10n.inventoryTitleOwner : l10n.tabStock,
+          subtitle: l10n.inventorySummary(
+            widget.state.products.length,
+            lowCount,
+          ),
           // Sales staff can look up stock but only the owner changes it.
           action: isOwner
               ? IconButton.filledTonal(
                   onPressed: () => _showProductForm(context),
                   icon: const Icon(Icons.add_rounded),
-                  tooltip: 'Add product',
+                  tooltip: l10n.inventoryAddProduct,
                 )
               : null,
         ),
@@ -61,9 +65,9 @@ class _InventoryScreenState extends State<InventoryScreen> {
                 child: TextField(
                   controller: _search,
                   onChanged: (_) => setState(() {}),
-                  decoration: const InputDecoration(
-                    hintText: 'Search name or SKU',
-                    prefixIcon: Icon(Icons.search_rounded),
+                  decoration: InputDecoration(
+                    hintText: l10n.inventorySearchHint,
+                    prefixIcon: const Icon(Icons.search_rounded),
                     isDense: true,
                   ),
                 ),
@@ -71,7 +75,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
               const SizedBox(width: 9),
               FilterChip(
                 selected: _lowOnly,
-                label: const Text('Low stock'),
+                label: Text(l10n.inventoryLowStock),
                 onSelected: (value) => setState(() => _lowOnly = value),
                 selectedColor: const Color(0xffe5f2ef),
                 checkmarkColor: green,
@@ -88,13 +92,13 @@ class _InventoryScreenState extends State<InventoryScreen> {
                       const SizedBox(height: 70),
                       EmptyState(
                         title: _search.text.isEmpty
-                            ? 'No products yet'
-                            : 'Nothing found',
+                            ? l10n.inventoryEmptyTitle
+                            : l10n.inventoryNothingFound,
                         message: _search.text.isNotEmpty
-                            ? 'Try another name or SKU.'
+                            ? l10n.inventoryNothingFoundMessage
                             : isOwner
-                            ? 'Add your products to start keeping track.'
-                            : 'The shop owner has not added products yet.',
+                            ? l10n.inventoryEmptyOwnerMessage
+                            : l10n.inventoryEmptyStaffMessage,
                         icon: Icons.inventory_2_outlined,
                       ),
                     ],
@@ -122,11 +126,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
 
   Future<void> _showProductForm(BuildContext context) async {
     if (widget.state.categories.isEmpty) {
-      showMessage(
-        context,
-        'Add a category first in More → Categories',
-        error: true,
-      );
+      showMessage(context, context.l10n.inventoryNeedCategory, error: true);
       return;
     }
     await showModalBottomSheet<void>(
@@ -142,13 +142,14 @@ class _InventoryScreenState extends State<InventoryScreen> {
     BuildContext context,
     Map<String, dynamic> product,
   ) async {
+    final l10n = context.l10n;
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (sheetContext) => _SheetFrame(
         title: '${product['name']}',
-        subtitle: 'SKU ${product['sku']}',
+        subtitle: l10n.inventorySkuLabel('${product['sku']}'),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -169,14 +170,14 @@ class _InventoryScreenState extends State<InventoryScreen> {
                 children: [
                   Expanded(
                     child: _DetailStat(
-                      label: 'On hand',
+                      label: l10n.inventoryOnHand,
                       value: '${product['quantity']}',
                       icon: Icons.inventory_2_outlined,
                     ),
                   ),
                   Expanded(
                     child: _DetailStat(
-                      label: 'Sell price',
+                      label: l10n.inventorySellPrice,
                       value: money(product['sellingPrice']),
                       icon: Icons.sell_outlined,
                     ),
@@ -184,7 +185,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                   if (widget.state.isOwner)
                     Expanded(
                       child: _DetailStat(
-                        label: 'Cost',
+                        label: l10n.inventoryCost,
                         value: money(product['costPrice']),
                         icon: Icons.payments_outlined,
                       ),
@@ -192,7 +193,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                   else
                     Expanded(
                       child: _DetailStat(
-                        label: 'Reorder at',
+                        label: l10n.inventoryReorderAt,
                         value: '${product['reorderLevel'] ?? 0}',
                         icon: Icons.notifications_none_rounded,
                       ),
@@ -202,15 +203,17 @@ class _InventoryScreenState extends State<InventoryScreen> {
             ),
             const SizedBox(height: 14),
             Text(
-              'Category · ${(product['category'] as Map?)?['name'] ?? 'Uncategorised'}',
+              l10n.inventoryCategoryLine(
+                '${(product['category'] as Map?)?['name'] ?? l10n.inventoryUncategorised}',
+              ),
               style: const TextStyle(color: muted),
             ),
             if (!widget.state.isOwner) ...[
               const SizedBox(height: 12),
               Text(
                 asNum(product['quantity']) <= asNum(product['reorderLevel'])
-                    ? 'Running low. Let the shop owner know so it can be restocked.'
-                    : 'In stock.',
+                    ? l10n.inventoryRunningLow
+                    : l10n.inventoryInStock,
                 style: const TextStyle(color: muted, fontSize: 13),
               ),
             ],
@@ -220,7 +223,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                 children: [
                   Expanded(
                     child: PrimaryButton(
-                      label: 'Edit product',
+                      label: l10n.inventoryEditProduct,
                       icon: Icons.edit_outlined,
                       onPressed: () {
                         Navigator.pop(sheetContext);
@@ -231,7 +234,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: PrimaryButton(
-                      label: 'Adjust stock',
+                      label: l10n.inventoryAdjustStock,
                       icon: Icons.tune_rounded,
                       onPressed: () {
                         Navigator.pop(sheetContext);
@@ -261,7 +264,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                   }
                 },
                 icon: const Icon(Icons.history_rounded),
-                label: const Text('View stock history'),
+                label: Text(l10n.inventoryViewHistory),
               ),
             ],
           ],
@@ -307,17 +310,21 @@ class _InventoryScreenState extends State<InventoryScreen> {
     Map<String, dynamic> product,
     List<dynamic> rows,
   ) {
+    final l10n = context.l10n;
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (_) => _SheetFrame(
-        title: 'Stock history',
-        subtitle: '${product['name']} · ${rows.length} recent movements',
+        title: l10n.inventoryHistoryTitle,
+        subtitle: l10n.inventoryHistorySubtitle(
+          '${product['name']}',
+          rows.length,
+        ),
         child: rows.isEmpty
-            ? const EmptyState(
-                title: 'No movements',
-                message: 'Stock activity will appear here.',
+            ? EmptyState(
+                title: l10n.inventoryNoMovements,
+                message: l10n.inventoryNoMovementsMessage,
               )
             : Column(
                 children: rows.take(25).map((raw) {
@@ -339,7 +346,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                       ),
                     ),
                     title: Text(
-                      item['reason'] ?? '${item['movementType']}',
+                      _movementLabel(l10n, item),
                       style: const TextStyle(
                         fontWeight: FontWeight.w600,
                         color: ink,
@@ -362,6 +369,27 @@ class _InventoryScreenState extends State<InventoryScreen> {
       ),
     );
   }
+}
+
+/// The server stores fixed English reasons for automatic movements; show those
+/// in the app's language. Reasons typed by the owner are shown as written.
+String _movementLabel(AppLocalizations l10n, Map item) {
+  final reason = item['reason'];
+  if (reason is String) {
+    if (reason == 'Opening stock') return l10n.inventoryOpeningStock;
+    if (reason == 'Sale') return l10n.inventoryReasonSale;
+    if (reason == 'Purchase received') return l10n.inventoryReasonPurchase;
+    if (reason.startsWith('Void ')) {
+      return l10n.inventoryReasonVoid(reason.substring(5));
+    }
+    return reason;
+  }
+  return switch (item['movementType']) {
+    'IN' => l10n.inventoryMovementIn,
+    'OUT' => l10n.inventoryMovementOut,
+    'ADJUSTMENT' => l10n.inventoryMovementAdjustment,
+    final type => '$type',
+  };
 }
 
 class _ProductTile extends StatelessWidget {
@@ -403,7 +431,7 @@ class _ProductTile extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    '${product['sku']}  ·  ${((product['category'] as Map?)?['name']) ?? 'No category'}',
+                    '${product['sku']}  ·  ${((product['category'] as Map?)?['name']) ?? context.l10n.inventoryNoCategory}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(color: muted, fontSize: 11),
@@ -445,7 +473,9 @@ class _ProductTile extends StatelessWidget {
                     borderRadius: BorderRadius.circular(30),
                   ),
                   child: Text(
-                    low ? 'LOW' : 'IN STOCK',
+                    low
+                        ? context.l10n.inventoryBadgeLow
+                        : context.l10n.inventoryBadgeInStock,
                     style: TextStyle(
                       fontSize: 9,
                       letterSpacing: .3,
@@ -555,15 +585,16 @@ class _DetailStat extends StatelessWidget {
   );
 }
 
-String? _required(String? value) =>
-    (value ?? '').trim().isEmpty ? 'Required' : null;
+String? _required(String? value) => (value ?? '').trim().isEmpty
+    ? KooLocalizations.current.inventoryRequired
+    : null;
 String? _amount(String? value) =>
     double.tryParse(value ?? '') == null || double.parse(value!) < 0
-    ? 'Enter a valid amount'
+    ? KooLocalizations.current.inventoryInvalidAmount
     : null;
 String? _whole(String? value) =>
     int.tryParse(value ?? '') == null || int.parse(value!) < 0
-    ? 'Use a whole number'
+    ? KooLocalizations.current.inventoryWholeNumber
     : null;
 
 class _ProductFormSheet extends StatefulWidget {
@@ -612,8 +643,10 @@ class _ProductFormSheetState extends State<_ProductFormSheet> {
       }
     } catch (error) {
       if (mounted) {
-        final where = source == ImageSource.camera ? 'camera' : 'photo library';
-        showMessage(context, 'Could not open the $where: $error', error: true);
+        final message = source == ImageSource.camera
+            ? context.l10n.inventoryPhotoCameraError('$error')
+            : context.l10n.inventoryPhotoGalleryError('$error');
+        showMessage(context, message, error: true);
       }
     }
   }
@@ -655,9 +688,9 @@ class _ProductFormSheetState extends State<_ProductFormSheet> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Photo (optional)',
-                style: TextStyle(color: ink, fontWeight: FontWeight.w600),
+              Text(
+                context.l10n.inventoryPhotoOptional,
+                style: const TextStyle(color: ink, fontWeight: FontWeight.w600),
               ),
               Wrap(
                 spacing: 4,
@@ -665,12 +698,12 @@ class _ProductFormSheetState extends State<_ProductFormSheet> {
                   TextButton.icon(
                     onPressed: () => _pickPhoto(ImageSource.camera),
                     icon: const Icon(Icons.photo_camera_outlined, size: 18),
-                    label: const Text('Camera'),
+                    label: Text(context.l10n.inventoryPhotoTake),
                   ),
                   TextButton.icon(
                     onPressed: () => _pickPhoto(ImageSource.gallery),
                     icon: const Icon(Icons.photo_library_outlined, size: 18),
-                    label: const Text('Gallery'),
+                    label: Text(context.l10n.inventoryPhotoGallery),
                   ),
                   if (hasPhoto)
                     TextButton(
@@ -678,7 +711,7 @@ class _ProductFormSheetState extends State<_ProductFormSheet> {
                         _photo = null;
                         _removePhoto = _isEdit;
                       }),
-                      child: const Text('Remove'),
+                      child: Text(context.l10n.remove),
                     ),
                 ],
               ),
@@ -718,7 +751,9 @@ class _ProductFormSheetState extends State<_ProductFormSheet> {
 
   @override
   Widget build(BuildContext context) => _SheetFrame(
-    title: _isEdit ? 'Edit product' : 'Add a product',
+    title: _isEdit
+        ? context.l10n.inventoryEditProduct
+        : context.l10n.inventoryAddAProduct,
     child: Form(
       key: _form,
       child: Column(
@@ -728,20 +763,26 @@ class _ProductFormSheetState extends State<_ProductFormSheet> {
           const SizedBox(height: 14),
           TextFormField(
             controller: _name,
-            decoration: const InputDecoration(labelText: 'Product name'),
+            decoration: InputDecoration(
+              labelText: context.l10n.inventoryProductName,
+            ),
             validator: _required,
           ),
           const SizedBox(height: 11),
           TextFormField(
             controller: _sku,
             textCapitalization: TextCapitalization.characters,
-            decoration: const InputDecoration(labelText: 'SKU / item code'),
+            decoration: InputDecoration(
+              labelText: context.l10n.inventorySkuField,
+            ),
             validator: _required,
           ),
           const SizedBox(height: 11),
           DropdownButtonFormField<String>(
             initialValue: _categoryId,
-            decoration: const InputDecoration(labelText: 'Category'),
+            decoration: InputDecoration(
+              labelText: context.l10n.inventoryCategory,
+            ),
             items: widget.state.categories.map((raw) {
               final category = raw as Map;
               return DropdownMenuItem(
@@ -760,7 +801,9 @@ class _ProductFormSheetState extends State<_ProductFormSheet> {
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),
-                  decoration: const InputDecoration(labelText: 'Cost price'),
+                  decoration: InputDecoration(
+                    labelText: context.l10n.inventoryCostPrice,
+                  ),
                   validator: _amount,
                 ),
               ),
@@ -771,7 +814,9 @@ class _ProductFormSheetState extends State<_ProductFormSheet> {
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),
-                  decoration: const InputDecoration(labelText: 'Selling price'),
+                  decoration: InputDecoration(
+                    labelText: context.l10n.inventorySellingPrice,
+                  ),
                   validator: _amount,
                 ),
               ),
@@ -782,8 +827,8 @@ class _ProductFormSheetState extends State<_ProductFormSheet> {
             TextFormField(
               controller: _reorder,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                labelText: 'Low stock alert at',
+              decoration: InputDecoration(
+                labelText: context.l10n.inventoryLowStockAlert,
               ),
               validator: _whole,
             )
@@ -794,8 +839,8 @@ class _ProductFormSheetState extends State<_ProductFormSheet> {
                   child: TextFormField(
                     controller: _opening,
                     keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(
-                      labelText: 'Opening stock',
+                    decoration: InputDecoration(
+                      labelText: context.l10n.inventoryOpeningStock,
                     ),
                     validator: _whole,
                   ),
@@ -805,8 +850,8 @@ class _ProductFormSheetState extends State<_ProductFormSheet> {
                   child: TextFormField(
                     controller: _reorder,
                     keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(
-                      labelText: 'Low stock alert at',
+                    decoration: InputDecoration(
+                      labelText: context.l10n.inventoryLowStockAlert,
                     ),
                     validator: _whole,
                   ),
@@ -815,10 +860,13 @@ class _ProductFormSheetState extends State<_ProductFormSheet> {
             ),
           const SizedBox(height: 19),
           PrimaryButton(
-            label: _isEdit ? 'Save changes' : 'Save product',
+            label: _isEdit
+                ? context.l10n.inventorySaveChanges
+                : context.l10n.inventorySaveProduct,
             icon: Icons.check_rounded,
             onPressed: () async {
               if (!_form.currentState!.validate()) return;
+              final l10n = context.l10n;
               final payload = <String, dynamic>{
                 'name': _name.text.trim(),
                 'sku': _sku.text.trim(),
@@ -836,35 +884,42 @@ class _ProductFormSheetState extends State<_ProductFormSheet> {
               String? photoError;
               FocusScope.of(context).unfocus();
               Navigator.pop(context);
-              await performAction(parentContext, widget.state, () async {
-                final String productId;
-                if (isEdit) {
-                  productId = '${widget.product!['id']}';
-                  await api.patch('/products/$productId', payload);
-                } else {
-                  final created = await api.post('/products', payload) as Map;
-                  productId = '${created['id']}';
-                }
-                // The product is saved even if the photo step fails.
-                try {
-                  if (photo != null) {
-                    await api.uploadFile(
-                      '/products/$productId/image',
-                      field: 'image',
-                      file: photo,
-                    );
-                  } else if (removePhoto) {
-                    await api.delete('/products/$productId/image');
+              await performAction(
+                parentContext,
+                widget.state,
+                () async {
+                  final String productId;
+                  if (isEdit) {
+                    productId = '${widget.product!['id']}';
+                    await api.patch('/products/$productId', payload);
+                  } else {
+                    final created = await api.post('/products', payload) as Map;
+                    productId = '${created['id']}';
                   }
-                } on ApiException catch (error) {
-                  photoError = error.message;
-                }
-                await widget.state.refresh();
-              }, success: isEdit ? 'Product updated' : 'Product added');
+                  // The product is saved even if the photo step fails.
+                  try {
+                    if (photo != null) {
+                      await api.uploadFile(
+                        '/products/$productId/image',
+                        field: 'image',
+                        file: photo,
+                      );
+                    } else if (removePhoto) {
+                      await api.delete('/products/$productId/image');
+                    }
+                  } on ApiException catch (error) {
+                    photoError = error.message;
+                  }
+                  await widget.state.refresh();
+                },
+                success: isEdit
+                    ? l10n.inventoryProductUpdated
+                    : l10n.inventoryProductAdded,
+              );
               if (photoError != null && parentContext.mounted) {
                 showMessage(
                   parentContext,
-                  'The product was saved, but its photo was not: $photoError',
+                  parentContext.l10n.inventoryPhotoNotSaved(photoError!),
                   error: true,
                 );
               }
@@ -904,24 +959,26 @@ class _AdjustmentSheetState extends State<_AdjustmentSheet> {
 
   @override
   Widget build(BuildContext context) => _SheetFrame(
-    title: 'Adjust stock',
-    subtitle:
-        '${widget.product['name']} · ${widget.product['quantity']} on hand',
+    title: context.l10n.inventoryAdjustStock,
+    subtitle: context.l10n.inventoryAdjustSubtitle(
+      '${widget.product['name']}',
+      '${widget.product['quantity']}',
+    ),
     child: Form(
       key: _form,
       child: Column(
         children: [
           SegmentedButton<bool>(
-            segments: const [
+            segments: [
               ButtonSegment(
                 value: true,
-                label: Text('Add stock'),
-                icon: Icon(Icons.add_rounded),
+                label: Text(context.l10n.inventoryAddStock),
+                icon: const Icon(Icons.add_rounded),
               ),
               ButtonSegment(
                 value: false,
-                label: Text('Remove'),
-                icon: Icon(Icons.remove_rounded),
+                label: Text(context.l10n.remove),
+                icon: const Icon(Icons.remove_rounded),
               ),
             ],
             selected: {_add},
@@ -931,21 +988,26 @@ class _AdjustmentSheetState extends State<_AdjustmentSheet> {
           TextFormField(
             controller: _count,
             keyboardType: TextInputType.number,
-            decoration: const InputDecoration(labelText: 'Quantity'),
+            decoration: InputDecoration(
+              labelText: context.l10n.inventoryQuantity,
+            ),
             validator: _whole,
           ),
           const SizedBox(height: 11),
           TextFormField(
             controller: _reason,
-            decoration: const InputDecoration(labelText: 'Reason'),
+            decoration: InputDecoration(
+              labelText: context.l10n.inventoryReason,
+            ),
             validator: _required,
           ),
           const SizedBox(height: 19),
           PrimaryButton(
-            label: 'Save adjustment',
+            label: context.l10n.inventorySaveAdjustment,
             icon: Icons.check_rounded,
             onPressed: () async {
               if (!_form.currentState!.validate()) return;
+              final l10n = context.l10n;
               final value = int.parse(_count.text) * (_add ? 1 : -1);
               final reasonText = _reason.text.trim();
               FocusScope.of(context).unfocus();
@@ -957,7 +1019,7 @@ class _AdjustmentSheetState extends State<_AdjustmentSheet> {
                   'reason': reasonText,
                 });
                 await widget.state.refresh();
-              }, success: 'Stock updated');
+              }, success: l10n.inventoryStockUpdated);
             },
           ),
         ],

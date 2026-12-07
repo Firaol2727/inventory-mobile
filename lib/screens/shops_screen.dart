@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/app_state.dart';
+import '../l10n/l10n.dart';
 import '../widgets/common.dart';
 
 /// Lists every shop the signed-in user belongs to, lets them switch between
@@ -12,12 +13,12 @@ class ShopsScreen extends StatelessWidget {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: state,
     builder: (context, _) => Scaffold(
-      appBar: AppBar(title: const Text('Your shops')),
+      appBar: AppBar(title: Text(context.l10n.shopsTitle)),
       floatingActionButton: state.canCreateShops
           ? FloatingActionButton.extended(
               onPressed: () => _add(context),
               icon: const Icon(Icons.add_business_outlined),
-              label: const Text('Add shop'),
+              label: Text(context.l10n.shopsAdd),
             )
           : null,
       body: RefreshIndicator(
@@ -27,16 +28,18 @@ class ShopsScreen extends StatelessWidget {
           children: [
             Text(
               state.canCreateShops
-                  ? 'You own ${state.ownedShopCount} of ${state.maxOwnedShops} shops. '
-                        'Each shop has its own stock, staff and subscription.'
-                  : 'Shops you work in. Only shop owners can add shops.',
+                  ? context.l10n.shopsOwnerSummary(
+                      state.ownedShopCount,
+                      state.maxOwnedShops,
+                    )
+                  : context.l10n.shopsStaffSummary,
               style: const TextStyle(color: muted, fontSize: 13),
             ),
             const SizedBox(height: 14),
             if (state.shops.isEmpty)
-              const EmptyState(
-                title: 'No shops found',
-                message: 'Pull down to refresh.',
+              EmptyState(
+                title: context.l10n.shopsNoneFound,
+                message: context.l10n.shopsPullToRefresh,
                 icon: Icons.storefront_outlined,
               ),
             for (final shop in state.shops.cast<Map>()) ...[
@@ -59,7 +62,7 @@ class ShopsScreen extends StatelessWidget {
       context,
       state,
       () => state.switchShop('${shop['id']}'),
-      success: 'Switched to ${shop['name']}',
+      success: context.l10n.shopsSwitchedTo('${shop['name']}'),
     );
     if (context.mounted && state.currentShop?['id'] == shop['id']) {
       Navigator.of(context).popUntil((route) => route.isFirst);
@@ -67,10 +70,11 @@ class ShopsScreen extends StatelessWidget {
   }
 
   Future<void> _add(BuildContext context) async {
+    final l10n = context.l10n;
     if (!state.canAddShop) {
       showMessage(
         context,
-        'You can own up to ${state.maxOwnedShops} shops.',
+        l10n.shopsLimitReached(state.maxOwnedShops),
         error: true,
       );
       return;
@@ -80,7 +84,7 @@ class ShopsScreen extends StatelessWidget {
     final shopName = await showDialog<String>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Add a shop'),
+        title: Text(l10n.shopsAddDialogTitle),
         content: Form(
           key: form,
           child: Column(
@@ -91,19 +95,18 @@ class ShopsScreen extends StatelessWidget {
                 controller: name,
                 autofocus: true,
                 textCapitalization: TextCapitalization.words,
-                decoration: const InputDecoration(labelText: 'Shop name'),
+                decoration: InputDecoration(labelText: l10n.shopsNameLabel),
                 validator: (value) {
                   final text = value?.trim() ?? '';
-                  if (text.isEmpty) return 'Enter a shop name';
-                  if (text.length > 180) return 'Use at most 180 characters';
+                  if (text.isEmpty) return l10n.shopsNameEmpty;
+                  if (text.length > 180) return l10n.shopsNameTooLong(180);
                   return null;
                 },
               ),
               const SizedBox(height: 12),
-              const Text(
-                'New shops need a subscription before you can record stock '
-                'or sales. You can choose a plan right after creating it.',
-                style: TextStyle(color: muted, fontSize: 12),
+              Text(
+                l10n.shopsNewShopNote,
+                style: const TextStyle(color: muted, fontSize: 12),
               ),
             ],
           ),
@@ -111,14 +114,14 @@ class ShopsScreen extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cancel'),
+            child: Text(l10n.cancel),
           ),
           FilledButton(
             onPressed: () {
               if (!form.currentState!.validate()) return;
               Navigator.pop(dialogContext, name.text.trim());
             },
-            child: const Text('Create shop'),
+            child: Text(l10n.shopsCreate),
           ),
         ],
       ),
@@ -130,7 +133,7 @@ class ShopsScreen extends StatelessWidget {
       context,
       state,
       () => state.createShop(shopName),
-      success: '$shopName created. Choose a plan to start using it.',
+      success: l10n.shopsCreated(shopName),
     );
     if (context.mounted && state.currentShop?['id'] != before) {
       Navigator.of(context).popUntil((route) => route.isFirst);
@@ -146,15 +149,18 @@ class _ShopTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final current = shop['current'] == true;
-    final role = shop['role'] == 'OWNER' ? 'Owner' : 'Sales staff';
+    final l10n = context.l10n;
+    final role = shop['role'] == 'OWNER'
+        ? l10n.shopsRoleOwner
+        : l10n.shopsRoleSales;
     final status = (shop['subscription'] as Map?)?['status'];
     final planLabel = switch (status) {
-      'trialing' => 'Free trial',
-      'active' => 'Active plan',
-      'expired' => 'No active plan',
-      'past_due' => 'Payment overdue',
-      'canceled' => 'Canceled',
-      _ => 'Plan unknown',
+      'trialing' => l10n.shopsPlanTrial,
+      'active' => l10n.shopsPlanActive,
+      'expired' => l10n.shopBarNoPlan,
+      'past_due' => l10n.shopsPlanOverdue,
+      'canceled' => l10n.shopsPlanCanceled,
+      _ => l10n.shopsPlanUnknown,
     };
     return InkWell(
       onTap: onTap,
@@ -176,9 +182,9 @@ class _ShopTile extends StatelessWidget {
           ),
           subtitle: Text('$role · $planLabel'),
           trailing: current
-              ? const Text(
-                  'Current',
-                  style: TextStyle(
+              ? Text(
+                  l10n.shopsCurrent,
+                  style: const TextStyle(
                     color: green,
                     fontWeight: FontWeight.w700,
                     fontSize: 12,

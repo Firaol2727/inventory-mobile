@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:koo/l10n/l10n.dart';
 import 'package:koo/core/api_client.dart';
 import 'package:koo/core/app_state.dart';
 import 'package:koo/core/identity.dart';
@@ -99,7 +100,13 @@ void main() {
   testWidgets('sign up with only a phone number', (tester) async {
     final api = _FakeApi();
     final state = AppState(api, _FakeTokenStore());
-    await tester.pumpWidget(MaterialApp(home: AuthScreen(state: state)));
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: KooLocalizations.delegates,
+        supportedLocales: KooLocalizations.supportedLocales,
+        home: AuthScreen(state: state),
+      ),
+    );
     await tester.tap(find.text('First time here? Create a shop account'));
     await tester.pump();
     expect(find.text('You can add the other one later'), findsOneWidget);
@@ -132,7 +139,13 @@ void main() {
   ) async {
     final api = _FakeApi();
     final state = AppState(api, _FakeTokenStore());
-    await tester.pumpWidget(MaterialApp(home: AuthScreen(state: state)));
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: KooLocalizations.delegates,
+        supportedLocales: KooLocalizations.supportedLocales,
+        home: AuthScreen(state: state),
+      ),
+    );
     await tester.enterText(
       find.widgetWithText(TextFormField, 'Phone or email'),
       '12345',
@@ -155,7 +168,13 @@ void main() {
   ) async {
     final api = _FakeApi();
     final state = AppState(api, _FakeTokenStore());
-    await tester.pumpWidget(MaterialApp(home: AuthScreen(state: state)));
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: KooLocalizations.delegates,
+        supportedLocales: KooLocalizations.supportedLocales,
+        home: AuthScreen(state: state),
+      ),
+    );
     await tester.enterText(
       find.widgetWithText(TextFormField, 'Phone or email'),
       '0911223344',
@@ -174,7 +193,13 @@ void main() {
   testWidgets('add an email to a phone account', (tester) async {
     final api = _FakeApi();
     final state = AppState(api, _FakeTokenStore())..phone = '+251911223344';
-    await tester.pumpWidget(MaterialApp(home: ContactScreen(state: state)));
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: KooLocalizations.delegates,
+        supportedLocales: KooLocalizations.supportedLocales,
+        home: ContactScreen(state: state),
+      ),
+    );
 
     expect(find.text('+251911223344'), findsOneWidget);
     await tester.enterText(
@@ -204,7 +229,13 @@ void main() {
   testWidgets('cannot clear both phone and email', (tester) async {
     final api = _FakeApi();
     final state = AppState(api, _FakeTokenStore())..phone = '+251911223344';
-    await tester.pumpWidget(MaterialApp(home: ContactScreen(state: state)));
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: KooLocalizations.delegates,
+        supportedLocales: KooLocalizations.supportedLocales,
+        home: ContactScreen(state: state),
+      ),
+    );
     await tester.enterText(
       find.widgetWithText(TextFormField, 'Phone number'),
       '',

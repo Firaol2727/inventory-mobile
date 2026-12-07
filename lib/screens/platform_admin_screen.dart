@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/app_state.dart';
+import '../l10n/l10n.dart';
 import '../widgets/common.dart';
 
 class PlatformAdminScreen extends StatefulWidget {
@@ -17,14 +18,23 @@ class _PlatformAdminScreenState extends State<PlatformAdminScreen> {
   String? _error;
 
   @override
-  void initState() { super.initState(); _load(); }
+  void initState() {
+    super.initState();
+    _load();
+  }
 
   Future<void> _load() async {
-    setState(() { _loading = true; _error = null; });
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
     try {
       final results = await Future.wait([
         widget.state.api.get('/platform/subscription-plans'),
-        widget.state.api.get('/platform/payment-requests', query: {'status': 'pending'}),
+        widget.state.api.get(
+          '/platform/payment-requests',
+          query: {'status': 'pending'},
+        ),
       ]);
       if (!mounted) return;
       setState(() {
@@ -39,84 +49,208 @@ class _PlatformAdminScreenState extends State<PlatformAdminScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => Column(children: [
-    PageHeader(
-      title: 'Subscription review',
-      subtitle: 'Plans and manual payment approvals',
-      action: IconButton(onPressed: widget.state.signOut, tooltip: 'Sign out', icon: const Icon(Icons.logout_rounded)),
-    ),
-    Expanded(child: RefreshIndicator(
-      onRefresh: _load,
-      child: ListView(padding: const EdgeInsets.fromLTRB(20, 0, 20, 28), children: [
-        if (_error != null) SurfaceCard(child: Text(_error!, style: const TextStyle(color: Color(0xffa63f39)))),
-        const SectionTitle('Plan prices and payment instructions'),
-        const SizedBox(height: 10),
-        if (_plans.isEmpty && _loading) const Center(child: CircularProgressIndicator()),
-        ..._plans.map((raw) => _planCard(raw as Map)),
-        const SizedBox(height: 18),
-        SectionTitle('Pending payment requests', trailing: Text('${_requests.length}', style: const TextStyle(color: muted))),
-        const SizedBox(height: 10),
-        if (_requests.isEmpty)
-          const SurfaceCard(child: Text('No payment requests are waiting for review.', style: TextStyle(color: muted)))
-        else
-          ..._requests.map((raw) => _paymentCard(raw as Map)),
-      ]),
-    )),
-  ]);
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(
+      children: [
+        PageHeader(
+          title: l10n.adminTitle,
+          subtitle: l10n.adminSubtitle,
+          action: IconButton(
+            onPressed: widget.state.signOut,
+            tooltip: l10n.adminSignOut,
+            icon: const Icon(Icons.logout_rounded),
+          ),
+        ),
+        Expanded(
+          child: RefreshIndicator(
+            onRefresh: _load,
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
+              children: [
+                if (_error != null)
+                  SurfaceCard(
+                    child: Text(
+                      _error!,
+                      style: const TextStyle(color: Color(0xffa63f39)),
+                    ),
+                  ),
+                SectionTitle(l10n.adminPlansSection),
+                const SizedBox(height: 10),
+                if (_plans.isEmpty && _loading)
+                  const Center(child: CircularProgressIndicator()),
+                ..._plans.map((raw) => _planCard(raw as Map)),
+                const SizedBox(height: 18),
+                SectionTitle(
+                  l10n.adminPendingSection,
+                  trailing: Text(
+                    '${_requests.length}',
+                    style: const TextStyle(color: muted),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                if (_requests.isEmpty)
+                  SurfaceCard(
+                    child: Text(
+                      l10n.adminNoPending,
+                      style: const TextStyle(color: muted),
+                    ),
+                  )
+                else
+                  ..._requests.map((raw) => _paymentCard(raw as Map)),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 
   Widget _planCard(Map plan) {
+    final l10n = context.l10n;
     final months = asNum(plan['durationMonths']).toInt();
-    final price = plan['price'] == null ? 'Not set' : '${plan['currency']} ${asDouble(plan['price']).toStringAsFixed(2)}';
+    final price = plan['price'] == null
+        ? l10n.adminPriceNotSet
+        : '${plan['currency']} ${asDouble(plan['price']).toStringAsFixed(2)}';
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
-      child: SurfaceCard(padding: const EdgeInsets.all(14), child: Row(children: [
-        const CircleAvatar(backgroundColor: Color(0xffe7eef8), child: Icon(Icons.sell_outlined, color: green)),
-        const SizedBox(width: 11),
-        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('$months month${months == 1 ? '' : 's'} · $price', style: const TextStyle(color: ink, fontWeight: FontWeight.w700)),
-          Text(plan['active'] == true ? 'Available to customers' : 'Hidden until configured and activated', style: const TextStyle(color: muted, fontSize: 11)),
-        ])),
-        IconButton(onPressed: () => _editPlan(plan), tooltip: 'Edit plan', icon: const Icon(Icons.edit_outlined, color: green)),
-      ])),
+      child: SurfaceCard(
+        padding: const EdgeInsets.all(14),
+        child: Row(
+          children: [
+            const CircleAvatar(
+              backgroundColor: Color(0xffe7eef8),
+              child: Icon(Icons.sell_outlined, color: green),
+            ),
+            const SizedBox(width: 11),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.adminPlanLine(months, price),
+                    style: const TextStyle(
+                      color: ink,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  Text(
+                    plan['active'] == true
+                        ? l10n.adminPlanAvailable
+                        : l10n.adminPlanHidden,
+                    style: const TextStyle(color: muted, fontSize: 11),
+                  ),
+                ],
+              ),
+            ),
+            IconButton(
+              onPressed: () => _editPlan(plan),
+              tooltip: l10n.adminEditPlan,
+              icon: const Icon(Icons.edit_outlined, color: green),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
   Widget _paymentCard(Map request) {
+    final l10n = context.l10n;
     final months = asNum(request['durationMonths']).toInt();
-    final payer = '${request['payerName']} · ${request['paymentChannel']}'.replaceAll('_', ' ');
+    final channel = switch (request['paymentChannel']) {
+      'bank_transfer' => l10n.adminChannelBank,
+      'mobile_money' => l10n.adminChannelMobileMoney,
+      'other' => l10n.adminChannelOther,
+      final other => '$other'.replaceAll('_', ' '),
+    };
+    final payer =
+        '${'${request['payerName']}'.replaceAll('_', ' ')} · $channel';
     return Padding(
       padding: const EdgeInsets.only(bottom: 9),
-      child: SurfaceCard(padding: const EdgeInsets.all(14), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('${request['shopName']} · $months month${months == 1 ? '' : 's'}', style: const TextStyle(color: ink, fontWeight: FontWeight.w800)),
-        const SizedBox(height: 5),
-        Text('${request['currency']} ${asDouble(request['amount']).toStringAsFixed(2)} · $payer', style: const TextStyle(color: muted, fontSize: 12)),
-        Text('Bank/provider: ${request['bankOrProvider'] ?? '—'} · Transaction: ${request['transactionNumber']}', style: const TextStyle(color: muted, fontSize: 12)),
-        Text('Owner: ${request['requestedBy']?['fullName'] ?? request['requestedBy']?['email'] ?? request['requestedBy']?['phone']}', style: const TextStyle(color: muted, fontSize: 12)),
-        const SizedBox(height: 12),
-        Row(children: [
-          Expanded(child: OutlinedButton.icon(onPressed: () => _review(request, approve: false), icon: const Icon(Icons.close_rounded), label: const Text('Reject'))),
-          const SizedBox(width: 10),
-          Expanded(child: FilledButton.icon(onPressed: () => _review(request, approve: true), icon: const Icon(Icons.check_rounded), label: const Text('Approve'))),
-        ]),
-      ])),
+      child: SurfaceCard(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l10n.adminRequestTitle('${request['shopName']}', months),
+              style: const TextStyle(color: ink, fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 5),
+            Text(
+              '${request['currency']} ${asDouble(request['amount']).toStringAsFixed(2)} · $payer',
+              style: const TextStyle(color: muted, fontSize: 12),
+            ),
+            Text(
+              l10n.adminProviderAndTransaction(
+                '${request['bankOrProvider'] ?? '—'}',
+                '${request['transactionNumber']}',
+              ),
+              style: const TextStyle(color: muted, fontSize: 12),
+            ),
+            Text(
+              l10n.adminOwner(
+                '${request['requestedBy']?['fullName'] ?? request['requestedBy']?['email'] ?? request['requestedBy']?['phone']}',
+              ),
+              style: const TextStyle(color: muted, fontSize: 12),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () => _review(request, approve: false),
+                    icon: const Icon(Icons.close_rounded),
+                    label: Text(l10n.adminReject),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: FilledButton.icon(
+                    onPressed: () => _review(request, approve: true),
+                    icon: const Icon(Icons.check_rounded),
+                    label: Text(l10n.adminApprove),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 
   Future<void> _editPlan(Map plan) async {
-    final updated = await showDialog<bool>(context: context, builder: (_) => _PlanEditor(plan: plan, state: widget.state));
+    final updated = await showDialog<bool>(
+      context: context,
+      builder: (_) => _PlanEditor(plan: plan, state: widget.state),
+    );
     if (updated == true && mounted) await _load();
   }
 
   Future<void> _review(Map request, {required bool approve}) async {
+    final l10n = context.l10n;
     final noteController = TextEditingController();
     final note = await showDialog<String?>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(approve ? 'Approve payment?' : 'Reject payment?'),
-        content: TextField(controller: noteController, maxLines: 2, decoration: const InputDecoration(labelText: 'Review note (optional)')),
+        title: Text(approve ? l10n.adminApproveTitle : l10n.adminRejectTitle),
+        content: TextField(
+          controller: noteController,
+          maxLines: 2,
+          decoration: InputDecoration(labelText: l10n.adminReviewNote),
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(context, noteController.text.trim()), child: Text(approve ? 'Approve plan' : 'Reject request')),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, noteController.text.trim()),
+            child: Text(
+              approve ? l10n.adminApprovePlan : l10n.adminRejectRequest,
+            ),
+          ),
         ],
       ),
     );
@@ -124,9 +258,16 @@ class _PlatformAdminScreenState extends State<PlatformAdminScreen> {
     if (note == null || !mounted) return;
     try {
       final action = approve ? 'approve' : 'reject';
-      await widget.state.api.post('/platform/payment-requests/${request['id']}/$action', {'reviewNote': note});
+      await widget.state.api.post(
+        '/platform/payment-requests/${request['id']}/$action',
+        {'reviewNote': note},
+      );
       await _load();
-      if (mounted) showMessage(context, approve ? 'Plan activated' : 'Payment request rejected');
+      if (mounted)
+        showMessage(
+          context,
+          approve ? l10n.adminPlanActivated : l10n.adminRequestRejected,
+        );
     } catch (error) {
       if (mounted) showMessage(context, '$error', error: true);
     }
@@ -152,41 +293,99 @@ class _PlanEditorState extends State<_PlanEditor> {
   @override
   void initState() {
     super.initState();
-    _price = TextEditingController(text: widget.plan['price']?.toString() ?? '');
-    _currency = TextEditingController(text: widget.plan['currency']?.toString() ?? 'ETB');
-    _instructions = TextEditingController(text: widget.plan['paymentInstructions']?.toString() ?? '');
+    _price = TextEditingController(
+      text: widget.plan['price']?.toString() ?? '',
+    );
+    _currency = TextEditingController(
+      text: widget.plan['currency']?.toString() ?? 'ETB',
+    );
+    _instructions = TextEditingController(
+      text: widget.plan['paymentInstructions']?.toString() ?? '',
+    );
     _active = widget.plan['active'] == true;
   }
 
   @override
-  void dispose() { _price.dispose(); _currency.dispose(); _instructions.dispose(); super.dispose(); }
+  void dispose() {
+    _price.dispose();
+    _currency.dispose();
+    _instructions.dispose();
+    super.dispose();
+  }
 
   @override
-  Widget build(BuildContext context) => AlertDialog(
-    title: Text('Configure ${widget.plan['durationMonths']} month plan'),
-    content: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
-      TextField(controller: _price, keyboardType: const TextInputType.numberWithOptions(decimal: true), decoration: const InputDecoration(labelText: 'Price')),
-      const SizedBox(height: 10),
-      TextField(controller: _currency, textCapitalization: TextCapitalization.characters, maxLength: 3, decoration: const InputDecoration(labelText: 'Currency code')),
-      TextField(controller: _instructions, maxLines: 4, decoration: const InputDecoration(labelText: 'Payment instructions')),
-      SwitchListTile(value: _active, onChanged: (value) => setState(() => _active = value), title: const Text('Make available to customers'), contentPadding: EdgeInsets.zero),
-      if (_error != null) Text(_error!, style: const TextStyle(color: Color(0xffa63f39))),
-    ])),
-    actions: [
-      TextButton(onPressed: _saving ? null : () => Navigator.pop(context), child: const Text('Cancel')),
-      FilledButton(onPressed: _saving ? null : _save, child: _saving ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Text('Save plan')),
-    ],
-  );
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(l10n.adminConfigureTitle('${widget.plan['durationMonths']}')),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: _price,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              decoration: InputDecoration(labelText: l10n.adminPrice),
+            ),
+            const SizedBox(height: 10),
+            TextField(
+              controller: _currency,
+              textCapitalization: TextCapitalization.characters,
+              maxLength: 3,
+              decoration: InputDecoration(labelText: l10n.adminCurrencyCode),
+            ),
+            TextField(
+              controller: _instructions,
+              maxLines: 4,
+              decoration: InputDecoration(
+                labelText: l10n.adminPaymentInstructions,
+              ),
+            ),
+            SwitchListTile(
+              value: _active,
+              onChanged: (value) => setState(() => _active = value),
+              title: Text(l10n.adminMakeAvailable),
+              contentPadding: EdgeInsets.zero,
+            ),
+            if (_error != null)
+              Text(_error!, style: const TextStyle(color: Color(0xffa63f39))),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: _saving ? null : () => Navigator.pop(context),
+          child: Text(l10n.cancel),
+        ),
+        FilledButton(
+          onPressed: _saving ? null : _save,
+          child: _saving
+              ? const SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : Text(l10n.adminSavePlan),
+        ),
+      ],
+    );
+  }
 
   Future<void> _save() async {
-    setState(() { _saving = true; _error = null; });
+    setState(() {
+      _saving = true;
+      _error = null;
+    });
     try {
-      await widget.state.api.patch('/platform/subscription-plans/${widget.plan['key']}', {
-        'price': double.parse(_price.text.trim()),
-        'currency': _currency.text.trim().toUpperCase(),
-        'paymentInstructions': _instructions.text.trim(),
-        'active': _active,
-      });
+      await widget.state.api
+          .patch('/platform/subscription-plans/${widget.plan['key']}', {
+            'price': double.parse(_price.text.trim()),
+            'currency': _currency.text.trim().toUpperCase(),
+            'paymentInstructions': _instructions.text.trim(),
+            'active': _active,
+          });
       if (mounted) Navigator.pop(context, true);
     } catch (error) {
       if (mounted) setState(() => _error = '$error');

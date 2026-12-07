@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../core/api_client.dart';
 import '../core/app_state.dart';
+import '../l10n/l10n.dart';
 import '../widgets/common.dart';
 import 'staff_performance_screen.dart';
 
@@ -66,20 +67,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
     _ReportPeriod.yearly => '$_year',
   };
 
-  static const _months = [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
-  ];
+  List<String> get _months => context.l10n.monthsShort.split(' ');
   String _monthName(int month) => _months[month - 1];
   String _dateLabel(DateTime date) =>
       '${date.day} ${_monthName(date.month)} ${date.year}';
@@ -118,6 +106,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final summary = _report?['summary'] as Map? ?? const {};
     final rows = _report?['rows'] as List? ?? const [];
     final products = widget.state.products.where((raw) {
@@ -129,18 +118,27 @@ class _ReportsScreenState extends State<ReportsScreen> {
     return Column(
       children: [
         PageHeader(
-          title: widget.state.isOwner ? 'Reports' : 'My sales',
+          title: widget.state.isOwner ? l10n.tabReports : l10n.tabMySales,
           subtitle: widget.state.isOwner
               ? _rangeLabel
-              : 'Only sales you made · $_rangeLabel',
+              : l10n.reportsOnlyYourSales(_rangeLabel),
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
           child: SegmentedButton<_ReportPeriod>(
-            segments: const [
-              ButtonSegment(value: _ReportPeriod.weekly, label: Text('Week')),
-              ButtonSegment(value: _ReportPeriod.monthly, label: Text('Month')),
-              ButtonSegment(value: _ReportPeriod.yearly, label: Text('Year')),
+            segments: [
+              ButtonSegment(
+                value: _ReportPeriod.weekly,
+                label: Text(l10n.reportsWeek),
+              ),
+              ButtonSegment(
+                value: _ReportPeriod.monthly,
+                label: Text(l10n.reportsMonth),
+              ),
+              ButtonSegment(
+                value: _ReportPeriod.yearly,
+                label: Text(l10n.reportsYear),
+              ),
             ],
             selected: {_period},
             onSelectionChanged: (selection) {
@@ -162,7 +160,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
                     flex: 2,
                     child: DropdownButtonFormField<int>(
                       initialValue: _month,
-                      decoration: const InputDecoration(labelText: 'Month'),
+                      decoration: InputDecoration(labelText: l10n.reportsMonth),
                       items: List.generate(
                         12,
                         (i) => DropdownMenuItem(
@@ -183,7 +181,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
                 Expanded(
                   child: DropdownButtonFormField<int>(
                     initialValue: _year,
-                    decoration: const InputDecoration(labelText: 'Year'),
+                    decoration: InputDecoration(labelText: l10n.reportsYear),
                     items: List.generate(7, (i) {
                       final year = DateTime.now().year - i;
                       return DropdownMenuItem(
@@ -210,11 +208,11 @@ class _ReportsScreenState extends State<ReportsScreen> {
                 child: DropdownButtonFormField<String>(
                   initialValue: _categoryId,
                   isExpanded: true,
-                  decoration: const InputDecoration(labelText: 'Category'),
+                  decoration: InputDecoration(labelText: l10n.reportsCategory),
                   items: [
-                    const DropdownMenuItem(
+                    DropdownMenuItem(
                       value: '',
-                      child: Text('All categories'),
+                      child: Text(l10n.reportsAllCategories),
                     ),
                     ...widget.state.categories.map((raw) {
                       final category = raw as Map;
@@ -241,11 +239,11 @@ class _ReportsScreenState extends State<ReportsScreen> {
                 child: DropdownButtonFormField<String>(
                   initialValue: _productId,
                   isExpanded: true,
-                  decoration: const InputDecoration(labelText: 'Product'),
+                  decoration: InputDecoration(labelText: l10n.reportsProduct),
                   items: [
-                    const DropdownMenuItem(
+                    DropdownMenuItem(
                       value: '',
-                      child: Text('All products'),
+                      child: Text(l10n.reportsAllProducts),
                     ),
                     ...products.map((raw) {
                       final product = raw as Map;
@@ -272,9 +270,9 @@ class _ReportsScreenState extends State<ReportsScreen> {
           child: Wrap(
             spacing: 8,
             children: [
-              _groupChip('total', 'Totals'),
-              _groupChip('product', 'By product'),
-              _groupChip('category', 'By category'),
+              _groupChip('total', l10n.reportsTotals),
+              _groupChip('product', l10n.reportsByProduct),
+              _groupChip('category', l10n.reportsByCategory),
             ],
           ),
         ),
@@ -292,7 +290,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
                 else if (_error != null)
                   SurfaceCard(
                     child: EmptyState(
-                      title: 'Could not load report',
+                      title: l10n.reportsLoadError,
                       message: _error!,
                       icon: Icons.cloud_off_outlined,
                     ),
@@ -313,19 +311,18 @@ class _ReportsScreenState extends State<ReportsScreen> {
                   if (_groupBy == 'product') ...[
                     const SizedBox(height: 10),
                     SectionTitle(
-                      'Product breakdown',
+                      l10n.reportsProductBreakdown,
                       trailing: Text(
-                        '${rows.length} items',
+                        l10n.reportsItemCount(rows.length),
                         style: const TextStyle(color: muted, fontSize: 12),
                       ),
                     ),
                     const SizedBox(height: 10),
                     if (rows.isEmpty)
-                      const SurfaceCard(
+                      SurfaceCard(
                         child: EmptyState(
-                          title: 'No sales in this period',
-                          message:
-                              'Products will appear here after completed sales.',
+                          title: l10n.reportsNoSalesInPeriod,
+                          message: l10n.reportsProductsEmpty,
                           icon: Icons.bar_chart_rounded,
                         ),
                       )
@@ -334,19 +331,18 @@ class _ReportsScreenState extends State<ReportsScreen> {
                   ] else if (_groupBy == 'category') ...[
                     const SizedBox(height: 10),
                     SectionTitle(
-                      'Category breakdown',
+                      l10n.reportsCategoryBreakdown,
                       trailing: Text(
-                        '${rows.length} categories',
+                        l10n.reportsCategoryCount(rows.length),
                         style: const TextStyle(color: muted, fontSize: 12),
                       ),
                     ),
                     const SizedBox(height: 10),
                     if (rows.isEmpty)
-                      const SurfaceCard(
+                      SurfaceCard(
                         child: EmptyState(
-                          title: 'No sales in this period',
-                          message:
-                              'Categories will appear here after completed sales.',
+                          title: l10n.reportsNoSalesInPeriod,
+                          message: l10n.reportsCategoriesEmpty,
                           icon: Icons.bar_chart_rounded,
                         ),
                       )
@@ -393,15 +389,9 @@ class _ReportsScreenState extends State<ReportsScreen> {
       };
       final row = series['${date.year}-${date.month}-${date.day}'];
       final label = switch (_period) {
-        _ReportPeriod.weekly => const [
-          'Mon',
-          'Tue',
-          'Wed',
-          'Thu',
-          'Fri',
-          'Sat',
-          'Sun',
-        ][index],
+        _ReportPeriod.weekly => context.l10n.reportsWeekdaysShort.split(
+          ' ',
+        )[index],
         _ReportPeriod.monthly => '${index + 1}',
         _ReportPeriod.yearly => _months[index],
       };
@@ -427,11 +417,11 @@ class _ReportsScreenState extends State<ReportsScreen> {
         ),
         child: const Icon(Icons.leaderboard_outlined, color: green),
       ),
-      title: const Text(
-        'Sales by staff',
-        style: TextStyle(color: ink, fontWeight: FontWeight.w700),
+      title: Text(
+        context.l10n.reportsSalesByStaff,
+        style: const TextStyle(color: ink, fontWeight: FontWeight.w700),
       ),
-      subtitle: const Text('Who sold what, and the profit'),
+      subtitle: Text(context.l10n.reportsSalesByStaffSubtitle),
       trailing: const Icon(Icons.chevron_right_rounded, color: muted),
       onTap: () => Navigator.push(
         context,
@@ -450,7 +440,9 @@ class _ReportsScreenState extends State<ReportsScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            widget.state.isOwner ? 'Sales and net profit' : 'Sales',
+            widget.state.isOwner
+                ? context.l10n.reportsChartTitleOwner
+                : context.l10n.reportsChartTitle,
             style: const TextStyle(
               color: ink,
               fontWeight: FontWeight.w800,
@@ -486,9 +478,9 @@ class _ReportsScreenState extends State<ReportsScreen> {
           Wrap(
             spacing: 18,
             children: [
-              _legend(const Color(0xff177e73), 'Total sales'),
+              _legend(const Color(0xff177e73), context.l10n.reportsTotalSales),
               if (widget.state.isOwner)
-                _legend(const Color(0xfff2a65a), 'Net profit'),
+                _legend(const Color(0xfff2a65a), context.l10n.reportsNetProfit),
             ],
           ),
         ],
@@ -515,33 +507,46 @@ class _ReportsScreenState extends State<ReportsScreen> {
   Widget _summaryGrid(Map summary) => LayoutBuilder(
     builder: (context, constraints) {
       final width = (constraints.maxWidth - 10) / 2;
+      final l10n = context.l10n;
       final metrics = [
-        ('Sales revenue', money(summary['revenue']), Icons.trending_up_rounded),
         (
-          'Units sold',
+          l10n.reportsSalesRevenue,
+          money(summary['revenue']),
+          Icons.trending_up_rounded,
+        ),
+        (
+          l10n.reportsUnitsSold,
           '${asNum(summary['units'])}',
           Icons.inventory_2_outlined,
         ),
         (
-          'Transactions',
+          l10n.reportsTransactions,
           '${asNum(summary['transactions'])}',
           Icons.receipt_long_outlined,
         ),
-        ('Discounts', money(summary['discounts']), Icons.local_offer_outlined),
+        (
+          l10n.reportsDiscounts,
+          money(summary['discounts']),
+          Icons.local_offer_outlined,
+        ),
         if (widget.state.isOwner) ...[
-          ('Cost of goods', money(summary['cost']), Icons.payments_outlined),
           (
-            'Gross profit',
+            l10n.reportsCostOfGoods,
+            money(summary['cost']),
+            Icons.payments_outlined,
+          ),
+          (
+            l10n.reportsGrossProfit,
             money(summary['grossProfit']),
             Icons.show_chart_rounded,
           ),
           (
-            'Expenses',
+            l10n.reportsExpenses,
             money(summary['expenses']),
             Icons.money_off_csred_outlined,
           ),
           (
-            'Net profit',
+            l10n.reportsNetProfit,
             money(summary['netProfit']),
             Icons.account_balance_wallet_outlined,
           ),
@@ -594,7 +599,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '${row['name'] ?? 'Uncategorised'}',
+            '${row['name'] ?? context.l10n.reportsUncategorised}',
             style: const TextStyle(color: ink, fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 8),
@@ -602,11 +607,15 @@ class _ReportsScreenState extends State<ReportsScreen> {
             spacing: 14,
             runSpacing: 6,
             children: [
-              _rowMetric('Units', '${asNum(row['units'])}'),
-              _rowMetric('Revenue', money(row['revenue'])),
-              if (widget.state.isOwner) _rowMetric('Cost', money(row['cost'])),
+              _rowMetric(context.l10n.reportsUnits, '${asNum(row['units'])}'),
+              _rowMetric(context.l10n.reportsRevenue, money(row['revenue'])),
               if (widget.state.isOwner)
-                _rowMetric('Gross profit', money(row['grossProfit'])),
+                _rowMetric(context.l10n.reportsCost, money(row['cost'])),
+              if (widget.state.isOwner)
+                _rowMetric(
+                  context.l10n.reportsGrossProfit,
+                  money(row['grossProfit']),
+                ),
             ],
           ),
         ],

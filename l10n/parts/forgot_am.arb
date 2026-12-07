@@ -1,0 +1,21 @@
+{
+  "forgotTitle": "የይለፍ ቃል ቀይር",
+  "forgotHeading": "የይለፍ ቃልዎን ረሱ?",
+  "forgotIntro": "የሚገቡበትን ስልክ ቁጥር ወይም ኢሜይል ያስገቡ። ባለ 6 አሃዝ ኮድ በSMS ወይም በኢሜይል እንልክልዎታለን።",
+  "forgotSendCode": "ኮድ ላክ",
+  "forgotCodeSentFallback": "ለባለ 6 አሃዝ ኮድ መልዕክቶችዎን ይመልከቱ።",
+  "forgotPasswordChanged": "የይለፍ ቃል ተቀይሯል",
+  "forgotCheckPhone": "ስልክዎን ይመልከቱ",
+  "forgotCheckEmail": "ኢሜይልዎን ይመልከቱ",
+  "forgotEnterCodeFor": "ወደ {identifier} የላክነውን ኮድ ያስገቡና አዲስ የይለፍ ቃል ይምረጡ።",
+  "forgotCodeLabel": "ባለ 6 አሃዝ ኮድ",
+  "forgotCodeInvalid": "የላክንልዎን 6 አሃዞች ያስገቡ",
+  "forgotNewPasswordLabel": "አዲስ የይለፍ ቃል",
+  "forgotNewPasswordHelper": "ቢያንስ 10 ፊደላት",
+  "forgotPasswordTooLong": "ቢበዛ 128 ፊደላት ይጠቀሙ",
+  "forgotSetNewPassword": "አዲስ የይለፍ ቃል አስቀምጥ",
+  "forgotResendIn": "ከ{seconds} ሰከንድ በኋላ አዲስ ኮድ ላክ",
+  "forgotResend": "አዲስ ኮድ ላክ",
+  "forgotChangePhone": "ስልክ ቀይር",
+  "forgotChangeEmail": "ኢሜይል ቀይር"
+}

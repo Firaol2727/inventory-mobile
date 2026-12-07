@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/app_lock.dart';
+import '../l10n/l10n.dart';
 import '../widgets/common.dart';
 import '../widgets/pin_pad.dart';
 
@@ -12,7 +13,7 @@ class AppLockScreen extends StatelessWidget {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: lock,
     builder: (context, _) => Scaffold(
-      appBar: AppBar(title: const Text('App lock')),
+      appBar: AppBar(title: Text(context.l10n.lockAppLockTitle)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
         children: [
@@ -23,21 +24,24 @@ class AppLockScreen extends StatelessWidget {
                 SwitchListTile(
                   value: lock.enabled,
                   activeThumbColor: green,
-                  title: const Text(
-                    'Require a PIN to open Koo',
-                    style: TextStyle(color: ink, fontWeight: FontWeight.w600),
+                  title: Text(
+                    context.l10n.lockRequirePin,
+                    style: const TextStyle(
+                      color: ink,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                   subtitle: Text(
                     lock.enabled
-                        ? '${lock.pinLength}-digit PIN is on'
-                        : 'Off — anyone with this phone can open Koo',
+                        ? context.l10n.lockPinOn(lock.pinLength)
+                        : context.l10n.lockOff,
                   ),
                   onChanged: (on) => on ? _turnOn(context) : _turnOff(context),
                 ),
                 if (lock.enabled)
                   ListTile(
                     leading: const Icon(Icons.password_rounded, color: green),
-                    title: const Text('Change PIN'),
+                    title: Text(context.l10n.lockChangePin),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => _change(context),
                   ),
@@ -45,13 +49,9 @@ class AppLockScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          const Text(
-            'The PIN only protects Koo on this phone. Koo locks when it opens '
-            'and when you come back after 30 seconds away.\n\n'
-            'Forgot your PIN? Choose "Forgot PIN? Sign out" on the lock '
-            'screen and sign in again with your account password. Signing out '
-            'always removes the PIN.',
-            style: TextStyle(color: muted, fontSize: 13, height: 1.45),
+          Text(
+            context.l10n.lockHelp,
+            style: const TextStyle(color: muted, fontSize: 13, height: 1.45),
           ),
         ],
       ),
@@ -63,28 +63,31 @@ class AppLockScreen extends StatelessWidget {
       context,
       MaterialPageRoute(builder: (_) => PinSetupScreen(lock: lock)),
     );
-    if (saved == true && context.mounted) showMessage(context, 'App lock on');
+    if (saved == true && context.mounted) {
+      showMessage(context, context.l10n.lockAppLockOn);
+    }
   }
 
   Future<void> _turnOff(BuildContext context) async {
-    if (!await _confirmCurrent(
-      context,
-      'Enter your PIN to turn off app lock',
-    )) {
+    if (!await _confirmCurrent(context, context.l10n.lockConfirmToTurnOff)) {
       return;
     }
     await lock.disable();
-    if (context.mounted) showMessage(context, 'App lock off');
+    if (context.mounted) showMessage(context, context.l10n.lockAppLockOff);
   }
 
   Future<void> _change(BuildContext context) async {
-    if (!await _confirmCurrent(context, 'Enter your current PIN')) return;
+    if (!await _confirmCurrent(context, context.l10n.lockEnterCurrentPin)) {
+      return;
+    }
     if (!context.mounted) return;
     final saved = await Navigator.push<bool>(
       context,
       MaterialPageRoute(builder: (_) => PinSetupScreen(lock: lock)),
     );
-    if (saved == true && context.mounted) showMessage(context, 'PIN changed');
+    if (saved == true && context.mounted) {
+      showMessage(context, context.l10n.lockPinChanged);
+    }
   }
 
   Future<bool> _confirmCurrent(BuildContext context, String title) async =>
@@ -120,7 +123,7 @@ class _PinSetupScreenState extends State<PinSetupScreen> {
     if (pin != _first) {
       setState(() {
         _first = null;
-        _error = "The PINs didn't match. Choose a PIN again.";
+        _error = context.l10n.lockPinsDidNotMatch;
       });
       return;
     }
@@ -130,7 +133,7 @@ class _PinSetupScreenState extends State<PinSetupScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Set a PIN')),
+    appBar: AppBar(title: Text(context.l10n.lockSetPinTitle)),
     body: Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
@@ -138,8 +141,11 @@ class _PinSetupScreenState extends State<PinSetupScreen> {
           children: [
             Text(
               _first == null
-                  ? 'Choose a ${AppLock.minLength}–${AppLock.maxLength} digit PIN'
-                  : 'Enter the same PIN again',
+                  ? context.l10n.lockChoosePin(
+                      AppLock.minLength,
+                      AppLock.maxLength,
+                    )
+                  : context.l10n.lockEnterSameAgain,
               style: const TextStyle(
                 color: ink,
                 fontSize: 18,
@@ -181,15 +187,15 @@ class _PinConfirmScreenState extends State<PinConfirmScreen> {
     if (mounted) {
       setState(() {
         _error = wait > Duration.zero
-            ? 'Too many wrong PINs. Try again in ${wait.inSeconds + 1}s.'
-            : 'Wrong PIN. Try again.';
+            ? context.l10n.lockTooManyTries(wait.inSeconds + 1)
+            : context.l10n.lockWrongPin;
       });
     }
   }
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Confirm PIN')),
+    appBar: AppBar(title: Text(context.l10n.lockConfirmPinTitle)),
     body: Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(20),

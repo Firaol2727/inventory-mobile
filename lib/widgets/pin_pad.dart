@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import '../core/app_lock.dart';
+import '../l10n/l10n.dart';
 import 'common.dart';
 
 /// Numeric keypad with PIN dots.
@@ -15,13 +16,15 @@ class PinPad extends StatefulWidget {
     this.fixedLength,
     this.enabled = true,
     this.error,
-    this.submitLabel = 'Next',
+    this.submitLabel,
   });
   final Future<void> Function(String pin) onSubmit;
   final int? fixedLength;
   final bool enabled;
   final String? error;
-  final String submitLabel;
+
+  /// Defaults to the localized "Next".
+  final String? submitLabel;
 
   @override
   State<PinPad> createState() => _PinPadState();
@@ -66,11 +69,12 @@ class _PinPadState extends State<PinPad> {
   @override
   Widget build(BuildContext context) {
     final dots = widget.fixedLength ?? max(_pin.length, AppLock.minLength);
+    final submitLabel = widget.submitLabel ?? context.l10n.next;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         Semantics(
-          label: '${_pin.length} digits entered',
+          label: context.l10n.lockDigitsEntered(_pin.length),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -117,19 +121,16 @@ class _PinPadState extends State<PinPad> {
           children: [
             _canSubmit
                 ? _key(
-                    Text(
-                      widget.submitLabel,
-                      style: const TextStyle(fontSize: 15),
-                    ),
+                    Text(submitLabel, style: const TextStyle(fontSize: 15)),
                     _submit,
-                    label: widget.submitLabel,
+                    label: submitLabel,
                   )
                 : const SizedBox(width: 88, height: 76),
             _key(const Text('0'), () => _add('0')),
             _key(
               const Icon(Icons.backspace_outlined, color: ink),
               _backspace,
-              label: 'Delete digit',
+              label: context.l10n.lockDeleteDigit,
             ),
           ],
         ),

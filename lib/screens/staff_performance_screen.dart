@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../core/api_client.dart';
 import '../core/app_state.dart';
+import '../l10n/l10n.dart';
 import '../widgets/common.dart';
 
 enum StaffPeriod { today, week, month }
@@ -25,21 +26,6 @@ class _StaffPerformanceScreenState extends State<StaffPerformanceScreen> {
   bool _loading = true;
   int _requestId = 0;
 
-  static const _months = [
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December',
-  ];
-
   DateTime get _now => (widget.now ?? DateTime.now)();
 
   DateTime get _start {
@@ -62,15 +48,21 @@ class _StaffPerformanceScreenState extends State<StaffPerformanceScreen> {
   }
 
   String _short(DateTime d) =>
-      '${d.day} ${_months[d.month - 1].substring(0, 3)}';
+      '${d.day} ${context.l10n.monthsShort.split(' ')[d.month - 1]}';
 
   String get _rangeLabel {
+    final l10n = context.l10n;
     final start = _start;
     return switch (_period) {
-      StaffPeriod.today => 'Today, ${_short(start)}',
-      StaffPeriod.week =>
-        '${_short(start)} – ${_short(_end.subtract(const Duration(days: 1)))}',
-      StaffPeriod.month => '${_months[start.month - 1]} ${start.year}',
+      StaffPeriod.today => l10n.staffPerfRangeToday(_short(start)),
+      StaffPeriod.week => l10n.staffPerfRangeWeek(
+        _short(start),
+        _short(_end.subtract(const Duration(days: 1))),
+      ),
+      StaffPeriod.month => l10n.staffPerfRangeMonth(
+        l10n.staffPerfMonths.split(' ')[start.month - 1],
+        '${start.year}',
+      ),
     };
   }
 
@@ -122,24 +114,28 @@ class _StaffPerformanceScreenState extends State<StaffPerformanceScreen> {
         .map((raw) => Map<String, dynamic>.from(raw as Map))
         .toList();
     final totalRevenue = asDouble(totals['revenue']);
+    final l10n = context.l10n;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Staff performance')),
+      appBar: AppBar(title: Text(l10n.staffPerfTitle)),
       body: RefreshIndicator(
         onRefresh: _load,
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
           children: [
             SegmentedButton<StaffPeriod>(
-              segments: const [
-                ButtonSegment(value: StaffPeriod.today, label: Text('Today')),
+              segments: [
+                ButtonSegment(
+                  value: StaffPeriod.today,
+                  label: Text(l10n.staffPerfToday),
+                ),
                 ButtonSegment(
                   value: StaffPeriod.week,
-                  label: Text('This week'),
+                  label: Text(l10n.staffPerfThisWeek),
                 ),
                 ButtonSegment(
                   value: StaffPeriod.month,
-                  label: Text('This month'),
+                  label: Text(l10n.staffPerfThisMonth),
                 ),
               ],
               selected: {_period},
@@ -155,8 +151,8 @@ class _StaffPerformanceScreenState extends State<StaffPerformanceScreen> {
             const SizedBox(height: 16),
             if (_error != null)
               EmptyState(
-                title: 'Could not load',
-                message: '$_error\nPull down to try again.',
+                title: l10n.staffPerfCouldNotLoad,
+                message: l10n.staffPerfErrorPullDown(_error!),
                 icon: Icons.cloud_off_rounded,
               )
             else if (_report == null)
@@ -175,33 +171,34 @@ class _StaffPerformanceScreenState extends State<StaffPerformanceScreen> {
                       children: [
                         Expanded(
                           child: _TotalCard(
-                            label: 'Sales',
+                            label: l10n.staffPerfSales,
                             value: money(totals['revenue']),
-                            note:
-                                '${totals['transactions'] ?? 0} ${_plural(totals['transactions'], 'sale')}',
+                            note: l10n.staffPerfSaleCount(
+                              asNum(totals['transactions']).toInt(),
+                            ),
                           ),
                         ),
                         const SizedBox(width: 10),
                         Expanded(
                           child: _TotalCard(
-                            label: 'Profit',
+                            label: l10n.staffPerfProfit,
                             value: money(totals['profit']),
-                            note: 'After item costs',
+                            note: l10n.staffPerfAfterCosts,
                             valueColor: _profitColor(totals['profit']),
                           ),
                         ),
                       ],
                     ),
                     const SizedBox(height: 22),
-                    const SectionTitle('By person'),
+                    SectionTitle(l10n.staffPerfByPerson),
                     const SizedBox(height: 10),
                     if (totalRevenue == 0)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 10),
                         child: Text(switch (_period) {
-                          StaffPeriod.today => 'No sales yet today.',
-                          StaffPeriod.week => 'No sales yet this week.',
-                          StaffPeriod.month => 'No sales yet this month.',
+                          StaffPeriod.today => l10n.staffPerfNoSalesToday,
+                          StaffPeriod.week => l10n.staffPerfNoSalesWeek,
+                          StaffPeriod.month => l10n.staffPerfNoSalesMonth,
                         }, style: const TextStyle(color: muted)),
                       ),
                     for (final person in people) ...[
@@ -209,11 +206,11 @@ class _StaffPerformanceScreenState extends State<StaffPerformanceScreen> {
                       const SizedBox(height: 9),
                     ],
                     if (people.length <= 1)
-                      const Padding(
-                        padding: EdgeInsets.only(top: 6),
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
                         child: Text(
-                          'Add sales staff in More → Sales staff access to compare them here.',
-                          style: TextStyle(color: muted, fontSize: 13),
+                          l10n.staffPerfAddStaffHint,
+                          style: const TextStyle(color: muted, fontSize: 13),
                         ),
                       ),
                   ],
@@ -226,9 +223,6 @@ class _StaffPerformanceScreenState extends State<StaffPerformanceScreen> {
     );
   }
 }
-
-String _plural(dynamic count, String word) =>
-    asNum(count) == 1 ? word : '${word}s';
 
 Color _profitColor(dynamic profit) =>
     asDouble(profit) < 0 ? const Color(0xffac5149) : green;
@@ -279,18 +273,19 @@ class _PersonCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final name =
-        '${person['name'] ?? person['email'] ?? person['phone'] ?? 'Unknown'}';
+        '${person['name'] ?? person['email'] ?? person['phone'] ?? l10n.unknown}';
     final revenue = asDouble(person['revenue']);
     final share = totalRevenue > 0 ? revenue / totalRevenue : 0.0;
     final isYou = person['isYou'] == true;
     final former = person['former'] == true;
     final tag = isYou
-        ? 'You'
+        ? l10n.staffPerfYou
         : former
-        ? 'Left shop'
+        ? l10n.staffPerfLeftShop
         : person['role'] == 'OWNER'
-        ? 'Owner'
+        ? l10n.staffPerfOwner
         : null;
 
     return SurfaceCard(
@@ -354,7 +349,9 @@ class _PersonCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '${person['transactions'] ?? 0} ${_plural(person['transactions'], 'sale')}',
+                      l10n.staffPerfSaleCount(
+                        asNum(person['transactions']).toInt(),
+                      ),
                       style: const TextStyle(color: muted, fontSize: 12.5),
                     ),
                   ],
@@ -374,7 +371,7 @@ class _PersonCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    'Profit ${money(person['profit'])}',
+                    l10n.staffPerfPersonProfit(money(person['profit'])),
                     style: TextStyle(
                       color: _profitColor(person['profit']),
                       fontSize: 12.5,
@@ -388,7 +385,7 @@ class _PersonCard extends StatelessWidget {
           if (totalRevenue > 0) ...[
             const SizedBox(height: 11),
             Semantics(
-              label: '${(share * 100).round()} percent of all sales',
+              label: l10n.staffPerfShareOfSales((share * 100).round()),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(4),
                 child: LinearProgressIndicator(

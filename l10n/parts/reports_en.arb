@@ -1,0 +1,52 @@
+{
+  "reportsOnlyYourSales": "Only sales you made · {range}",
+  "@reportsOnlyYourSales": {
+    "description": "Subtitle on My sales for staff; range is the period, e.g. Dec 2026.",
+    "placeholders": { "range": { "type": "String" } }
+  },
+  "reportsWeek": "Week",
+  "reportsMonth": "Month",
+  "reportsYear": "Year",
+  "reportsCategory": "Category",
+  "reportsAllCategories": "All categories",
+  "reportsProduct": "Product",
+  "reportsAllProducts": "All products",
+  "reportsTotals": "Totals",
+  "reportsByProduct": "By product",
+  "reportsByCategory": "By category",
+  "reportsLoadError": "Could not load report",
+  "reportsProductBreakdown": "Product breakdown",
+  "reportsItemCount": "{count, plural, =1{1 item} other{{count} items}}",
+  "@reportsItemCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "reportsCategoryBreakdown": "Category breakdown",
+  "reportsCategoryCount": "{count, plural, =1{1 category} other{{count} categories}}",
+  "@reportsCategoryCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "reportsNoSalesInPeriod": "No sales in this period",
+  "reportsProductsEmpty": "Products will appear here after completed sales.",
+  "reportsCategoriesEmpty": "Categories will appear here after completed sales.",
+  "reportsWeekdaysShort": "Mon Tue Wed Thu Fri Sat Sun",
+  "@reportsWeekdaysShort": {
+    "description": "Seven short weekday names for chart labels, separated by single spaces, Monday first."
+  },
+  "reportsSalesByStaff": "Sales by staff",
+  "reportsSalesByStaffSubtitle": "Who sold what, and the profit",
+  "reportsChartTitleOwner": "Sales and net profit",
+  "reportsChartTitle": "Sales",
+  "reportsTotalSales": "Total sales",
+  "reportsNetProfit": "Net profit",
+  "reportsSalesRevenue": "Sales revenue",
+  "reportsUnitsSold": "Units sold",
+  "reportsTransactions": "Transactions",
+  "reportsDiscounts": "Discounts",
+  "reportsCostOfGoods": "Cost of goods",
+  "reportsGrossProfit": "Gross profit",
+  "reportsExpenses": "Expenses",
+  "reportsUncategorised": "Uncategorised",
+  "reportsUnits": "Units",
+  "reportsRevenue": "Revenue",
+  "reportsCost": "Cost"
+}

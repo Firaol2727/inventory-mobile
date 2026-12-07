@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:koo/l10n/l10n.dart';
 import 'package:koo/core/api_client.dart';
 import 'package:koo/core/app_state.dart';
 import 'package:koo/core/token_store.dart';
@@ -61,6 +62,8 @@ void main() {
     final now = DateTime(2026, 12, 10, 15);
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: KooLocalizations.delegates,
+        supportedLocales: KooLocalizations.supportedLocales,
         home: StaffPerformanceScreen(
           state: AppState(api, TokenStore()),
           now: () => now,
@@ -106,6 +109,8 @@ void main() {
     final api = _FakeApi();
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: KooLocalizations.delegates,
+        supportedLocales: KooLocalizations.supportedLocales,
         home: Scaffold(
           body: ReportsScreen(
             state: AppState(api, TokenStore())..role = 'OWNER',
@@ -130,6 +135,8 @@ void main() {
   testWidgets('sales staff do not get the shortcut', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: KooLocalizations.delegates,
+        supportedLocales: KooLocalizations.supportedLocales,
         home: Scaffold(
           body: ReportsScreen(
             state: AppState(_FakeApi(), TokenStore())..role = 'SALES',

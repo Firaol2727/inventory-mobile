@@ -1,0 +1,21 @@
+{
+  "forgotTitle": "Jecha icciitii haaromsi",
+  "forgotHeading": "Jecha icciitii keessan irraanfattanii?",
+  "forgotIntro": "Lakkoofsa bilbilaa ykn imeelii ittiin seentan galchaa. Koodii lakkoofsa 6 qabu SMS ykn imeeliin isiniif ergina.",
+  "forgotSendCode": "Koodii ergi",
+  "forgotCodeSentFallback": "Koodii lakkoofsa 6 qabuuf ergaa keessan ilaalaa.",
+  "forgotPasswordChanged": "Jechi icciitii jijjiirameera",
+  "forgotCheckPhone": "Bilbila keessan ilaalaa",
+  "forgotCheckEmail": "Imeelii keessan ilaalaa",
+  "forgotEnterCodeFor": "Koodii gara {identifier} ergine galchaatii jecha icciitii haaraa filadhaa.",
+  "forgotCodeLabel": "Koodii lakkoofsa 6",
+  "forgotCodeInvalid": "Lakkoofsota 6 isiniif ergine galchaa",
+  "forgotNewPasswordLabel": "Jecha icciitii haaraa",
+  "forgotNewPasswordHelper": "Yoo xiqqaate qubee 10",
+  "forgotPasswordTooLong": "Yoo baay'ate qubee 128 fayyadamaa",
+  "forgotSetNewPassword": "Jecha icciitii haaraa olkaa'i",
+  "forgotResendIn": "Sekondii {seconds} booda koodii haaraa ergi",
+  "forgotResend": "Koodii haaraa ergi",
+  "forgotChangePhone": "Bilbila jijjiiri",
+  "forgotChangeEmail": "Imeelii jijjiiri"
+}

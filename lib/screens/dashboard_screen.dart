@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/app_state.dart';
+import '../l10n/l10n.dart';
 import '../widgets/common.dart';
 
 class DashboardScreen extends StatelessWidget {
@@ -11,18 +12,19 @@ class DashboardScreen extends StatelessWidget {
     final report = state.dashboard;
     final stock = report['stock'] as Map? ?? {};
     final lowCount = asNum(report['lowStockProducts']);
+    final l10n = context.l10n;
     return RefreshIndicator(
       onRefresh: state.refresh,
       child: CustomScrollView(
         slivers: [
           SliverToBoxAdapter(
             child: PageHeader(
-              title: 'Overview',
-              subtitle: 'Your shop, at a glance',
+              title: l10n.tabOverview,
+              subtitle: l10n.dashboardSubtitle,
               action: IconButton.filledTonal(
                 onPressed: () => state.signOut(),
                 icon: const Icon(Icons.logout_rounded),
-                tooltip: 'Sign out',
+                tooltip: l10n.dashboardSignOut,
               ),
             ),
           ),
@@ -45,10 +47,10 @@ class DashboardScreen extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          const Expanded(
+                          Expanded(
                             child: Text(
-                              'Today’s sales',
-                              style: TextStyle(
+                              l10n.dashboardTodaysSales,
+                              style: const TextStyle(
                                 color: Colors.white70,
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
@@ -64,9 +66,9 @@ class DashboardScreen extends StatelessWidget {
                               color: Colors.white.withValues(alpha: .16),
                               borderRadius: BorderRadius.circular(30),
                             ),
-                            child: const Text(
-                              'TODAY',
-                              style: TextStyle(
+                            child: Text(
+                              l10n.dashboardTodayBadge,
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 10,
                                 letterSpacing: .8,
@@ -96,7 +98,7 @@ class DashboardScreen extends StatelessWidget {
                         children: [
                           Expanded(
                             child: _HeroStat(
-                              label: 'Gross profit',
+                              label: l10n.dashboardGrossProfit,
                               value: money(report['grossProfit']),
                               icon: Icons.trending_up_rounded,
                             ),
@@ -104,7 +106,7 @@ class DashboardScreen extends StatelessWidget {
                           const SizedBox(width: 18),
                           Expanded(
                             child: _HeroStat(
-                              label: 'Net profit',
+                              label: l10n.dashboardNetProfit,
                               value: money(report['netProfit']),
                               icon: Icons.account_balance_wallet_outlined,
                             ),
@@ -115,14 +117,14 @@ class DashboardScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 22),
-                const SectionTitle('Quick actions'),
+                SectionTitle(l10n.dashboardQuickActions),
                 const SizedBox(height: 12),
                 Row(
                   children: [
                     Expanded(
                       child: _ActionTile(
                         icon: Icons.point_of_sale_rounded,
-                        label: 'New sale',
+                        label: l10n.dashboardNewSale,
                         color: const Color(0xffe5f2ef),
                         onTap: () => state.setTab(2),
                       ),
@@ -131,7 +133,7 @@ class DashboardScreen extends StatelessWidget {
                     Expanded(
                       child: _ActionTile(
                         icon: Icons.add_box_outlined,
-                        label: 'Add product',
+                        label: l10n.dashboardAddProduct,
                         color: const Color(0xffe9eef8),
                         onTap: () => state.setTab(1),
                       ),
@@ -140,7 +142,7 @@ class DashboardScreen extends StatelessWidget {
                     Expanded(
                       child: _ActionTile(
                         icon: Icons.local_shipping_outlined,
-                        label: 'Receive stock',
+                        label: l10n.dashboardReceiveStock,
                         color: const Color(0xfffff1dd),
                         onTap: () => state.setTab(4),
                       ),
@@ -149,10 +151,10 @@ class DashboardScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 23),
                 SectionTitle(
-                  'Stock snapshot',
+                  l10n.dashboardStockSnapshot,
                   trailing: TextButton(
                     onPressed: () => state.setTab(1),
-                    child: const Text('View all'),
+                    child: Text(l10n.dashboardViewAll),
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -165,21 +167,21 @@ class DashboardScreen extends StatelessWidget {
                     children: [
                       _SnapshotRow(
                         icon: Icons.inventory_2_outlined,
-                        label: 'Units in stock',
+                        label: l10n.dashboardUnitsInStock,
                         value: '${stock['units'] ?? 0}',
                         tint: const Color(0xffe8f1f8),
                       ),
                       const Divider(height: 23, color: line),
                       _SnapshotRow(
                         icon: Icons.payments_outlined,
-                        label: 'Stock cost value',
+                        label: l10n.dashboardStockCostValue,
                         value: money(stock['costValue']),
                         tint: const Color(0xfff0ebf9),
                       ),
                       const Divider(height: 23, color: line),
                       _SnapshotRow(
                         icon: Icons.warning_amber_rounded,
-                        label: 'At reorder level',
+                        label: l10n.dashboardAtReorderLevel,
                         value: '$lowCount',
                         tint: lowCount > 0
                             ? const Color(0xffffefdf)
@@ -192,13 +194,13 @@ class DashboardScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 23),
-                const SectionTitle('Recent sales'),
+                SectionTitle(l10n.dashboardRecentSales),
                 const SizedBox(height: 10),
                 if (state.sales.isEmpty)
-                  const SurfaceCard(
+                  SurfaceCard(
                     child: EmptyState(
-                      title: 'No sales yet',
-                      message: 'Your completed sales will show up here.',
+                      title: l10n.dashboardNoSales,
+                      message: l10n.dashboardNoSalesMessage,
                       icon: Icons.receipt_long_outlined,
                     ),
                   )
@@ -390,7 +392,7 @@ class _RecentSale extends StatelessWidget {
                 ),
                 const SizedBox(height: 3),
                 Text(
-                  '${dateLabel(sale['createdAt'])}${seller != null ? ' · $seller' : ''}${isVoided ? ' · Voided' : ''}',
+                  '${dateLabel(sale['createdAt'])}${seller != null ? ' · $seller' : ''}${isVoided ? ' · ${context.l10n.dashboardVoided}' : ''}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(color: muted, fontSize: 11),

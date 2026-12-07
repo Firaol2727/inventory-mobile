@@ -1,0 +1,11 @@
+{
+  "contactTitle": "Odeeffannoo seensaa",
+  "contactIntro": "Isa kamiinuu seenuu dandeessu. Koodiin haaromsaa SMS dhaan bilbila keessanitti ykn imeeliin ergama.",
+  "contactPhoneLabel": "Lakkoofsa bilbilaa",
+  "contactKeepOne": "Lakkoofsa bilbilaa ykn imeelii tokko qabaachuu qabdu",
+  "contactEmailLabel": "Imeelii",
+  "contactCurrentPasswordLabel": "Jecha icciitii ammaa",
+  "contactCurrentPasswordHelper": "Akkaataa itti seentan jijjiiruuf barbaachisa",
+  "contactCurrentPasswordEmpty": "Jecha icciitii keessan ammaa galchaa",
+  "contactSaved": "Odeeffannoon seensaa olkaa'ameera"
+}

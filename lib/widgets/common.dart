@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../core/api_client.dart';
 import '../core/app_state.dart';
+import '../l10n/l10n.dart';
 
 const ink = Color(0xff182523);
 const muted = Color(0xff75817e);
@@ -42,20 +43,7 @@ String compactMoney(dynamic value) {
 String dateLabel(dynamic value) {
   final date = DateTime.tryParse('$value')?.toLocal();
   if (date == null) return '';
-  const months = [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
-  ];
+  final months = KooLocalizations.current.monthsShort.split(' ');
   return '${date.day} ${months[date.month - 1]} · ${date.hour.toString().padLeft(2, '0')}:${date.minute.toString().padLeft(2, '0')}';
 }
 
@@ -73,12 +61,15 @@ String? saleSellerLabel(Map sale) {
 
 String saleItemsSummary(Map sale) {
   final items = sale['items'] as List? ?? [];
-  if (items.isEmpty) return '${sale['receiptNumber'] ?? 'Sale'}';
+  if (items.isEmpty) {
+    return '${sale['receiptNumber'] ?? KooLocalizations.current.saleFallback}';
+  }
   return items
       .map((raw) {
         final item = raw as Map;
         final product = item['product'] as Map?;
-        final name = '${product?['name'] ?? 'Item'}';
+        final name =
+            '${product?['name'] ?? KooLocalizations.current.itemFallback}';
         final qty = asNum(item['quantity']);
         return '$name × $qty';
       })
@@ -261,11 +252,13 @@ Future<void> performAction(
   BuildContext context,
   AppState state,
   Future<void> Function() action, {
-  String success = 'Saved',
+  String? success,
 }) async {
   try {
     await state.runAction(action);
-    if (context.mounted) showMessage(context, success);
+    if (context.mounted) {
+      showMessage(context, success ?? context.l10n.saved);
+    }
   } on ApiException catch (e) {
     if (context.mounted) showMessage(context, e.message, error: true);
   } catch (e) {

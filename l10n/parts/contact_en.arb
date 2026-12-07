@@ -1,0 +1,14 @@
+{
+  "contactTitle": "Sign-in details",
+  "contactIntro": "You can sign in with either one. Reset codes go by SMS to your phone or by email.",
+  "contactPhoneLabel": "Phone number",
+  "contactKeepOne": "Keep a phone number or an email",
+  "@contactKeepOne": {
+    "description": "Error when both phone and email are empty: at least one must stay."
+  },
+  "contactEmailLabel": "Email",
+  "contactCurrentPasswordLabel": "Current password",
+  "contactCurrentPasswordHelper": "Needed to change how you sign in",
+  "contactCurrentPasswordEmpty": "Enter your current password",
+  "contactSaved": "Sign-in details saved"
+}

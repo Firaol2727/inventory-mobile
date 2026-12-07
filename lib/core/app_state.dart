@@ -1,16 +1,25 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'api_client.dart';
 import 'app_lock.dart';
+import 'secure_store.dart';
 import 'token_store.dart';
 
 class AppState extends ChangeNotifier {
-  AppState(this.api, this.tokenStore, {this.appLock});
+  AppState(this.api, this.tokenStore, {this.appLock, this.settings});
   final ApiClient api;
   final TokenStore tokenStore;
 
   /// Optional local PIN lock (null in tests).
   final AppLock? appLock;
+
+  /// Saves this phone's choices, such as the language (null in tests).
+  final SecureStore? settings;
+
+  /// The language picked in Koo, or null to follow the phone's language.
+  final ValueNotifier<Locale?> locale = ValueNotifier(null);
+  static const _languageKey = 'language';
   bool ready = false;
   bool busy = false;
   String? error;
@@ -54,6 +63,7 @@ class AppState extends ChangeNotifier {
   Future<void> initialize() async {
     try {
       await appLock?.load();
+      await _loadLanguage();
       api.token = await tokenStore.read();
       if (api.token != null) {
         final claims = _claimsFromToken(api.token!);
@@ -157,6 +167,30 @@ class AppState extends ChangeNotifier {
     shops = List<dynamic>.from(data['shops'] as List? ?? []);
     maxOwnedShops = (data['maxOwnedShops'] as num?)?.toInt() ?? 3;
     ownedShopCount = (data['ownedCount'] as num?)?.toInt() ?? 0;
+  }
+
+  Future<void> _loadLanguage() async {
+    try {
+      final code = await settings?.read(_languageKey);
+      if (code != null && code.isNotEmpty) locale.value = Locale(code);
+    } catch (_) {
+      // Fall back to the phone's language.
+    }
+  }
+
+  /// Shows Koo in [code] ('en', 'am', 'om'), or the phone's language when null.
+  /// The choice stays on this phone, also after signing out.
+  Future<void> setLanguage(String? code) async {
+    locale.value = code == null ? null : Locale(code);
+    try {
+      if (code == null) {
+        await settings?.delete(_languageKey);
+      } else {
+        await settings?.write(_languageKey, code);
+      }
+    } catch (_) {
+      // Still applies for this session.
+    }
   }
 
   Future<void> signOut() async {

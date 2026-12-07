@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:koo/l10n/l10n.dart';
 import 'package:koo/core/api_client.dart';
 import 'package:koo/core/app_lock.dart';
 import 'package:koo/core/app_state.dart';
@@ -133,6 +134,8 @@ void main() {
       ..email = 'owner@example.com';
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: KooLocalizations.delegates,
+        supportedLocales: KooLocalizations.supportedLocales,
         home: LockScreen(lock: lock, state: state),
       ),
     );

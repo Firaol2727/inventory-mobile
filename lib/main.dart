@@ -4,6 +4,7 @@ import 'core/app_lock.dart';
 import 'core/secure_store.dart';
 import 'core/app_state.dart';
 import 'core/token_store.dart';
+import 'l10n/l10n.dart';
 import 'screens/auth_screen.dart';
 import 'screens/lock_screen.dart';
 import 'screens/dashboard_screen.dart';
@@ -21,6 +22,7 @@ void main() {
     ApiClient(),
     TokenStore(),
     appLock: AppLock(ChannelSecureStore()),
+    settings: ChannelSecureStore(),
   );
   runApp(InventoryApp(state: state));
   state.initialize();
@@ -113,31 +115,23 @@ class _InventoryAppState extends State<InventoryApp>
   );
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    title: 'Koo',
+  Widget build(BuildContext context) => ValueListenableBuilder<Locale?>(
+    valueListenable: state.locale,
+    builder: (context, locale, _) => _app(locale),
+  );
+
+  Widget _app(Locale? locale) => MaterialApp(
+    onGenerateTitle: (context) => context.l10n.appTitle,
     debugShowCheckedModeBanner: false,
     theme: _theme,
+    locale: locale,
+    supportedLocales: KooLocalizations.supportedLocales,
+    localizationsDelegates: KooLocalizations.delegates,
     // The lock screen sits above the navigator so open screens keep their state.
-    builder: (context, child) => ListenableBuilder(
-      listenable: Listenable.merge([
-        state,
-        if (state.appLock != null) state.appLock!,
-      ]),
-      builder: (context, _) {
-        final lock = state.appLock;
-        final showLock =
-            lock != null && lock.locked && state.ready && state.signedIn;
-        return Stack(
-          children: [
-            ExcludeSemantics(excluding: showLock, child: child!),
-            if (showLock)
-              Positioned.fill(
-                child: LockScreen(lock: lock, state: state),
-              ),
-          ],
-        );
-      },
-    ),
+    builder: (context, child) {
+      KooLocalizations.track(context);
+      return _lockLayer(child);
+    },
     home: AnimatedBuilder(
       animation: state,
       builder: (context, _) => !state.ready
@@ -146,6 +140,27 @@ class _InventoryAppState extends State<InventoryApp>
           ? AuthScreen(state: state)
           : HomeShell(state: state),
     ),
+  );
+
+  Widget _lockLayer(Widget? child) => ListenableBuilder(
+    listenable: Listenable.merge([
+      state,
+      if (state.appLock != null) state.appLock!,
+    ]),
+    builder: (context, _) {
+      final lock = state.appLock;
+      final showLock =
+          lock != null && lock.locked && state.ready && state.signedIn;
+      return Stack(
+        children: [
+          ExcludeSemantics(excluding: showLock, child: child!),
+          if (showLock)
+            Positioned.fill(
+              child: LockScreen(lock: lock, state: state),
+            ),
+        ],
+      );
+    },
   );
 }
 
@@ -174,45 +189,46 @@ class HomeShell extends StatelessWidget {
             ReportsScreen(state: state),
             MoreScreen(state: state),
           ];
+    final t = context.l10n;
     final destinations = isOwner
-        ? const [
+        ? [
             NavigationDestination(
-              icon: Icon(Icons.grid_view_rounded),
-              label: 'Overview',
+              icon: const Icon(Icons.grid_view_rounded),
+              label: t.tabOverview,
             ),
             NavigationDestination(
-              icon: Icon(Icons.inventory_2_outlined),
-              label: 'Stock',
+              icon: const Icon(Icons.inventory_2_outlined),
+              label: t.tabStock,
             ),
             NavigationDestination(
-              icon: Icon(Icons.receipt_long_outlined),
-              label: 'Sales',
+              icon: const Icon(Icons.receipt_long_outlined),
+              label: t.tabSales,
             ),
             NavigationDestination(
-              icon: Icon(Icons.bar_chart_rounded),
-              label: 'Reports',
+              icon: const Icon(Icons.bar_chart_rounded),
+              label: t.tabReports,
             ),
             NavigationDestination(
-              icon: Icon(Icons.more_horiz_rounded),
-              label: 'More',
+              icon: const Icon(Icons.more_horiz_rounded),
+              label: t.tabMore,
             ),
           ]
-        : const [
+        : [
             NavigationDestination(
-              icon: Icon(Icons.receipt_long_outlined),
-              label: 'Sales',
+              icon: const Icon(Icons.receipt_long_outlined),
+              label: t.tabSales,
             ),
             NavigationDestination(
-              icon: Icon(Icons.inventory_2_outlined),
-              label: 'Stock',
+              icon: const Icon(Icons.inventory_2_outlined),
+              label: t.tabStock,
             ),
             NavigationDestination(
-              icon: Icon(Icons.bar_chart_rounded),
-              label: 'My sales',
+              icon: const Icon(Icons.bar_chart_rounded),
+              label: t.tabMySales,
             ),
             NavigationDestination(
-              icon: Icon(Icons.account_circle_outlined),
-              label: 'Account',
+              icon: const Icon(Icons.account_circle_outlined),
+              label: t.tabAccount,
             ),
           ];
     return Scaffold(

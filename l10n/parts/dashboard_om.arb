@@ -1,0 +1,21 @@
+{
+  "dashboardSubtitle": "Suuqii keessan gabaabinaan",
+  "dashboardSignOut": "Ba'i",
+  "dashboardTodaysSales": "Gurgurtaa har'aa",
+  "dashboardTodayBadge": "HAR'A",
+  "dashboardGrossProfit": "Bu'aa waliigalaa",
+  "dashboardNetProfit": "Bu'aa qulqulluu",
+  "dashboardQuickActions": "Hojiiwwan saffisaa",
+  "dashboardNewSale": "Gurgurtaa haaraa",
+  "dashboardAddProduct": "Meeshaa dabali",
+  "dashboardReceiveStock": "Kuusaa fudhadhu",
+  "dashboardStockSnapshot": "Haala kuusaa",
+  "dashboardViewAll": "Hunda ilaali",
+  "dashboardUnitsInStock": "Baay'ina kuusaa keessa jiru",
+  "dashboardStockCostValue": "Gatii bittaa kuusaa",
+  "dashboardAtReorderLevel": "Irra deebi'anii bitamuu qaban",
+  "dashboardRecentSales": "Gurgurtaa dhiyoo",
+  "dashboardNoSales": "Ammaaf gurgurtaan hin jiru",
+  "dashboardNoSalesMessage": "Gurgurtaan keessan xumurame asitti mul'ata.",
+  "dashboardVoided": "Haqameera"
+}

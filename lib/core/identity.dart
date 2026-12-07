@@ -2,6 +2,8 @@
 /// The server does the real check; these give quick feedback in the form.
 library;
 
+import '../l10n/l10n.dart';
+
 final _email = RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$');
 final _phoneChars = RegExp(r'^\+?[\d\s\-().]+$');
 
@@ -22,13 +24,12 @@ bool isValidPhone(String value) {
 /// Form validator for a "Phone or email" field.
 String? validateIdentifier(String? value) {
   final text = (value ?? '').trim();
-  if (text.isEmpty) return 'Enter your phone number or email';
+  final t = KooLocalizations.current;
+  if (text.isEmpty) return t.identifierEmpty;
   if (looksLikeEmail(text)) {
-    return isValidEmail(text) ? null : 'Enter a valid email address';
+    return isValidEmail(text) ? null : t.identifierBadEmail;
   }
-  return isValidPhone(text)
-      ? null
-      : 'Enter a valid phone number, like 0911 223 344';
+  return isValidPhone(text) ? null : t.identifierBadPhone;
 }
 
 /// What to call an account on screen: name, else email, else phone.

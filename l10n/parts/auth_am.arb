@@ -1,0 +1,20 @@
+{
+  "authTitleSignIn": "እንኳን ደህና መጡ",
+  "authTitleRegister": "ሱቅዎን ያዘጋጁ",
+  "authSubtitleSignIn": "በሱቅዎ ምን እየሆነ እንዳለ ለማየት ይግቡ።",
+  "authSubtitleRegister": "ለመጀመር የባለቤት መለያዎን ይፍጠሩ።",
+  "authNameLabel": "ስምዎ",
+  "authNameEmpty": "ስምዎን ያስገቡ",
+  "authShopNameLabel": "የሱቅ ስም",
+  "authIdentifierLabel": "ስልክ ወይም ኢሜይል",
+  "authIdentifierHint": "0911 223 344 ወይም name@example.com",
+  "authIdentifierHelperRegister": "ሌላውን በኋላ መጨመር ይችላሉ",
+  "authPasswordLabel": "የይለፍ ቃል",
+  "authPasswordTooShort": "ቢያንስ 10 ፊደላት ይጠቀሙ",
+  "authForgotPassword": "የይለፍ ቃልዎን ረሱ?",
+  "authCreateAccountButton": "የሱቅ መለያ ፍጠር",
+  "authSignInButton": "ግባ",
+  "authSwitchToSignIn": "መለያ አለዎት? ግባ",
+  "authSwitchToRegister": "አዲስ ነዎት? የሱቅ መለያ ፍጠር",
+  "authFreeTrialNote": "ሱቅዎ በነጻ ሙከራ ጊዜ ይጀምራል።"
+}

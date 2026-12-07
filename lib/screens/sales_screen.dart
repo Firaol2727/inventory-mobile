@@ -1,7 +1,18 @@
 import 'package:flutter/material.dart';
 import '../widgets/product_photo.dart';
 import '../core/app_state.dart';
+import '../l10n/l10n.dart';
 import '../widgets/common.dart';
+
+/// Label shown for a payment method code sent by the server.
+String _paymentLabel(AppLocalizations l10n, String code) => switch (code) {
+  'CASH' => l10n.salesPaymentCash,
+  'CARD' => l10n.salesPaymentCard,
+  'MOBILE_MONEY' => l10n.salesPaymentMobileMoney,
+  'CREDIT' => l10n.salesPaymentCredit,
+  'OTHER' => l10n.salesPaymentOther,
+  _ => code.replaceAll('_', ' '),
+};
 
 class SalesScreen extends StatefulWidget {
   const SalesScreen({super.key, required this.state});
@@ -11,15 +22,18 @@ class SalesScreen extends StatefulWidget {
 }
 
 class _SalesScreenState extends State<SalesScreen> {
-  String _filter = 'All';
+  // Status code to filter by; 'ALL' shows every sale.
+  String _filter = 'ALL';
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final filters = {
+      'ALL': l10n.salesFilterAll,
+      'COMPLETED': l10n.salesFilterCompleted,
+      'VOIDED': l10n.salesFilterVoided,
+    };
     final filtered = widget.state.sales
-        .where(
-          (raw) =>
-              _filter == 'All' ||
-              (raw as Map)['status'] == _filter.toUpperCase(),
-        )
+        .where((raw) => _filter == 'ALL' || (raw as Map)['status'] == _filter)
         .toList();
     final today = DateTime.now();
     final todaySales = widget.state.sales.where((raw) {
@@ -37,31 +51,33 @@ class _SalesScreenState extends State<SalesScreen> {
     return Column(
       children: [
         PageHeader(
-          title: 'Sales',
-          subtitle: '${todaySales.length} today · ${money(total)}',
+          title: l10n.tabSales,
+          subtitle: l10n.salesTodaySummary(todaySales.length, money(total)),
           action: IconButton.filled(
             onPressed: () => _checkout(context),
             icon: const Icon(Icons.add_rounded),
-            tooltip: 'New sale',
+            tooltip: l10n.salesNewSale,
           ),
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-          child: Row(
-            children: ['All', 'Completed', 'Voided']
-                .map(
-                  (label) => Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: ChoiceChip(
-                      label: Text(label),
-                      selected: _filter == label,
-                      onSelected: (_) => setState(() => _filter = label),
-                      selectedColor: const Color(0xffdcefeb),
-                      checkmarkColor: green,
-                    ),
+          // Wrap, not Row: longer Amharic/Oromo labels go to a second line.
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                for (final filter in filters.entries)
+                  ChoiceChip(
+                    label: Text(filter.value),
+                    selected: _filter == filter.key,
+                    onSelected: (_) => setState(() => _filter = filter.key),
+                    selectedColor: const Color(0xffdcefeb),
+                    checkmarkColor: green,
                   ),
-                )
-                .toList(),
+              ],
+            ),
           ),
         ),
         Expanded(
@@ -71,16 +87,15 @@ class _SalesScreenState extends State<SalesScreen> {
                 ? ListView(
                     children: [
                       const SizedBox(height: 70),
-                      const EmptyState(
-                        title: 'No sales yet',
-                        message:
-                            'Tap New sale when a customer is ready to check out.',
+                      EmptyState(
+                        title: l10n.salesEmptyTitle,
+                        message: l10n.salesEmptyMessage,
                         icon: Icons.point_of_sale_rounded,
                       ),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 24),
                         child: PrimaryButton(
-                          label: 'Start a sale',
+                          label: l10n.salesStartSale,
                           icon: Icons.add_rounded,
                           onPressed: () => _checkout(context),
                         ),
@@ -110,11 +125,7 @@ class _SalesScreenState extends State<SalesScreen> {
 
   Future<void> _checkout(BuildContext context) async {
     if (widget.state.products.isEmpty) {
-      showMessage(
-        context,
-        'Add products to your inventory before creating a sale.',
-        error: true,
-      );
+      showMessage(context, context.l10n.salesNeedProducts, error: true);
       return;
     }
     await showModalBottomSheet<void>(
@@ -133,18 +144,18 @@ class _SalesScreenState extends State<SalesScreen> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Void this sale?'),
+        title: Text(context.l10n.salesVoidTitle),
         content: Text(
-          '${sale['receiptNumber']} will be removed from profit totals and its products returned to stock.',
+          context.l10n.salesVoidMessage('${sale['receiptNumber']}'),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Keep sale'),
+            child: Text(context.l10n.salesKeepSale),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Void sale'),
+            child: Text(context.l10n.salesVoidSale),
           ),
         ],
       ),
@@ -153,7 +164,7 @@ class _SalesScreenState extends State<SalesScreen> {
     await performAction(context, widget.state, () async {
       await widget.state.api.post('/sales/${sale['id']}/void');
       await widget.state.refresh();
-    }, success: 'Sale voided and stock returned');
+    }, success: context.l10n.salesVoidDone);
   }
 }
 
@@ -169,6 +180,7 @@ class _SaleCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final voided = sale['status'] == 'VOIDED';
     final items = sale['items'] as List? ?? [];
     final seller = saleSellerLabel(sale);
@@ -209,7 +221,12 @@ class _SaleCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 3),
                     Text(
-                      '${dateLabel(sale['createdAt'])}${seller != null ? ' · Sold by $seller' : ''}',
+                      seller != null
+                          ? l10n.salesDateSoldBy(
+                              dateLabel(sale['createdAt']),
+                              seller,
+                            )
+                          : dateLabel(sale['createdAt']),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(color: muted, fontSize: 11),
@@ -232,7 +249,7 @@ class _SaleCard extends StatelessWidget {
             ...items.map((raw) {
               final lineItem = raw as Map;
               final product = lineItem['product'] as Map?;
-              final name = '${product?['name'] ?? 'Item'}';
+              final name = '${product?['name'] ?? l10n.itemFallback}';
               final qty = asNum(lineItem['quantity']);
               return Padding(
                 padding: const EdgeInsets.only(bottom: 5),
@@ -274,10 +291,10 @@ class _SaleCard extends StatelessWidget {
                 padding: const EdgeInsets.only(top: 2),
                 child: Row(
                   children: [
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Discount',
-                        style: TextStyle(color: muted, fontSize: 12),
+                        l10n.salesDiscount,
+                        style: const TextStyle(color: muted, fontSize: 12),
                       ),
                     ),
                     Text(
@@ -304,9 +321,10 @@ class _SaleCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(40),
                 ),
                 child: Text(
-                  voided
-                      ? 'VOIDED'
-                      : '${sale['paymentMethod']}'.replaceAll('_', ' '),
+                  (voided
+                          ? l10n.salesFilterVoided
+                          : _paymentLabel(l10n, '${sale['paymentMethod']}'))
+                      .toUpperCase(),
                   style: TextStyle(
                     color: voided ? muted : green,
                     fontSize: 9,
@@ -320,7 +338,7 @@ class _SaleCard extends StatelessWidget {
                 TextButton.icon(
                   onPressed: onVoid,
                   icon: const Icon(Icons.undo_rounded, size: 17),
-                  label: const Text('Void'),
+                  label: Text(l10n.salesVoid),
                   style: TextButton.styleFrom(
                     foregroundColor: const Color(0xffac5149),
                     visualDensity: VisualDensity.compact,
@@ -444,6 +462,7 @@ class _CheckoutFormSheetState extends State<_CheckoutFormSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final available = widget.state.products
         .where((raw) => asNum((raw as Map)['quantity']) > 0)
         .toList();
@@ -492,26 +511,26 @@ class _CheckoutFormSheetState extends State<_CheckoutFormSheet> {
     });
     final discountValue = double.tryParse(_discount.text) ?? 0;
     return _CheckoutSheet(
-      title: 'New sale',
+      title: l10n.salesNewSale,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (available.isEmpty)
-            const EmptyState(
-              title: 'Everything is out of stock',
-              message: 'Receive stock before checking out.',
+            EmptyState(
+              title: l10n.salesAllOutOfStock,
+              message: l10n.salesReceiveStockFirst,
             ),
           if (available.isNotEmpty) ...[
             TextField(
               controller: _productSearch,
               decoration: InputDecoration(
-                labelText: 'Search products',
-                hintText: 'Product name or item code',
+                labelText: l10n.salesSearchProducts,
+                hintText: l10n.salesSearchHint,
                 prefixIcon: const Icon(Icons.search_rounded),
                 suffixIcon: _productSearch.text.isEmpty
                     ? null
                     : IconButton(
-                        tooltip: 'Clear search',
+                        tooltip: l10n.salesClearSearch,
                         onPressed: () {
                           _productSearch.clear();
                           setState(() {});
@@ -527,8 +546,8 @@ class _CheckoutFormSheetState extends State<_CheckoutFormSheet> {
                 padding: const EdgeInsets.only(bottom: 6),
                 child: Text(
                   widget.state.topProductIds.isEmpty
-                      ? 'Products in stock'
-                      : 'Best sellers',
+                      ? l10n.salesProductsInStock
+                      : l10n.salesBestSellers,
                   style: const TextStyle(
                     color: muted,
                     fontSize: 12,
@@ -541,8 +560,8 @@ class _CheckoutFormSheetState extends State<_CheckoutFormSheet> {
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 child: Text(
                   query.isEmpty
-                      ? 'Search by product name or item code to add items.'
-                      : 'No products in stock match "$query".',
+                      ? l10n.salesSearchPrompt
+                      : l10n.salesNoMatch(query),
                   style: const TextStyle(color: muted),
                 ),
               ),
@@ -582,7 +601,11 @@ class _CheckoutFormSheetState extends State<_CheckoutFormSheet> {
                             ),
                           ),
                           Text(
-                            '${item['sku']} · ${money(item['sellingPrice'])} · $stock in stock',
+                            l10n.salesProductLine(
+                              '${item['sku']}',
+                              money(item['sellingPrice']),
+                              '$stock',
+                            ),
                             style: const TextStyle(color: muted, fontSize: 11),
                           ),
                         ],
@@ -624,8 +647,8 @@ class _CheckoutFormSheetState extends State<_CheckoutFormSheet> {
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),
-                  decoration: const InputDecoration(
-                    labelText: 'Discount',
+                  decoration: InputDecoration(
+                    labelText: l10n.salesDiscount,
                     prefixText: '− ',
                   ),
                   onChanged: (_) => setState(() {}),
@@ -635,16 +658,19 @@ class _CheckoutFormSheetState extends State<_CheckoutFormSheet> {
               Expanded(
                 child: DropdownButtonFormField<String>(
                   initialValue: _payment,
-                  decoration: const InputDecoration(labelText: 'Payment'),
-                  items: const [
-                    DropdownMenuItem(value: 'CASH', child: Text('Cash')),
-                    DropdownMenuItem(value: 'CARD', child: Text('Card')),
-                    DropdownMenuItem(
-                      value: 'MOBILE_MONEY',
-                      child: Text('Mobile money'),
-                    ),
-                    DropdownMenuItem(value: 'CREDIT', child: Text('Credit')),
-                    DropdownMenuItem(value: 'OTHER', child: Text('Other')),
+                  decoration: InputDecoration(labelText: l10n.salesPayment),
+                  items: [
+                    for (final code in const [
+                      'CASH',
+                      'CARD',
+                      'MOBILE_MONEY',
+                      'CREDIT',
+                      'OTHER',
+                    ])
+                      DropdownMenuItem(
+                        value: code,
+                        child: Text(_paymentLabel(l10n, code)),
+                      ),
                   ],
                   onChanged: (value) => setState(() => _payment = value!),
                 ),
@@ -660,10 +686,10 @@ class _CheckoutFormSheetState extends State<_CheckoutFormSheet> {
             ),
             child: Column(
               children: [
-                _PriceRow(label: 'Subtotal', value: money(subtotal)),
+                _PriceRow(label: l10n.salesSubtotal, value: money(subtotal)),
                 const SizedBox(height: 8),
                 _PriceRow(
-                  label: 'Total due',
+                  label: l10n.salesTotalDue,
                   value: money(
                     (subtotal - discountValue).clamp(0, double.infinity),
                   ),
@@ -674,7 +700,7 @@ class _CheckoutFormSheetState extends State<_CheckoutFormSheet> {
           ),
           const SizedBox(height: 14),
           PrimaryButton(
-            label: 'Complete sale',
+            label: l10n.salesCompleteSale,
             icon: Icons.check_rounded,
             onPressed:
                 _cart.isEmpty || discountValue < 0 || discountValue > subtotal
@@ -702,7 +728,7 @@ class _CheckoutFormSheetState extends State<_CheckoutFormSheet> {
                         });
                         await widget.state.refresh();
                       },
-                      success: 'Sale completed',
+                      success: l10n.salesCompleted,
                     );
                   },
           ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:koo/l10n/l10n.dart';
 import 'package:koo/core/api_client.dart';
 import 'package:koo/core/app_state.dart';
 import 'package:koo/core/token_store.dart';
@@ -48,7 +49,13 @@ class _FakeApi extends ApiClient {
 
 Future<AppState> _open(WidgetTester tester, _FakeApi api) async {
   final state = AppState(api, _FakeTokenStore());
-  await tester.pumpWidget(MaterialApp(home: AuthScreen(state: state)));
+  await tester.pumpWidget(
+    MaterialApp(
+      localizationsDelegates: KooLocalizations.delegates,
+      supportedLocales: KooLocalizations.supportedLocales,
+      home: AuthScreen(state: state),
+    ),
+  );
   await tester.enterText(
     find.widgetWithText(TextFormField, 'Phone or email'),
     'owner@example.com',
@@ -136,7 +143,13 @@ void main() {
 
   testWidgets('no link while creating an account', (tester) async {
     final state = AppState(_FakeApi(), _FakeTokenStore());
-    await tester.pumpWidget(MaterialApp(home: AuthScreen(state: state)));
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: KooLocalizations.delegates,
+        supportedLocales: KooLocalizations.supportedLocales,
+        home: AuthScreen(state: state),
+      ),
+    );
     expect(find.text('Forgot password?'), findsOneWidget);
     await tester.tap(find.text('First time here? Create a shop account'));
     await tester.pump();

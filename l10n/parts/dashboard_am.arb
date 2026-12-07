@@ -1,0 +1,21 @@
+{
+  "dashboardSubtitle": "ሱቅዎ በአጭሩ",
+  "dashboardSignOut": "ውጣ",
+  "dashboardTodaysSales": "የዛሬ ሽያጭ",
+  "dashboardTodayBadge": "ዛሬ",
+  "dashboardGrossProfit": "ጠቅላላ ትርፍ",
+  "dashboardNetProfit": "የተጣራ ትርፍ",
+  "dashboardQuickActions": "ፈጣን ተግባሮች",
+  "dashboardNewSale": "አዲስ ሽያጭ",
+  "dashboardAddProduct": "እቃ ጨምር",
+  "dashboardReceiveStock": "ክምችት ተቀበል",
+  "dashboardStockSnapshot": "የክምችት ሁኔታ",
+  "dashboardViewAll": "ሁሉንም እይ",
+  "dashboardUnitsInStock": "በክምችት ያለ ብዛት",
+  "dashboardStockCostValue": "የክምችቱ የግዢ ዋጋ",
+  "dashboardAtReorderLevel": "እንደገና መግዛት ያለባቸው",
+  "dashboardRecentSales": "የቅርብ ጊዜ ሽያጮች",
+  "dashboardNoSales": "እስካሁን ሽያጭ የለም",
+  "dashboardNoSalesMessage": "የተጠናቀቁ ሽያጮችዎ እዚህ ይታያሉ።",
+  "dashboardVoided": "ተሰርዟል"
+}

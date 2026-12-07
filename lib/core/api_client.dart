@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import '../l10n/l10n.dart';
 
 class ApiException implements Exception {
   const ApiException(this.message, {this.statusCode});
@@ -121,21 +122,21 @@ class ApiClient {
           message is List
               ? message.join('\n')
               : (message?.toString() ??
-                    'Request failed (${response.statusCode})'),
+                    KooLocalizations.current.errorRequestFailed(
+                      response.statusCode,
+                    )),
           statusCode: response.statusCode,
         );
       }
       return data;
     } on ApiException {
       rethrow;
-    } on SocketException catch (error) {
-      throw ApiException(
-        'Could not reach the server. Check the API address and your connection. (${error.message})',
-      );
+    } on SocketException {
+      throw ApiException(KooLocalizations.current.errorNetwork);
     } on TimeoutException {
-      throw const ApiException('The request timed out. Please try again.');
+      throw ApiException(KooLocalizations.current.errorTimeout);
     } on FormatException {
-      throw const ApiException('The server returned an invalid response.');
+      throw ApiException(KooLocalizations.current.errorBadResponse);
     }
   }
 

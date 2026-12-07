@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:koo/l10n/l10n.dart';
 import 'package:koo/core/api_client.dart';
 import 'package:koo/core/app_state.dart';
 import 'package:koo/core/token_store.dart';
@@ -34,8 +35,13 @@ AppState _state({required String role, int owned = 0}) =>
         },
       ];
 
-Future<void> _pump(WidgetTester tester, Widget child) =>
-    tester.pumpWidget(MaterialApp(home: Scaffold(body: child)));
+Future<void> _pump(WidgetTester tester, Widget child) => tester.pumpWidget(
+  MaterialApp(
+    localizationsDelegates: KooLocalizations.delegates,
+    supportedLocales: KooLocalizations.supportedLocales,
+    home: Scaffold(body: child),
+  ),
+);
 
 void main() {
   testWidgets('sales staff see stock but cannot change it', (tester) async {
@@ -74,6 +80,8 @@ void main() {
   testWidgets('sales staff get no Add shop button', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: KooLocalizations.delegates,
+        supportedLocales: KooLocalizations.supportedLocales,
         home: ShopsScreen(state: _state(role: 'SALES')),
       ),
     );
@@ -87,6 +95,8 @@ void main() {
   testWidgets('owners can add a shop', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: KooLocalizations.delegates,
+        supportedLocales: KooLocalizations.supportedLocales,
         home: ShopsScreen(state: _state(role: 'OWNER', owned: 1)),
       ),
     );

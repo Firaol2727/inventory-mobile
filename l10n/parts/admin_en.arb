@@ -1,0 +1,51 @@
+{
+  "adminTitle": "Subscription review",
+  "adminSubtitle": "Plans and manual payment approvals",
+  "adminSignOut": "Sign out",
+  "adminPlansSection": "Plan prices and payment instructions",
+  "adminPendingSection": "Pending payment requests",
+  "adminNoPending": "No payment requests are waiting for review.",
+  "adminPriceNotSet": "Not set",
+  "adminPlanLine": "{months, plural, =1{1 month · {price}} other{{months} months · {price}}}",
+  "@adminPlanLine": {
+    "description": "Plan length and price. price is already formatted with its currency, or 'Not set'.",
+    "placeholders": { "months": { "type": "int" }, "price": { "type": "String" } }
+  },
+  "adminPlanAvailable": "Available to customers",
+  "adminPlanHidden": "Hidden until configured and activated",
+  "adminEditPlan": "Edit plan",
+  "adminRequestTitle": "{months, plural, =1{{shop} · 1 month} other{{shop} · {months} months}}",
+  "@adminRequestTitle": {
+    "description": "Shop name and plan length of a payment request.",
+    "placeholders": { "shop": { "type": "String" }, "months": { "type": "int" } }
+  },
+  "adminChannelBank": "Bank transfer",
+  "adminChannelMobileMoney": "Mobile money",
+  "adminChannelOther": "Other",
+  "adminProviderAndTransaction": "Bank/provider: {provider} · Transaction: {number}",
+  "@adminProviderAndTransaction": {
+    "placeholders": { "provider": { "type": "String" }, "number": { "type": "String" } }
+  },
+  "adminOwner": "Owner: {name}",
+  "@adminOwner": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "adminReject": "Reject",
+  "adminApprove": "Approve",
+  "adminApproveTitle": "Approve payment?",
+  "adminRejectTitle": "Reject payment?",
+  "adminReviewNote": "Review note (optional)",
+  "adminApprovePlan": "Approve plan",
+  "adminRejectRequest": "Reject request",
+  "adminPlanActivated": "Plan activated",
+  "adminRequestRejected": "Payment request rejected",
+  "adminConfigureTitle": "Configure {months} month plan",
+  "@adminConfigureTitle": {
+    "placeholders": { "months": { "type": "String" } }
+  },
+  "adminPrice": "Price",
+  "adminCurrencyCode": "Currency code",
+  "adminPaymentInstructions": "Payment instructions",
+  "adminMakeAvailable": "Make available to customers",
+  "adminSavePlan": "Save plan"
+}

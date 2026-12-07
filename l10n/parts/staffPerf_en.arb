@@ -1,0 +1,57 @@
+{
+  "staffPerfTitle": "Staff performance",
+  "staffPerfToday": "Today",
+  "staffPerfThisWeek": "This week",
+  "staffPerfThisMonth": "This month",
+  "staffPerfMonths": "January February March April May June July August September October November December",
+  "@staffPerfMonths": {
+    "description": "Twelve full month names separated by single spaces, January first. Each name must be one word."
+  },
+  "staffPerfRangeToday": "Today, {date}",
+  "@staffPerfRangeToday": {
+    "description": "Date range label for today, e.g. 'Today, 10 Dec'.",
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "staffPerfRangeWeek": "{start} – {end}",
+  "@staffPerfRangeWeek": {
+    "description": "Date range for a week, e.g. '7 Dec – 13 Dec'.",
+    "placeholders": { "start": { "type": "String" }, "end": { "type": "String" } }
+  },
+  "staffPerfRangeMonth": "{month} {year}",
+  "@staffPerfRangeMonth": {
+    "description": "Month and year, e.g. 'December 2026'.",
+    "placeholders": { "month": { "type": "String" }, "year": { "type": "String" } }
+  },
+  "staffPerfCouldNotLoad": "Could not load",
+  "staffPerfErrorPullDown": "{error}\nPull down to try again.",
+  "@staffPerfErrorPullDown": {
+    "description": "Error text from the server, then a hint on a new line.",
+    "placeholders": { "error": { "type": "String" } }
+  },
+  "staffPerfSales": "Sales",
+  "staffPerfProfit": "Profit",
+  "staffPerfSaleCount": "{count, plural, =1{1 sale} other{{count} sales}}",
+  "@staffPerfSaleCount": {
+    "description": "Number of sales (transactions).",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "staffPerfAfterCosts": "After item costs",
+  "staffPerfByPerson": "By person",
+  "staffPerfNoSalesToday": "No sales yet today.",
+  "staffPerfNoSalesWeek": "No sales yet this week.",
+  "staffPerfNoSalesMonth": "No sales yet this month.",
+  "staffPerfAddStaffHint": "Add sales staff in More → Sales staff access to compare them here.",
+  "staffPerfYou": "You",
+  "staffPerfLeftShop": "Left shop",
+  "@staffPerfLeftShop": { "description": "Tag for a former staff member who no longer works in the shop." },
+  "staffPerfOwner": "Owner",
+  "staffPerfPersonProfit": "Profit {amount}",
+  "@staffPerfPersonProfit": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "staffPerfShareOfSales": "{percent} percent of all sales",
+  "@staffPerfShareOfSales": {
+    "description": "Screen reader label for a progress bar.",
+    "placeholders": { "percent": { "type": "int" } }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "lockLockedTitle": "Koo is locked",
+  "lockEnterPin": "Enter your PIN",
+  "lockEnterPinFor": "Enter your PIN for {account}",
+  "@lockEnterPinFor": {
+    "description": "account is the signed-in person's name, email or phone.",
+    "placeholders": { "account": { "type": "String" } }
+  },
+  "lockWrongPin": "Wrong PIN. Try again.",
+  "lockTooManyTries": "Too many wrong PINs. Try again in {seconds}s.",
+  "@lockTooManyTries": {
+    "placeholders": { "seconds": { "type": "int" } }
+  },
+  "lockForgotPinSignOut": "Forgot PIN? Sign out",
+  "lockSignOutWarning": "Signing out removes the PIN. Sign in again with your account password.",
+  "lockSignOut": "Sign out",
+  "lockAppLockTitle": "App lock",
+  "lockRequirePin": "Require a PIN to open Koo",
+  "lockPinOn": "{length}-digit PIN is on",
+  "@lockPinOn": {
+    "placeholders": { "length": { "type": "int" } }
+  },
+  "lockOff": "Off — anyone with this phone can open Koo",
+  "lockChangePin": "Change PIN",
+  "lockHelp": "The PIN only protects Koo on this phone. Koo locks when it opens and when you come back after 30 seconds away.\n\nForgot your PIN? Choose \"Forgot PIN? Sign out\" on the lock screen and sign in again with your account password. Signing out always removes the PIN.",
+  "@lockHelp": {
+    "description": "Help text on the app lock settings screen. The quoted button name must match lockForgotPinSignOut."
+  },
+  "lockAppLockOn": "App lock on",
+  "lockAppLockOff": "App lock off",
+  "lockConfirmToTurnOff": "Enter your PIN to turn off app lock",
+  "lockEnterCurrentPin": "Enter your current PIN",
+  "lockPinChanged": "PIN changed",
+  "lockPinsDidNotMatch": "The PINs didn't match. Choose a PIN again.",
+  "lockSetPinTitle": "Set a PIN",
+  "lockChoosePin": "Choose a {min}–{max} digit PIN",
+  "@lockChoosePin": {
+    "placeholders": { "min": { "type": "int" }, "max": { "type": "int" } }
+  },
+  "lockEnterSameAgain": "Enter the same PIN again",
+  "lockConfirmPinTitle": "Confirm PIN",
+  "lockDigitsEntered": "{count, plural, =1{1 digit entered} other{{count} digits entered}}",
+  "@lockDigitsEntered": {
+    "description": "Screen reader label for the PIN dots.",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "lockDeleteDigit": "Delete digit"
+}

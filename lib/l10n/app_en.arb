@@ -1,0 +1,1028 @@
+{
+  "@@locale": "en",
+  "adminTitle": "Subscription review",
+  "adminSubtitle": "Plans and manual payment approvals",
+  "adminSignOut": "Sign out",
+  "adminPlansSection": "Plan prices and payment instructions",
+  "adminPendingSection": "Pending payment requests",
+  "adminNoPending": "No payment requests are waiting for review.",
+  "adminPriceNotSet": "Not set",
+  "adminPlanLine": "{months, plural, =1{1 month · {price}} other{{months} months · {price}}}",
+  "@adminPlanLine": {
+    "description": "Plan length and price. price is already formatted with its currency, or 'Not set'.",
+    "placeholders": {
+      "months": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "adminPlanAvailable": "Available to customers",
+  "adminPlanHidden": "Hidden until configured and activated",
+  "adminEditPlan": "Edit plan",
+  "adminRequestTitle": "{months, plural, =1{{shop} · 1 month} other{{shop} · {months} months}}",
+  "@adminRequestTitle": {
+    "description": "Shop name and plan length of a payment request.",
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      },
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "adminChannelBank": "Bank transfer",
+  "adminChannelMobileMoney": "Mobile money",
+  "adminChannelOther": "Other",
+  "adminProviderAndTransaction": "Bank/provider: {provider} · Transaction: {number}",
+  "@adminProviderAndTransaction": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "adminOwner": "Owner: {name}",
+  "@adminOwner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminReject": "Reject",
+  "adminApprove": "Approve",
+  "adminApproveTitle": "Approve payment?",
+  "adminRejectTitle": "Reject payment?",
+  "adminReviewNote": "Review note (optional)",
+  "adminApprovePlan": "Approve plan",
+  "adminRejectRequest": "Reject request",
+  "adminPlanActivated": "Plan activated",
+  "adminRequestRejected": "Payment request rejected",
+  "adminConfigureTitle": "Configure {months} month plan",
+  "@adminConfigureTitle": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "adminPrice": "Price",
+  "adminCurrencyCode": "Currency code",
+  "adminPaymentInstructions": "Payment instructions",
+  "adminMakeAvailable": "Make available to customers",
+  "adminSavePlan": "Save plan",
+  "authTitleSignIn": "Welcome back",
+  "authTitleRegister": "Set up your shop",
+  "authSubtitleSignIn": "Sign in to see what’s happening in your shop.",
+  "authSubtitleRegister": "Create your owner account to get started.",
+  "authNameLabel": "Your name",
+  "authNameEmpty": "Enter your name",
+  "authShopNameLabel": "Shop name",
+  "authIdentifierLabel": "Phone or email",
+  "@authIdentifierLabel": {
+    "description": "Label of the single sign-in field that takes a phone number or an email. Also used on the reset password screen."
+  },
+  "authIdentifierHint": "0911 223 344 or name@example.com",
+  "authIdentifierHelperRegister": "You can add the other one later",
+  "@authIdentifierHelperRegister": {
+    "description": "Under the phone-or-email field when creating an account: the phone or email they did not type can be added later."
+  },
+  "authPasswordLabel": "Password",
+  "authPasswordTooShort": "Use at least 10 characters",
+  "@authPasswordTooShort": {
+    "description": "Password validation error. Also used on the reset password screen."
+  },
+  "authForgotPassword": "Forgot password?",
+  "authCreateAccountButton": "Create shop account",
+  "authSignInButton": "Sign in",
+  "authSwitchToSignIn": "Already set up? Sign in",
+  "authSwitchToRegister": "First time here? Create a shop account",
+  "authFreeTrialNote": "Your shop starts with a free trial.",
+  "appTitle": "Koo",
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "remove": "Remove",
+  "add": "Add",
+  "edit": "Edit",
+  "done": "Done",
+  "close": "Close",
+  "back": "Back",
+  "next": "Next",
+  "confirm": "Confirm",
+  "search": "Search",
+  "retry": "Try again",
+  "loading": "Loading…",
+  "optional": "Optional",
+  "saved": "Saved",
+  "unknown": "Unknown",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "tabOverview": "Overview",
+  "tabStock": "Stock",
+  "tabSales": "Sales",
+  "tabReports": "Reports",
+  "tabMore": "More",
+  "tabMySales": "My sales",
+  "tabAccount": "Account",
+  "shopBarActive": "Active shop",
+  "shopBarLoading": "Loading shop…",
+  "shopBarNoPlan": "No active plan",
+  "shopBarSwitch": "Switch",
+  "shopBarShops": "Shops",
+  "monthsShort": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec",
+  "@monthsShort": {
+    "description": "Twelve short month names separated by single spaces, January first."
+  },
+  "saleFallback": "Sale",
+  "itemFallback": "Item",
+  "errorNetwork": "Could not reach the server. Check your internet connection and try again.",
+  "errorTimeout": "The request timed out. Please try again.",
+  "errorBadResponse": "The server sent a reply Koo could not read.",
+  "errorRequestFailed": "Something went wrong (error {status}). Please try again.",
+  "@errorRequestFailed": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "identifierEmpty": "Enter your phone number or email",
+  "identifierBadEmail": "Enter a valid email address",
+  "identifierBadPhone": "Enter a valid phone number, like 0911 223 344",
+  "language": "Language",
+  "languageFollowPhone": "Same as phone",
+  "languageSubtitle": "Choose the language Koo uses on this phone",
+  "contactTitle": "Sign-in details",
+  "contactIntro": "You can sign in with either one. Reset codes go by SMS to your phone or by email.",
+  "contactPhoneLabel": "Phone number",
+  "contactKeepOne": "Keep a phone number or an email",
+  "@contactKeepOne": {
+    "description": "Error when both phone and email are empty: at least one must stay."
+  },
+  "contactEmailLabel": "Email",
+  "contactCurrentPasswordLabel": "Current password",
+  "contactCurrentPasswordHelper": "Needed to change how you sign in",
+  "contactCurrentPasswordEmpty": "Enter your current password",
+  "contactSaved": "Sign-in details saved",
+  "dashboardSubtitle": "Your shop, at a glance",
+  "dashboardSignOut": "Sign out",
+  "dashboardTodaysSales": "Today’s sales",
+  "dashboardTodayBadge": "TODAY",
+  "@dashboardTodayBadge": {
+    "description": "Small badge in capitals; keep it very short."
+  },
+  "dashboardGrossProfit": "Gross profit",
+  "dashboardNetProfit": "Net profit",
+  "dashboardQuickActions": "Quick actions",
+  "dashboardNewSale": "New sale",
+  "@dashboardNewSale": {
+    "description": "Short tile label, one line."
+  },
+  "dashboardAddProduct": "Add product",
+  "@dashboardAddProduct": {
+    "description": "Short tile label, one line."
+  },
+  "dashboardReceiveStock": "Receive stock",
+  "@dashboardReceiveStock": {
+    "description": "Short tile label, one line."
+  },
+  "dashboardStockSnapshot": "Stock snapshot",
+  "dashboardViewAll": "View all",
+  "dashboardUnitsInStock": "Units in stock",
+  "dashboardStockCostValue": "Stock cost value",
+  "dashboardAtReorderLevel": "At reorder level",
+  "dashboardRecentSales": "Recent sales",
+  "dashboardNoSales": "No sales yet",
+  "dashboardNoSalesMessage": "Your completed sales will show up here.",
+  "dashboardVoided": "Voided",
+  "@dashboardVoided": {
+    "description": "Shown after a sale's date when the sale was voided (cancelled)."
+  },
+  "forgotTitle": "Reset password",
+  "forgotHeading": "Forgot your password?",
+  "forgotIntro": "Enter the phone number or email you sign in with. We’ll send you a 6-digit code by SMS or email.",
+  "forgotSendCode": "Send code",
+  "forgotCodeSentFallback": "Check your messages for a 6-digit code.",
+  "forgotPasswordChanged": "Password changed",
+  "forgotCheckPhone": "Check your phone",
+  "forgotCheckEmail": "Check your email",
+  "forgotEnterCodeFor": "Enter the code we sent to {identifier} and choose a new password.",
+  "@forgotEnterCodeFor": {
+    "description": "identifier is the phone number or email the code was sent to.",
+    "placeholders": {
+      "identifier": {
+        "type": "String"
+      }
+    }
+  },
+  "forgotCodeLabel": "6-digit code",
+  "forgotCodeInvalid": "Enter the 6 digits we sent you",
+  "forgotNewPasswordLabel": "New password",
+  "forgotNewPasswordHelper": "At least 10 characters",
+  "forgotPasswordTooLong": "Use at most 128 characters",
+  "forgotSetNewPassword": "Set new password",
+  "forgotResendIn": "Send a new code in {seconds}s",
+  "@forgotResendIn": {
+    "description": "Disabled button with a countdown in seconds until a new code can be sent.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "forgotResend": "Send a new code",
+  "forgotChangePhone": "Change phone",
+  "forgotChangeEmail": "Change email",
+  "inventoryTitleOwner": "Inventory",
+  "@inventoryTitleOwner": {
+    "description": "Stock tab title for the shop owner (sales staff see the plain Stock tab label)."
+  },
+  "inventorySummary": "{products, plural, =1{1 product} other{{products} products}} · {low} need attention",
+  "@inventorySummary": {
+    "description": "Subtitle under the Stock tab title. low = products at or below their low stock level.",
+    "placeholders": {
+      "products": {
+        "type": "int"
+      },
+      "low": {
+        "type": "int"
+      }
+    }
+  },
+  "inventoryAddProduct": "Add product",
+  "inventorySearchHint": "Search name or SKU",
+  "inventoryLowStock": "Low stock",
+  "@inventoryLowStock": {
+    "description": "Filter chip that shows only products running low."
+  },
+  "inventoryEmptyTitle": "No products yet",
+  "inventoryNothingFound": "Nothing found",
+  "inventoryNothingFoundMessage": "Try another name or SKU.",
+  "inventoryEmptyOwnerMessage": "Add your products to start keeping track.",
+  "inventoryEmptyStaffMessage": "The shop owner has not added products yet.",
+  "inventoryNeedCategory": "Add a category first in More → Manage categories",
+  "inventorySkuLabel": "SKU {sku}",
+  "@inventorySkuLabel": {
+    "placeholders": {
+      "sku": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryOnHand": "On hand",
+  "@inventoryOnHand": {
+    "description": "Short label under the number of units in stock."
+  },
+  "inventorySellPrice": "Sell price",
+  "inventoryCost": "Cost",
+  "inventoryReorderAt": "Reorder at",
+  "@inventoryReorderAt": {
+    "description": "Short label under the stock level at which the product should be bought again."
+  },
+  "inventoryCategoryLine": "Category · {category}",
+  "@inventoryCategoryLine": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryUncategorised": "Uncategorised",
+  "inventoryRunningLow": "Running low. Let the shop owner know so it can be restocked.",
+  "inventoryInStock": "In stock.",
+  "inventoryEditProduct": "Edit product",
+  "inventoryAdjustStock": "Adjust stock",
+  "inventoryViewHistory": "View stock history",
+  "inventoryHistoryTitle": "Stock history",
+  "inventoryHistorySubtitle": "{name} · {count, plural, =1{1 recent movement} other{{count} recent movements}}",
+  "@inventoryHistorySubtitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inventoryNoMovements": "No movements",
+  "inventoryNoMovementsMessage": "Stock activity will appear here.",
+  "inventoryReasonSale": "Sale",
+  "@inventoryReasonSale": {
+    "description": "Stock history reason the server records when stock leaves through a sale."
+  },
+  "inventoryReasonPurchase": "Purchase received",
+  "inventoryReasonVoid": "Void {receipt}",
+  "@inventoryReasonVoid": {
+    "description": "Stock history reason when a sale is voided and its stock comes back. receipt = receipt number.",
+    "placeholders": {
+      "receipt": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryMovementIn": "Stock in",
+  "inventoryMovementOut": "Stock out",
+  "inventoryMovementAdjustment": "Adjustment",
+  "inventoryNoCategory": "No category",
+  "inventoryBadgeLow": "LOW",
+  "@inventoryBadgeLow": {
+    "description": "Small capitalised badge on a product that is running low."
+  },
+  "inventoryBadgeInStock": "IN STOCK",
+  "inventoryRequired": "Required",
+  "inventoryInvalidAmount": "Enter a valid amount",
+  "inventoryWholeNumber": "Use a whole number",
+  "inventoryPhotoCameraError": "Could not open the camera: {error}",
+  "@inventoryPhotoCameraError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryPhotoGalleryError": "Could not open the photo library: {error}",
+  "@inventoryPhotoGalleryError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryPhotoOptional": "Photo (optional)",
+  "inventoryPhotoTake": "Camera",
+  "@inventoryPhotoTake": {
+    "description": "Button that takes a product photo with the camera."
+  },
+  "inventoryPhotoGallery": "Gallery",
+  "@inventoryPhotoGallery": {
+    "description": "Button that picks a product photo from the phone's photos."
+  },
+  "inventoryAddAProduct": "Add a product",
+  "inventoryProductName": "Product name",
+  "inventorySkuField": "SKU / item code",
+  "inventoryCategory": "Category",
+  "inventoryCostPrice": "Cost price",
+  "inventorySellingPrice": "Selling price",
+  "inventoryLowStockAlert": "Low stock alert at",
+  "@inventoryLowStockAlert": {
+    "description": "Field label: the number of units at which the product counts as low stock."
+  },
+  "inventoryOpeningStock": "Opening stock",
+  "@inventoryOpeningStock": {
+    "description": "Units in stock when the product is first added; also a stock history reason."
+  },
+  "inventorySaveChanges": "Save changes",
+  "inventorySaveProduct": "Save product",
+  "inventoryProductUpdated": "Product updated",
+  "inventoryProductAdded": "Product added",
+  "inventoryPhotoNotSaved": "The product was saved, but its photo was not: {error}",
+  "@inventoryPhotoNotSaved": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryAdjustSubtitle": "{name} · {quantity} on hand",
+  "@inventoryAdjustSubtitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryAddStock": "Add stock",
+  "inventoryQuantity": "Quantity",
+  "inventoryReason": "Reason",
+  "inventorySaveAdjustment": "Save adjustment",
+  "inventoryStockUpdated": "Stock updated",
+  "lockLockedTitle": "Koo is locked",
+  "lockEnterPin": "Enter your PIN",
+  "lockEnterPinFor": "Enter your PIN for {account}",
+  "@lockEnterPinFor": {
+    "description": "account is the signed-in person's name, email or phone.",
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "lockWrongPin": "Wrong PIN. Try again.",
+  "lockTooManyTries": "Too many wrong PINs. Try again in {seconds}s.",
+  "@lockTooManyTries": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "lockForgotPinSignOut": "Forgot PIN? Sign out",
+  "lockSignOutWarning": "Signing out removes the PIN. Sign in again with your account password.",
+  "lockSignOut": "Sign out",
+  "lockAppLockTitle": "App lock",
+  "lockRequirePin": "Require a PIN to open Koo",
+  "lockPinOn": "{length}-digit PIN is on",
+  "@lockPinOn": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "lockOff": "Off — anyone with this phone can open Koo",
+  "lockChangePin": "Change PIN",
+  "lockHelp": "The PIN only protects Koo on this phone. Koo locks when it opens and when you come back after 30 seconds away.\n\nForgot your PIN? Choose \"Forgot PIN? Sign out\" on the lock screen and sign in again with your account password. Signing out always removes the PIN.",
+  "@lockHelp": {
+    "description": "Help text on the app lock settings screen. The quoted button name must match lockForgotPinSignOut."
+  },
+  "lockAppLockOn": "App lock on",
+  "lockAppLockOff": "App lock off",
+  "lockConfirmToTurnOff": "Enter your PIN to turn off app lock",
+  "lockEnterCurrentPin": "Enter your current PIN",
+  "lockPinChanged": "PIN changed",
+  "lockPinsDidNotMatch": "The PINs didn't match. Choose a PIN again.",
+  "lockSetPinTitle": "Set a PIN",
+  "lockChoosePin": "Choose a {min}–{max} digit PIN",
+  "@lockChoosePin": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "lockEnterSameAgain": "Enter the same PIN again",
+  "lockConfirmPinTitle": "Confirm PIN",
+  "lockDigitsEntered": "{count, plural, =1{1 digit entered} other{{count} digits entered}}",
+  "@lockDigitsEntered": {
+    "description": "Screen reader label for the PIN dots.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lockDeleteDigit": "Delete digit",
+  "moreStaffHeaderSubtitle": "Sales staff access",
+  "moreSalesStaff": "Sales staff",
+  "moreHeaderSubtitle": "Stock in, costs, and settings",
+  "moreShopOwner": "Shop owner",
+  "moreShopOperations": "Shop operations",
+  "moreReceivePurchase": "Receive a purchase",
+  "moreReceivePurchaseSubtitle": "Add delivered items into stock",
+  "moreRecordExpense": "Record an expense",
+  "moreRecordExpenseSubtitle": "Rent, transport, utilities and more",
+  "moreManageCategories": "Manage categories",
+  "moreCategoryCount": "{count, plural, =1{1 product category} other{{count} product categories}}",
+  "@moreCategoryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moreStaffAccess": "Sales staff access",
+  "moreStaffAccessSubtitle": "Add staff who can record sales and view reports",
+  "moreStaffPerformance": "Staff performance",
+  "moreStaffPerformanceSubtitle": "Sales and profit by person, today to this month",
+  "moreRecentPurchases": "Recent purchases",
+  "moreNoPurchases": "No purchases yet",
+  "moreNoPurchasesMessage": "Received stock will appear here.",
+  "morePurchaseLine": "{count, plural, =1{1 product} other{{count} products}} · {date}",
+  "@morePurchaseLine": {
+    "description": "Under a recent purchase: number of products in it and its date.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "moreRecentExpenses": "Recent expenses",
+  "moreNoExpenses": "No expenses yet",
+  "moreNoExpensesMessage": "Record shop running costs to track net profit.",
+  "moreExpenseGeneral": "General",
+  "@moreExpenseGeneral": {
+    "description": "Shown as the category of an expense that has none."
+  },
+  "moreAddProductsFirst": "Add products before receiving stock.",
+  "moreSupplierOptional": "Supplier (optional)",
+  "morePurchaseNotes": "Purchase description (optional)",
+  "morePurchaseNotesHint": "Add details about this delivery or purchase",
+  "moreDeliveredItems": "Delivered items",
+  "moreUnitCost": "Unit cost",
+  "morePurchaseTotal": "Purchase total",
+  "moreReceiveStock": "Receive stock",
+  "moreEnterValidCost": "Enter a valid cost for each selected item.",
+  "morePurchaseReceived": "Purchase received and stock updated",
+  "moreCategories": "Categories",
+  "moreNoCategories": "No categories",
+  "moreNoCategoriesMessage": "Create a category to organise your products.",
+  "moreProductCategory": "Product category",
+  "moreDeleteCategoryTitle": "Delete category?",
+  "moreDeleteCategoryMessage": "Delete {name}? Categories assigned to products cannot be removed.",
+  "@moreDeleteCategoryMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "moreCategoryDeleted": "Category deleted",
+  "moreAddSalesStaff": "Add sales staff",
+  "moreNoSalesStaff": "No sales staff yet",
+  "moreNoSalesStaffMessage": "Add a staff login for recording sales and viewing sales reports.",
+  "moreSalesAccess": "Sales access",
+  "moreFullNameOptional": "Full name (optional)",
+  "morePhoneOrEmail": "Phone or email",
+  "morePhoneOrEmailHint": "0911 223 344 or name@example.com",
+  "moreStaffSignInHelper": "They sign in with this",
+  "moreStaffPassword": "Password for staff login",
+  "morePasswordTooShort": "Use at least 10 characters",
+  "moreCreateLogin": "Create login",
+  "moreStaffCreated": "Sales staff login created",
+  "moreRemoveStaffTitle": "Remove sales staff?",
+  "moreRemoveStaffMessage": "Remove {name} from sales staff? They will no longer be able to access this shop.",
+  "@moreRemoveStaffMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "moreThisPerson": "this person",
+  "@moreThisPerson": {
+    "description": "Used as {name} in moreRemoveStaffMessage when the staff member has no name."
+  },
+  "moreStaffRemoved": "Sales staff removed",
+  "moreSignOut": "Sign out",
+  "moreTrialEnded": "Your free trial has ended",
+  "moreTrialDaysLeft": "{count, plural, =1{1 day left in your free trial} other{{count} days left in your free trial}}",
+  "@moreTrialDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moreSubscriptionActive": "Your subscription is active",
+  "moreSubscriptionEnded": "Your trial or subscription has ended",
+  "moreSubscriptionUnavailable": "Subscription details are unavailable",
+  "moreShopPlan": "Shop plan",
+  "moreStatusTrial": "Trial",
+  "moreStatusActive": "Active",
+  "moreStatusExpired": "Expired",
+  "moreYourShops": "Your shops",
+  "moreShopsSubtitleNone": "Switch shops or add a new one",
+  "moreShopsSubtitle": "{shop} · {count, plural, =1{1 shop} other{{count} shops}}",
+  "@moreShopsSubtitle": {
+    "description": "Current shop name, then how many shops the user has.",
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moreSignInDetails": "Sign-in details",
+  "moreAddPhoneToo": "Add a phone number too",
+  "moreAddEmailToo": "Add an email too",
+  "moreAppLock": "App lock",
+  "moreAppLockOn": "PIN on · locks when you leave Koo",
+  "moreAppLockOff": "Off · add a PIN to protect Koo on this phone",
+  "moreRequired": "Required",
+  "moreAmountAboveZero": "Enter an amount above zero",
+  "moreExpenseWhatFor": "What was it for?",
+  "moreAmount": "Amount",
+  "moreCategoryOptional": "Category (optional)",
+  "moreExpenseCategoryHint": "Rent, transport, utilities",
+  "moreSaveExpense": "Save expense",
+  "moreExpenseRecorded": "Expense recorded",
+  "moreEditCategory": "Edit category",
+  "moreNewCategory": "New category",
+  "moreCategoryName": "Category name",
+  "moreDescriptionOptional": "Description (optional)",
+  "moreSaveChanges": "Save changes",
+  "moreSaveCategory": "Save category",
+  "moreCategoryUpdated": "Category updated",
+  "moreCategoryAdded": "Category added",
+  "reportsOnlyYourSales": "Only sales you made · {range}",
+  "@reportsOnlyYourSales": {
+    "description": "Subtitle on My sales for staff; range is the period, e.g. Dec 2026.",
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsWeek": "Week",
+  "reportsMonth": "Month",
+  "reportsYear": "Year",
+  "reportsCategory": "Category",
+  "reportsAllCategories": "All categories",
+  "reportsProduct": "Product",
+  "reportsAllProducts": "All products",
+  "reportsTotals": "Totals",
+  "reportsByProduct": "By product",
+  "reportsByCategory": "By category",
+  "reportsLoadError": "Could not load report",
+  "reportsProductBreakdown": "Product breakdown",
+  "reportsItemCount": "{count, plural, =1{1 item} other{{count} items}}",
+  "@reportsItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsCategoryBreakdown": "Category breakdown",
+  "reportsCategoryCount": "{count, plural, =1{1 category} other{{count} categories}}",
+  "@reportsCategoryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsNoSalesInPeriod": "No sales in this period",
+  "reportsProductsEmpty": "Products will appear here after completed sales.",
+  "reportsCategoriesEmpty": "Categories will appear here after completed sales.",
+  "reportsWeekdaysShort": "Mon Tue Wed Thu Fri Sat Sun",
+  "@reportsWeekdaysShort": {
+    "description": "Seven short weekday names for chart labels, separated by single spaces, Monday first."
+  },
+  "reportsSalesByStaff": "Sales by staff",
+  "reportsSalesByStaffSubtitle": "Who sold what, and the profit",
+  "reportsChartTitleOwner": "Sales and net profit",
+  "reportsChartTitle": "Sales",
+  "reportsTotalSales": "Total sales",
+  "reportsNetProfit": "Net profit",
+  "reportsSalesRevenue": "Sales revenue",
+  "reportsUnitsSold": "Units sold",
+  "reportsTransactions": "Transactions",
+  "reportsDiscounts": "Discounts",
+  "reportsCostOfGoods": "Cost of goods",
+  "reportsGrossProfit": "Gross profit",
+  "reportsExpenses": "Expenses",
+  "reportsUncategorised": "Uncategorised",
+  "reportsUnits": "Units",
+  "reportsRevenue": "Revenue",
+  "reportsCost": "Cost",
+  "salesTodaySummary": "{count} today · {total}",
+  "@salesTodaySummary": {
+    "description": "Under the Sales title: number of completed sales today and their total money.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "salesNewSale": "New sale",
+  "salesFilterAll": "All",
+  "salesFilterCompleted": "Completed",
+  "salesFilterVoided": "Voided",
+  "salesEmptyTitle": "No sales yet",
+  "salesEmptyMessage": "Tap New sale when a customer is ready to check out.",
+  "salesStartSale": "Start a sale",
+  "salesNeedProducts": "Add products to your inventory before creating a sale.",
+  "salesVoidTitle": "Void this sale?",
+  "salesVoidMessage": "{receipt} will be removed from profit totals and its products returned to stock.",
+  "@salesVoidMessage": {
+    "placeholders": {
+      "receipt": {
+        "type": "String",
+        "example": "R-0012"
+      }
+    }
+  },
+  "salesKeepSale": "Keep sale",
+  "salesVoidSale": "Void sale",
+  "salesVoidDone": "Sale voided and stock returned",
+  "salesDateSoldBy": "{date} · Sold by {seller}",
+  "@salesDateSoldBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "seller": {
+        "type": "String"
+      }
+    }
+  },
+  "salesDiscount": "Discount",
+  "salesVoid": "Void",
+  "@salesVoid": {
+    "description": "Button on a sale card that voids (cancels) the sale."
+  },
+  "salesAllOutOfStock": "Everything is out of stock",
+  "salesReceiveStockFirst": "Receive stock before checking out.",
+  "salesSearchProducts": "Search products",
+  "salesSearchHint": "Product name or item code",
+  "salesClearSearch": "Clear search",
+  "salesProductsInStock": "Products in stock",
+  "salesBestSellers": "Best sellers",
+  "salesSearchPrompt": "Search by product name or item code to add items.",
+  "salesNoMatch": "No products in stock match \"{query}\".",
+  "@salesNoMatch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "salesProductLine": "{sku} · {price} · {stock} in stock",
+  "@salesProductLine": {
+    "placeholders": {
+      "sku": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "stock": {
+        "type": "String"
+      }
+    }
+  },
+  "salesPayment": "Payment",
+  "salesPaymentCash": "Cash",
+  "salesPaymentCard": "Card",
+  "salesPaymentMobileMoney": "Mobile money",
+  "salesPaymentCredit": "Credit",
+  "salesPaymentOther": "Other",
+  "salesSubtotal": "Subtotal",
+  "salesTotalDue": "Total due",
+  "salesCompleteSale": "Complete sale",
+  "salesCompleted": "Sale completed",
+  "shopsTitle": "Your shops",
+  "shopsAdd": "Add shop",
+  "shopsOwnerSummary": "You own {owned} of {max} shops. Each shop has its own stock, staff and subscription.",
+  "@shopsOwnerSummary": {
+    "placeholders": {
+      "owned": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "shopsStaffSummary": "Shops you work in. Only shop owners can add shops.",
+  "shopsNoneFound": "No shops found",
+  "shopsPullToRefresh": "Pull down to refresh.",
+  "shopsSwitchedTo": "Switched to {name}",
+  "@shopsSwitchedTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopsLimitReached": "You can own up to {max} shops.",
+  "@shopsLimitReached": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "shopsAddDialogTitle": "Add a shop",
+  "shopsNameLabel": "Shop name",
+  "shopsNameEmpty": "Enter a shop name",
+  "shopsNameTooLong": "Use at most {max} characters",
+  "@shopsNameTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "shopsNewShopNote": "New shops need a subscription before you can record stock or sales. You can choose a plan right after creating it.",
+  "shopsCreate": "Create shop",
+  "shopsCreated": "{name} created. Choose a plan to start using it.",
+  "@shopsCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopsRoleOwner": "Owner",
+  "shopsRoleSales": "Sales staff",
+  "shopsPlanTrial": "Free trial",
+  "shopsPlanActive": "Active plan",
+  "shopsPlanOverdue": "Payment overdue",
+  "shopsPlanCanceled": "Canceled",
+  "shopsPlanUnknown": "Plan unknown",
+  "shopsCurrent": "Current",
+  "@shopsCurrent": {
+    "description": "Marks the shop that is open now."
+  },
+  "staffPerfTitle": "Staff performance",
+  "staffPerfToday": "Today",
+  "staffPerfThisWeek": "This week",
+  "staffPerfThisMonth": "This month",
+  "staffPerfMonths": "January February March April May June July August September October November December",
+  "@staffPerfMonths": {
+    "description": "Twelve full month names separated by single spaces, January first. Each name must be one word."
+  },
+  "staffPerfRangeToday": "Today, {date}",
+  "@staffPerfRangeToday": {
+    "description": "Date range label for today, e.g. 'Today, 10 Dec'.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "staffPerfRangeWeek": "{start} – {end}",
+  "@staffPerfRangeWeek": {
+    "description": "Date range for a week, e.g. '7 Dec – 13 Dec'.",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "staffPerfRangeMonth": "{month} {year}",
+  "@staffPerfRangeMonth": {
+    "description": "Month and year, e.g. 'December 2026'.",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "staffPerfCouldNotLoad": "Could not load",
+  "staffPerfErrorPullDown": "{error}\nPull down to try again.",
+  "@staffPerfErrorPullDown": {
+    "description": "Error text from the server, then a hint on a new line.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "staffPerfSales": "Sales",
+  "staffPerfProfit": "Profit",
+  "staffPerfSaleCount": "{count, plural, =1{1 sale} other{{count} sales}}",
+  "@staffPerfSaleCount": {
+    "description": "Number of sales (transactions).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "staffPerfAfterCosts": "After item costs",
+  "staffPerfByPerson": "By person",
+  "staffPerfNoSalesToday": "No sales yet today.",
+  "staffPerfNoSalesWeek": "No sales yet this week.",
+  "staffPerfNoSalesMonth": "No sales yet this month.",
+  "staffPerfAddStaffHint": "Add sales staff in More → Sales staff access to compare them here.",
+  "staffPerfYou": "You",
+  "staffPerfLeftShop": "Left shop",
+  "@staffPerfLeftShop": {
+    "description": "Tag for a former staff member who no longer works in the shop."
+  },
+  "staffPerfOwner": "Owner",
+  "staffPerfPersonProfit": "Profit {amount}",
+  "@staffPerfPersonProfit": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "staffPerfShareOfSales": "{percent} percent of all sales",
+  "@staffPerfShareOfSales": {
+    "description": "Screen reader label for a progress bar.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "subscriptionTitle": "Subscription",
+  "subscriptionYourShop": "Your shop",
+  "subscriptionChoosePlan": "Choose a plan",
+  "subscriptionPlansConfiguring": "Plans are being configured",
+  "subscriptionPlansConfiguringMessage": "The platform admin will publish prices and payment instructions here.",
+  "subscriptionPaymentRequests": "Payment requests",
+  "subscriptionNoRequests": "No payment requests yet.",
+  "subscriptionSafetyNote": "Only submit the payer name, bank or mobile-money provider, and transaction reference. Never enter a PIN, password, card number, or banking login.",
+  "subscriptionTrialEnded": "Trial has ended",
+  "subscriptionTrialDaysLeft": "{days, plural, =1{1 day left in your trial} other{{days} days left in your trial}}",
+  "@subscriptionTrialDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "subscriptionPaidThrough": "Paid through {date}",
+  "@subscriptionPaidThrough": {
+    "description": "When the paid plan ends. date is already formatted.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionStatusTrialing": "Free trial",
+  "subscriptionStatusActive": "Active",
+  "subscriptionStatusExpired": "Expired",
+  "subscriptionStatusPastDue": "Payment overdue",
+  "subscriptionStatusCanceled": "Canceled",
+  "subscriptionCurrentPlan": "Current plan",
+  "subscriptionPlanMonths": "{months, plural, =1{1 month} other{{months} months}}",
+  "@subscriptionPlanMonths": {
+    "description": "Length of a subscription plan.",
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "subscriptionAwaitingReview": "Request awaiting review",
+  "subscriptionIHavePaid": "I have paid",
+  "subscriptionRequestTitle": "{months} month plan · {amount}",
+  "@subscriptionRequestTitle": {
+    "description": "A payment request line. amount includes the currency code, e.g. 'ETB 300.00'.",
+    "placeholders": {
+      "months": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionRequestPending": "Pending",
+  "subscriptionRequestApproved": "Approved",
+  "subscriptionRequestRejected": "Rejected",
+  "subscriptionTransaction": "Transaction: {number}",
+  "@subscriptionTransaction": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionNote": "Note: {note}",
+  "@subscriptionNote": {
+    "description": "Note written by the reviewer.",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionRequestSent": "Payment request sent for review",
+  "subscriptionSubmitPayment": "Submit payment",
+  "subscriptionPlanTotal": "Plan total: {amount}",
+  "@subscriptionPlanTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "subscriptionPayerName": "Payer name",
+  "subscriptionPaymentChannel": "Payment channel",
+  "subscriptionChannelBank": "Bank transfer",
+  "subscriptionChannelMobileMoney": "Mobile money",
+  "subscriptionChannelOther": "Other",
+  "subscriptionProviderName": "Bank or provider name",
+  "subscriptionTransactionNumber": "Transaction number / reference",
+  "subscriptionNoSecrets": "Do not enter a bank password, PIN, or card details.",
+  "subscriptionSendForReview": "Send for review",
+  "subscriptionRequired": "Required"
+}

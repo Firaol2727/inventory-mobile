@@ -1,0 +1,41 @@
+{
+  "shopsTitle": "Your shops",
+  "shopsAdd": "Add shop",
+  "shopsOwnerSummary": "You own {owned} of {max} shops. Each shop has its own stock, staff and subscription.",
+  "@shopsOwnerSummary": {
+    "placeholders": { "owned": { "type": "int" }, "max": { "type": "int" } }
+  },
+  "shopsStaffSummary": "Shops you work in. Only shop owners can add shops.",
+  "shopsNoneFound": "No shops found",
+  "shopsPullToRefresh": "Pull down to refresh.",
+  "shopsSwitchedTo": "Switched to {name}",
+  "@shopsSwitchedTo": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "shopsLimitReached": "You can own up to {max} shops.",
+  "@shopsLimitReached": {
+    "placeholders": { "max": { "type": "int" } }
+  },
+  "shopsAddDialogTitle": "Add a shop",
+  "shopsNameLabel": "Shop name",
+  "shopsNameEmpty": "Enter a shop name",
+  "shopsNameTooLong": "Use at most {max} characters",
+  "@shopsNameTooLong": {
+    "placeholders": { "max": { "type": "int" } }
+  },
+  "shopsNewShopNote": "New shops need a subscription before you can record stock or sales. You can choose a plan right after creating it.",
+  "shopsCreate": "Create shop",
+  "shopsCreated": "{name} created. Choose a plan to start using it.",
+  "@shopsCreated": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "shopsRoleOwner": "Owner",
+  "shopsRoleSales": "Sales staff",
+  "shopsPlanTrial": "Free trial",
+  "shopsPlanActive": "Active plan",
+  "shopsPlanOverdue": "Payment overdue",
+  "shopsPlanCanceled": "Canceled",
+  "shopsPlanUnknown": "Plan unknown",
+  "shopsCurrent": "Current",
+  "@shopsCurrent": { "description": "Marks the shop that is open now." }
+}

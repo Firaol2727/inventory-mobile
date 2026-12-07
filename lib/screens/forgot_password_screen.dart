@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../core/api_client.dart';
 import '../core/app_state.dart';
 import '../core/identity.dart';
+import '../l10n/l10n.dart';
 import '../widgets/common.dart';
 
 /// Two short steps: send a code to your phone (SMS) or email, then enter the
@@ -89,8 +90,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       if (!mounted) return;
       setState(() {
         _codeSent = true;
-        _info =
-            '${result['message'] ?? 'Check your messages for a 6-digit code.'}';
+        _info = '${result['message'] ?? context.l10n.forgotCodeSentFallback}';
       });
       _startResendTimer();
     });
@@ -111,14 +111,14 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         register: false,
       );
       if (!mounted) return;
-      showMessage(context, 'Password changed');
+      showMessage(context, context.l10n.forgotPasswordChanged);
       Navigator.of(context).popUntil((route) => route.isFirst);
     });
   }
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Reset password')),
+    appBar: AppBar(title: Text(context.l10n.forgotTitle)),
     body: SafeArea(
       child: Center(
         child: SingleChildScrollView(
@@ -180,10 +180,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _heading(
-          'Forgot your password?',
-          'Enter the phone number or email you sign in with. We’ll send you a 6-digit code by SMS or email.',
-        ),
+        _heading(context.l10n.forgotHeading, context.l10n.forgotIntro),
         TextFormField(
           controller: _identifier,
           keyboardType: TextInputType.emailAddress,
@@ -194,10 +191,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             AutofillHints.email,
           ],
           textInputAction: TextInputAction.send,
-          decoration: const InputDecoration(
-            labelText: 'Phone or email',
-            hintText: '0911 223 344 or name@example.com',
-            prefixIcon: Icon(Icons.person_outline_rounded),
+          decoration: InputDecoration(
+            labelText: context.l10n.authIdentifierLabel,
+            hintText: context.l10n.authIdentifierHint,
+            prefixIcon: const Icon(Icons.person_outline_rounded),
           ),
           validator: validateIdentifier,
           onFieldSubmitted: (_) => _sendCode(),
@@ -205,7 +202,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         _errorBox(),
         const SizedBox(height: 20),
         PrimaryButton(
-          label: 'Send code',
+          label: context.l10n.forgotSendCode,
           icon: Icons.send_rounded,
           loading: _busy,
           onPressed: _sendCode,
@@ -220,8 +217,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _heading(
-          _byPhone ? 'Check your phone' : 'Check your email',
-          'Enter the code we sent to ${_identifier.text.trim()} and choose a new password.',
+          _byPhone
+              ? context.l10n.forgotCheckPhone
+              : context.l10n.forgotCheckEmail,
+          context.l10n.forgotEnterCodeFor(_identifier.text.trim()),
         ),
         if (_info != null)
           Padding(
@@ -244,13 +243,13 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             letterSpacing: 6,
             fontWeight: FontWeight.w700,
           ),
-          decoration: const InputDecoration(
-            labelText: '6-digit code',
-            prefixIcon: Icon(Icons.pin_outlined),
+          decoration: InputDecoration(
+            labelText: context.l10n.forgotCodeLabel,
+            prefixIcon: const Icon(Icons.pin_outlined),
           ),
           validator: (value) => RegExp(r'^\d{6}$').hasMatch(value ?? '')
               ? null
-              : 'Enter the 6 digits we sent you',
+              : context.l10n.forgotCodeInvalid,
         ),
         const SizedBox(height: 13),
         TextFormField(
@@ -258,11 +257,13 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           obscureText: _obscure,
           autofillHints: const [AutofillHints.newPassword],
           decoration: InputDecoration(
-            labelText: 'New password',
-            helperText: 'At least 10 characters',
+            labelText: context.l10n.forgotNewPasswordLabel,
+            helperText: context.l10n.forgotNewPasswordHelper,
             prefixIcon: const Icon(Icons.lock_outline_rounded),
             suffixIcon: IconButton(
-              tooltip: _obscure ? 'Show password' : 'Hide password',
+              tooltip: _obscure
+                  ? context.l10n.showPassword
+                  : context.l10n.hidePassword,
               onPressed: () => setState(() => _obscure = !_obscure),
               icon: Icon(
                 _obscure
@@ -272,16 +273,16 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             ),
           ),
           validator: (value) => (value ?? '').length < 10
-              ? 'Use at least 10 characters'
+              ? context.l10n.authPasswordTooShort
               : (value ?? '').length > 128
-              ? 'Use at most 128 characters'
+              ? context.l10n.forgotPasswordTooLong
               : null,
           onFieldSubmitted: (_) => _resetPassword(),
         ),
         _errorBox(),
         const SizedBox(height: 20),
         PrimaryButton(
-          label: 'Set new password',
+          label: context.l10n.forgotSetNewPassword,
           icon: Icons.check_rounded,
           loading: _busy,
           onPressed: _resetPassword,
@@ -295,8 +296,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               onPressed: _busy || _resendIn > 0 ? null : _sendCode,
               child: Text(
                 _resendIn > 0
-                    ? 'Send a new code in ${_resendIn}s'
-                    : 'Send a new code',
+                    ? context.l10n.forgotResendIn(_resendIn)
+                    : context.l10n.forgotResend,
               ),
             ),
             TextButton(
@@ -309,7 +310,11 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       _timer?.cancel();
                       _resendIn = 0;
                     }),
-              child: Text(_byPhone ? 'Change phone' : 'Change email'),
+              child: Text(
+                _byPhone
+                    ? context.l10n.forgotChangePhone
+                    : context.l10n.forgotChangeEmail,
+              ),
             ),
           ],
         ),

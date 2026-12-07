@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../core/app_state.dart';
 import '../screens/shops_screen.dart';
+import '../l10n/l10n.dart';
 import 'common.dart';
 
 /// Always-visible strip at the top of the app showing which shop every
@@ -15,7 +16,7 @@ class ActiveShopBar extends StatelessWidget {
     final name =
         shop?['name'] ??
         (state.subscription['shop'] as Map?)?['name'] ??
-        'Loading shop…';
+        context.l10n.shopBarLoading;
     final status =
         (shop?['subscription'] as Map?)?['status'] ??
         state.subscription['status'];
@@ -44,9 +45,9 @@ class ActiveShopBar extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Text(
-                      'Active shop',
-                      style: TextStyle(color: Color(0xffcfe8e3), fontSize: 11),
+                    Text(
+                      context.l10n.shopBarActive,
+                      style: const TextStyle(color: Color(0xffcfe8e3), fontSize: 11),
                     ),
                     Text(
                       '$name',
@@ -71,9 +72,9 @@ class ActiveShopBar extends StatelessWidget {
                     color: const Color(0xfffff0dc),
                     borderRadius: BorderRadius.circular(20),
                   ),
-                  child: const Text(
-                    'No active plan',
-                    style: TextStyle(
+                  child: Text(
+                    context.l10n.shopBarNoPlan,
+                    style: const TextStyle(
                       color: Color(0xff8a520f),
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
@@ -83,7 +84,9 @@ class ActiveShopBar extends StatelessWidget {
                 const SizedBox(width: 8),
               ],
               Text(
-                multiple ? 'Switch' : 'Shops',
+                multiple
+                    ? context.l10n.shopBarSwitch
+                    : context.l10n.shopBarShops,
                 style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.w600,

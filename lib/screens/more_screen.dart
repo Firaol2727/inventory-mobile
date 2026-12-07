@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import '../core/app_state.dart';
 import '../core/identity.dart';
+import '../l10n/l10n.dart';
 import '../widgets/common.dart';
+import '../widgets/language_picker.dart';
 import 'app_lock_screen.dart';
 import 'contact_screen.dart';
 import 'shops_screen.dart';
@@ -17,14 +19,17 @@ class MoreScreen extends StatelessWidget {
       return CustomScrollView(
         slivers: [
           SliverToBoxAdapter(
-            child: PageHeader(title: 'Account', subtitle: 'Sales staff access'),
+            child: PageHeader(
+              title: context.l10n.tabAccount,
+              subtitle: context.l10n.moreStaffHeaderSubtitle,
+            ),
           ),
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
             sliver: SliverList(
               delegate: SliverChildListDelegate([
                 _AccountCard(
-                  title: 'Sales staff',
+                  title: context.l10n.moreSalesStaff,
                   label: state.accountLabel ?? '',
                   onSignOut: state.signOut,
                 ),
@@ -34,6 +39,8 @@ class MoreScreen extends StatelessWidget {
                 _ContactTile(state: state),
                 const SizedBox(height: 8),
                 _AppLockTile(state: state),
+                const SizedBox(height: 8),
+                _LanguageTile(state: state),
               ]),
             ),
           ),
@@ -44,8 +51,8 @@ class MoreScreen extends StatelessWidget {
       slivers: [
         SliverToBoxAdapter(
           child: PageHeader(
-            title: 'More',
-            subtitle: 'Stock in, costs, and settings',
+            title: context.l10n.tabMore,
+            subtitle: context.l10n.moreHeaderSubtitle,
           ),
         ),
         SliverPadding(
@@ -53,7 +60,7 @@ class MoreScreen extends StatelessWidget {
           sliver: SliverList(
             delegate: SliverChildListDelegate([
               _AccountCard(
-                title: 'Shop owner',
+                title: context.l10n.moreShopOwner,
                 label: state.accountLabel ?? '',
                 onSignOut: state.signOut,
               ),
@@ -73,29 +80,33 @@ class MoreScreen extends StatelessWidget {
               _ContactTile(state: state),
               const SizedBox(height: 8),
               _AppLockTile(state: state),
+              const SizedBox(height: 8),
+              _LanguageTile(state: state),
               const SizedBox(height: 18),
-              const SectionTitle('Shop operations'),
+              SectionTitle(context.l10n.moreShopOperations),
               const SizedBox(height: 11),
               _OperationTile(
                 icon: Icons.local_shipping_outlined,
-                title: 'Receive a purchase',
-                subtitle: 'Add delivered items into stock',
+                title: context.l10n.moreReceivePurchase,
+                subtitle: context.l10n.moreReceivePurchaseSubtitle,
                 tint: const Color(0xfffff0dc),
                 onTap: () => _showPurchase(context),
               ),
               const SizedBox(height: 8),
               _OperationTile(
                 icon: Icons.receipt_outlined,
-                title: 'Record an expense',
-                subtitle: 'Rent, transport, utilities and more',
+                title: context.l10n.moreRecordExpense,
+                subtitle: context.l10n.moreRecordExpenseSubtitle,
                 tint: const Color(0xfff2eafa),
                 onTap: () => _showExpense(context),
               ),
               const SizedBox(height: 8),
               _OperationTile(
                 icon: Icons.sell_outlined,
-                title: 'Manage categories',
-                subtitle: '${state.categories.length} product categories',
+                title: context.l10n.moreManageCategories,
+                subtitle: context.l10n.moreCategoryCount(
+                  state.categories.length,
+                ),
                 tint: const Color(0xffe7eef8),
                 onTap: () => Navigator.push(
                   context,
@@ -107,8 +118,8 @@ class MoreScreen extends StatelessWidget {
               const SizedBox(height: 8),
               _OperationTile(
                 icon: Icons.badge_outlined,
-                title: 'Sales staff access',
-                subtitle: 'Add staff who can record sales and view reports',
+                title: context.l10n.moreStaffAccess,
+                subtitle: context.l10n.moreStaffAccessSubtitle,
                 tint: const Color(0xffe7f3eb),
                 onTap: () => Navigator.push(
                   context,
@@ -120,8 +131,8 @@ class MoreScreen extends StatelessWidget {
               const SizedBox(height: 8),
               _OperationTile(
                 icon: Icons.leaderboard_outlined,
-                title: 'Staff performance',
-                subtitle: 'Sales and profit by person, today to this month',
+                title: context.l10n.moreStaffPerformance,
+                subtitle: context.l10n.moreStaffPerformanceSubtitle,
                 tint: const Color(0xffe5f2ef),
                 onTap: () => Navigator.push(
                   context,
@@ -131,14 +142,14 @@ class MoreScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 23),
-              const SectionTitle('Recent purchases'),
+              SectionTitle(context.l10n.moreRecentPurchases),
               const SizedBox(height: 10),
               if (state.purchases.isEmpty)
-                const SurfaceCard(
-                  padding: EdgeInsets.all(4),
+                SurfaceCard(
+                  padding: const EdgeInsets.all(4),
                   child: EmptyState(
-                    title: 'No purchases yet',
-                    message: 'Received stock will appear here.',
+                    title: context.l10n.moreNoPurchases,
+                    message: context.l10n.moreNoPurchasesMessage,
                     icon: Icons.local_shipping_outlined,
                   ),
                 )
@@ -173,7 +184,10 @@ class MoreScreen extends StatelessWidget {
                                   ),
                                 ),
                                 Text(
-                                  '${items.length} products · ${dateLabel(p['createdAt'])}',
+                                  context.l10n.morePurchaseLine(
+                                    items.length,
+                                    dateLabel(p['createdAt']),
+                                  ),
                                   style: const TextStyle(
                                     color: muted,
                                     fontSize: 11,
@@ -205,14 +219,14 @@ class MoreScreen extends StatelessWidget {
                   );
                 }),
               const SizedBox(height: 19),
-              const SectionTitle('Recent expenses'),
+              SectionTitle(context.l10n.moreRecentExpenses),
               const SizedBox(height: 10),
               if (state.expenses.isEmpty)
-                const SurfaceCard(
-                  padding: EdgeInsets.all(4),
+                SurfaceCard(
+                  padding: const EdgeInsets.all(4),
                   child: EmptyState(
-                    title: 'No expenses yet',
-                    message: 'Record shop running costs to track net profit.',
+                    title: context.l10n.moreNoExpenses,
+                    message: context.l10n.moreNoExpensesMessage,
                     icon: Icons.payments_outlined,
                   ),
                 )
@@ -246,7 +260,7 @@ class MoreScreen extends StatelessWidget {
                                   ),
                                 ),
                                 Text(
-                                  '${item['category'] ?? 'General'} · ${dateLabel(item['createdAt'])}',
+                                  '${item['category'] ?? context.l10n.moreExpenseGeneral} · ${dateLabel(item['createdAt'])}',
                                   style: const TextStyle(
                                     color: muted,
                                     fontSize: 11,
@@ -285,7 +299,7 @@ class MoreScreen extends StatelessWidget {
 
   Future<void> _showPurchase(BuildContext context) async {
     if (state.products.isEmpty) {
-      showMessage(context, 'Add products before receiving stock.', error: true);
+      showMessage(context, context.l10n.moreAddProductsFirst, error: true);
       return;
     }
     await showModalBottomSheet<void>(
@@ -341,13 +355,15 @@ class _PurchaseFormState extends State<_PurchaseForm> {
       return sum + (double.tryParse(_costFor(product).text) ?? 0) * entry.value;
     });
     return _FormSheet(
-      title: 'Receive a purchase',
+      title: context.l10n.moreReceivePurchase,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           TextField(
             controller: _supplier,
-            decoration: const InputDecoration(labelText: 'Supplier (optional)'),
+            decoration: InputDecoration(
+              labelText: context.l10n.moreSupplierOptional,
+            ),
           ),
           const SizedBox(height: 10),
           TextField(
@@ -355,16 +371,16 @@ class _PurchaseFormState extends State<_PurchaseForm> {
             minLines: 2,
             maxLines: 4,
             textCapitalization: TextCapitalization.sentences,
-            decoration: const InputDecoration(
-              labelText: 'Purchase description (optional)',
-              hintText: 'Add details about this delivery or purchase',
+            decoration: InputDecoration(
+              labelText: context.l10n.morePurchaseNotes,
+              hintText: context.l10n.morePurchaseNotesHint,
               alignLabelWithHint: true,
             ),
           ),
           const SizedBox(height: 15),
-          const Text(
-            'Delivered items',
-            style: TextStyle(color: ink, fontWeight: FontWeight.w700),
+          Text(
+            context.l10n.moreDeliveredItems,
+            style: const TextStyle(color: ink, fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 7),
           ...widget.state.products.map((raw) {
@@ -414,8 +430,8 @@ class _PurchaseFormState extends State<_PurchaseForm> {
                       keyboardType: const TextInputType.numberWithOptions(
                         decimal: true,
                       ),
-                      decoration: const InputDecoration(
-                        labelText: 'Unit cost',
+                      decoration: InputDecoration(
+                        labelText: context.l10n.moreUnitCost,
                         isDense: true,
                       ),
                       onChanged: (_) => setState(() {}),
@@ -434,8 +450,11 @@ class _PurchaseFormState extends State<_PurchaseForm> {
             ),
             child: Row(
               children: [
-                const Expanded(
-                  child: Text('Purchase total', style: TextStyle(color: muted)),
+                Expanded(
+                  child: Text(
+                    context.l10n.morePurchaseTotal,
+                    style: const TextStyle(color: muted),
+                  ),
                 ),
                 Text(
                   money(total),
@@ -450,7 +469,7 @@ class _PurchaseFormState extends State<_PurchaseForm> {
           ),
           const SizedBox(height: 14),
           PrimaryButton(
-            label: 'Receive stock',
+            label: context.l10n.moreReceiveStock,
             icon: Icons.check_rounded,
             onPressed: chosen.isEmpty
                 ? null
@@ -471,7 +490,7 @@ class _PurchaseFormState extends State<_PurchaseForm> {
                     if (items.any((item) => (item['unitCost'] as double) < 0)) {
                       showMessage(
                         widget.parentContext,
-                        'Enter a valid cost for each selected item.',
+                        context.l10n.moreEnterValidCost,
                         error: true,
                       );
                       return;
@@ -491,7 +510,7 @@ class _PurchaseFormState extends State<_PurchaseForm> {
                         });
                         await widget.state.refresh();
                       },
-                      success: 'Purchase received and stock updated',
+                      success: context.l10n.morePurchaseReceived,
                     );
                   },
           ),
@@ -507,9 +526,9 @@ class CategoryManager extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
-      title: const Text(
-        'Categories',
-        style: TextStyle(fontWeight: FontWeight.w700),
+      title: Text(
+        context.l10n.moreCategories,
+        style: const TextStyle(fontWeight: FontWeight.w700),
       ),
       actions: [
         IconButton(
@@ -519,10 +538,10 @@ class CategoryManager extends StatelessWidget {
       ],
     ),
     body: state.categories.isEmpty
-        ? const Center(
+        ? Center(
             child: EmptyState(
-              title: 'No categories',
-              message: 'Create a category to organise your products.',
+              title: context.l10n.moreNoCategories,
+              message: context.l10n.moreNoCategoriesMessage,
               icon: Icons.category_outlined,
             ),
           )
@@ -559,7 +578,9 @@ class CategoryManager extends StatelessWidget {
                     ),
                   ),
                   subtitle: Text(
-                    subtitle.isEmpty ? 'Product category' : subtitle,
+                    subtitle.isEmpty
+                        ? context.l10n.moreProductCategory
+                        : subtitle,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -609,18 +630,18 @@ class CategoryManager extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete category?'),
+        title: Text(context.l10n.moreDeleteCategoryTitle),
         content: Text(
-          'Delete ${item['name']}? Categories assigned to products cannot be removed.',
+          context.l10n.moreDeleteCategoryMessage('${item['name']}'),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete'),
+            child: Text(context.l10n.delete),
           ),
         ],
       ),
@@ -629,7 +650,7 @@ class CategoryManager extends StatelessWidget {
     await performAction(context, state, () async {
       await state.api.delete('/categories/${item['id']}');
       await state.refresh();
-    }, success: 'Category deleted');
+    }, success: context.l10n.moreCategoryDeleted);
   }
 }
 
@@ -669,11 +690,11 @@ class _SalesStaffManagerState extends State<SalesStaffManager> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Sales staff')),
+    appBar: AppBar(title: Text(context.l10n.moreSalesStaff)),
     floatingActionButton: FloatingActionButton.extended(
       onPressed: () => _add(context),
       icon: const Icon(Icons.person_add_alt_1_rounded),
-      label: const Text('Add sales staff'),
+      label: Text(context.l10n.moreAddSalesStaff),
     ),
     body: _loading
         ? const Center(child: CircularProgressIndicator())
@@ -682,11 +703,10 @@ class _SalesStaffManagerState extends State<SalesStaffManager> {
             child: Text(_error!, style: const TextStyle(color: muted)),
           )
         : _staff.isEmpty
-        ? const Center(
+        ? Center(
             child: EmptyState(
-              title: 'No sales staff yet',
-              message:
-                  'Add a staff login for recording sales and viewing sales reports.',
+              title: context.l10n.moreNoSalesStaff,
+              message: context.l10n.moreNoSalesStaffMessage,
               icon: Icons.badge_outlined,
             ),
           )
@@ -710,7 +730,7 @@ class _SalesStaffManagerState extends State<SalesStaffManager> {
                       child: Icon(Icons.point_of_sale_rounded, color: green),
                     ),
                     title: Text(
-                      accountLabel(user, fallback: 'Sales staff'),
+                      accountLabel(user, fallback: context.l10n.moreSalesStaff),
                       style: const TextStyle(
                         fontWeight: FontWeight.w700,
                         color: ink,
@@ -720,7 +740,7 @@ class _SalesStaffManagerState extends State<SalesStaffManager> {
                       [
                         if ('${user['fullName'] ?? ''}'.trim().isNotEmpty)
                           contactLine(user),
-                        'Sales access',
+                        context.l10n.moreSalesAccess,
                       ].where((part) => part.isNotEmpty).join(' · '),
                     ),
                     trailing: IconButton(
@@ -746,7 +766,7 @@ class _SalesStaffManagerState extends State<SalesStaffManager> {
     final details = await showDialog<Map<String, String>>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Add sales staff'),
+        title: Text(context.l10n.moreAddSalesStaff),
         content: Form(
           key: form,
           child: Column(
@@ -755,8 +775,8 @@ class _SalesStaffManagerState extends State<SalesStaffManager> {
               TextFormField(
                 controller: name,
                 textCapitalization: TextCapitalization.words,
-                decoration: const InputDecoration(
-                  labelText: 'Full name (optional)',
+                decoration: InputDecoration(
+                  labelText: context.l10n.moreFullNameOptional,
                 ),
               ),
               const SizedBox(height: 10),
@@ -764,10 +784,10 @@ class _SalesStaffManagerState extends State<SalesStaffManager> {
                 controller: identifier,
                 keyboardType: TextInputType.emailAddress,
                 autocorrect: false,
-                decoration: const InputDecoration(
-                  labelText: 'Phone or email',
-                  hintText: '0911 223 344 or name@example.com',
-                  helperText: 'They sign in with this',
+                decoration: InputDecoration(
+                  labelText: context.l10n.morePhoneOrEmail,
+                  hintText: context.l10n.morePhoneOrEmailHint,
+                  helperText: context.l10n.moreStaffSignInHelper,
                 ),
                 validator: validateIdentifier,
               ),
@@ -775,12 +795,12 @@ class _SalesStaffManagerState extends State<SalesStaffManager> {
               TextFormField(
                 controller: password,
                 obscureText: true,
-                decoration: const InputDecoration(
-                  labelText: 'Password for staff login',
+                decoration: InputDecoration(
+                  labelText: context.l10n.moreStaffPassword,
                 ),
                 validator: (value) => (value?.length ?? 0) >= 10
                     ? null
-                    : 'Use at least 10 characters',
+                    : context.l10n.morePasswordTooShort,
               ),
             ],
           ),
@@ -788,7 +808,7 @@ class _SalesStaffManagerState extends State<SalesStaffManager> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () {
@@ -799,7 +819,7 @@ class _SalesStaffManagerState extends State<SalesStaffManager> {
                 'fullName': name.text.trim(),
               });
             },
-            child: const Text('Create login'),
+            child: Text(context.l10n.moreCreateLogin),
           ),
         ],
       ),
@@ -810,7 +830,7 @@ class _SalesStaffManagerState extends State<SalesStaffManager> {
     if (details == null || !context.mounted) return;
     await performAction(context, widget.state, () async {
       await widget.state.api.post('/auth/sales-users', details);
-    }, success: 'Sales staff login created');
+    }, success: context.l10n.moreStaffCreated);
     if (context.mounted) await _load();
   }
 
@@ -818,18 +838,20 @@ class _SalesStaffManagerState extends State<SalesStaffManager> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Remove sales staff?'),
+        title: Text(context.l10n.moreRemoveStaffTitle),
         content: Text(
-          'Remove ${accountLabel(user, fallback: 'this person')} from sales staff? They will no longer be able to access this shop.',
+          context.l10n.moreRemoveStaffMessage(
+            accountLabel(user, fallback: context.l10n.moreThisPerson),
+          ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Remove'),
+            child: Text(context.l10n.remove),
           ),
         ],
       ),
@@ -837,7 +859,7 @@ class _SalesStaffManagerState extends State<SalesStaffManager> {
     if (confirmed != true || !context.mounted) return;
     await performAction(context, widget.state, () async {
       await widget.state.api.delete('/auth/sales-users/${user['id']}');
-    }, success: 'Sales staff removed');
+    }, success: context.l10n.moreStaffRemoved);
     if (context.mounted) await _load();
   }
 }
@@ -873,7 +895,7 @@ class _AccountCard extends StatelessWidget {
             ],
           ),
         ),
-        TextButton(onPressed: onSignOut, child: const Text('Sign out')),
+        TextButton(onPressed: onSignOut, child: Text(context.l10n.moreSignOut)),
       ],
     ),
   );
@@ -888,15 +910,16 @@ class _SubscriptionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final status = '${subscription['status'] ?? 'loading'}';
     final days = subscription['daysRemaining'];
+    final l10n = context.l10n;
     final detail = status == 'trialing' && days is num
         ? (days == 0
-              ? 'Your free trial has ended'
-              : '${days.toInt()} days left in your free trial')
+              ? l10n.moreTrialEnded
+              : l10n.moreTrialDaysLeft(days.toInt()))
         : status == 'active'
-        ? 'Your subscription is active'
+        ? l10n.moreSubscriptionActive
         : status == 'expired'
-        ? 'Your trial or subscription has ended'
-        : 'Subscription details are unavailable';
+        ? l10n.moreSubscriptionEnded
+        : l10n.moreSubscriptionUnavailable;
     final shop = subscription['shop'] as Map?;
     return InkWell(
       onTap: onTap,
@@ -918,7 +941,7 @@ class _SubscriptionCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '${shop?['name'] ?? 'Shop plan'}',
+                    '${shop?['name'] ?? l10n.moreShopPlan}',
                     style: const TextStyle(
                       color: ink,
                       fontWeight: FontWeight.w700,
@@ -933,11 +956,11 @@ class _SubscriptionCard extends StatelessWidget {
             ),
             Text(
               status == 'trialing'
-                  ? 'Trial'
+                  ? l10n.moreStatusTrial
                   : status == 'active'
-                  ? 'Active'
+                  ? l10n.moreStatusActive
                   : status == 'expired'
-                  ? 'Expired'
+                  ? l10n.moreStatusExpired
                   : '—',
               style: const TextStyle(
                 color: green,
@@ -964,10 +987,10 @@ class _ShopsTile extends StatelessWidget {
     final current = state.currentShop?['name'];
     return _OperationTile(
       icon: Icons.storefront_outlined,
-      title: 'Your shops',
+      title: context.l10n.moreYourShops,
       subtitle: current == null
-          ? 'Switch shops or add a new one'
-          : '$current · $count shop${count == 1 ? '' : 's'}',
+          ? context.l10n.moreShopsSubtitleNone
+          : context.l10n.moreShopsSubtitle('$current', count),
       tint: const Color(0xffe5f2ef),
       onTap: () => Navigator.push(
         context,
@@ -986,13 +1009,13 @@ class _ContactTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final missing = state.phone == null
-        ? 'Add a phone number too'
+        ? context.l10n.moreAddPhoneToo
         : state.email == null
-        ? 'Add an email too'
+        ? context.l10n.moreAddEmailToo
         : null;
     return _OperationTile(
       icon: Icons.contact_phone_outlined,
-      title: 'Sign-in details',
+      title: context.l10n.moreSignInDetails,
       subtitle: [
         contactLine({'phone': state.phone, 'email': state.email}),
         if (missing != null) missing,
@@ -1006,6 +1029,20 @@ class _ContactTile extends StatelessWidget {
   }
 }
 
+/// Opens the language picker; shows the language now in use.
+class _LanguageTile extends StatelessWidget {
+  const _LanguageTile({required this.state});
+  final AppState state;
+  @override
+  Widget build(BuildContext context) => _OperationTile(
+    icon: Icons.translate_rounded,
+    title: context.l10n.language,
+    subtitle: currentLanguageName(context, state),
+    tint: const Color(0xfffff0dc),
+    onTap: () => showLanguagePicker(context, state),
+  );
+}
+
 class _AppLockTile extends StatelessWidget {
   const _AppLockTile({required this.state});
   final AppState state;
@@ -1017,10 +1054,10 @@ class _AppLockTile extends StatelessWidget {
       listenable: lock,
       builder: (context, _) => _OperationTile(
         icon: Icons.lock_outline_rounded,
-        title: 'App lock',
+        title: context.l10n.moreAppLock,
         subtitle: lock.enabled
-            ? 'PIN on · locks when you leave Koo'
-            : 'Off · add a PIN to protect Koo on this phone',
+            ? context.l10n.moreAppLockOn
+            : context.l10n.moreAppLockOff,
         tint: const Color(0xffe7eef8),
         onTap: () => Navigator.push(
           context,
@@ -1143,10 +1180,12 @@ class _FormSheet extends StatelessWidget {
 }
 
 String? _required(String? value) =>
-    (value ?? '').trim().isEmpty ? 'Required' : null;
+    (value ?? '').trim().isEmpty ? KooLocalizations.current.moreRequired : null;
 String? _positiveAmount(String? value) {
   final amount = double.tryParse(value ?? '');
-  return amount == null || amount <= 0 ? 'Enter an amount above zero' : null;
+  return amount == null || amount <= 0
+      ? KooLocalizations.current.moreAmountAboveZero
+      : null;
 }
 
 class _ExpenseFormSheet extends StatefulWidget {
@@ -1173,34 +1212,36 @@ class _ExpenseFormSheetState extends State<_ExpenseFormSheet> {
 
   @override
   Widget build(BuildContext context) => _FormSheet(
-    title: 'Record an expense',
+    title: context.l10n.moreRecordExpense,
     child: Form(
       key: _form,
       child: Column(
         children: [
           TextFormField(
             controller: _description,
-            decoration: const InputDecoration(labelText: 'What was it for?'),
+            decoration: InputDecoration(
+              labelText: context.l10n.moreExpenseWhatFor,
+            ),
             validator: _required,
           ),
           const SizedBox(height: 11),
           TextFormField(
             controller: _amount,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            decoration: const InputDecoration(labelText: 'Amount'),
+            decoration: InputDecoration(labelText: context.l10n.moreAmount),
             validator: _positiveAmount,
           ),
           const SizedBox(height: 11),
           TextFormField(
             controller: _category,
-            decoration: const InputDecoration(
-              labelText: 'Category (optional)',
-              hintText: 'Rent, transport, utilities',
+            decoration: InputDecoration(
+              labelText: context.l10n.moreCategoryOptional,
+              hintText: context.l10n.moreExpenseCategoryHint,
             ),
           ),
           const SizedBox(height: 18),
           PrimaryButton(
-            label: 'Save expense',
+            label: context.l10n.moreSaveExpense,
             icon: Icons.check_rounded,
             onPressed: () async {
               if (!_form.currentState!.validate()) return;
@@ -1215,7 +1256,7 @@ class _ExpenseFormSheetState extends State<_ExpenseFormSheet> {
               await performAction(widget.parentContext, widget.state, () async {
                 await widget.state.api.post('/expenses', payload);
                 await widget.state.refresh();
-              }, success: 'Expense recorded');
+              }, success: context.l10n.moreExpenseRecorded);
             },
           ),
         ],
@@ -1263,7 +1304,9 @@ class _CategoryFormSheetState extends State<_CategoryFormSheet> {
   @override
   Widget build(BuildContext context) {
     return _FormSheet(
-      title: _isEdit ? 'Edit category' : 'New category',
+      title: _isEdit
+          ? context.l10n.moreEditCategory
+          : context.l10n.moreNewCategory,
       child: Form(
         key: _form,
         child: Column(
@@ -1271,19 +1314,23 @@ class _CategoryFormSheetState extends State<_CategoryFormSheet> {
           children: [
             TextFormField(
               controller: _name,
-              decoration: const InputDecoration(labelText: 'Category name'),
+              decoration: InputDecoration(
+                labelText: context.l10n.moreCategoryName,
+              ),
               validator: _required,
             ),
             const SizedBox(height: 11),
             TextFormField(
               controller: _description,
-              decoration: const InputDecoration(
-                labelText: 'Description (optional)',
+              decoration: InputDecoration(
+                labelText: context.l10n.moreDescriptionOptional,
               ),
             ),
             const SizedBox(height: 18),
             PrimaryButton(
-              label: _isEdit ? 'Save changes' : 'Save category',
+              label: _isEdit
+                  ? context.l10n.moreSaveChanges
+                  : context.l10n.moreSaveCategory,
               icon: Icons.check_rounded,
               onPressed: () async {
                 if (!_form.currentState!.validate()) return;
@@ -1307,7 +1354,9 @@ class _CategoryFormSheetState extends State<_CategoryFormSheet> {
                     }
                     await widget.state.refresh();
                   },
-                  success: _isEdit ? 'Category updated' : 'Category added',
+                  success: _isEdit
+                      ? context.l10n.moreCategoryUpdated
+                      : context.l10n.moreCategoryAdded,
                 );
               },
             ),

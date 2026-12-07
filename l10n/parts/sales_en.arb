@@ -1,0 +1,56 @@
+{
+  "salesTodaySummary": "{count} today · {total}",
+  "@salesTodaySummary": {
+    "description": "Under the Sales title: number of completed sales today and their total money.",
+    "placeholders": { "count": { "type": "int" }, "total": { "type": "String" } }
+  },
+  "salesNewSale": "New sale",
+  "salesFilterAll": "All",
+  "salesFilterCompleted": "Completed",
+  "salesFilterVoided": "Voided",
+  "salesEmptyTitle": "No sales yet",
+  "salesEmptyMessage": "Tap New sale when a customer is ready to check out.",
+  "salesStartSale": "Start a sale",
+  "salesNeedProducts": "Add products to your inventory before creating a sale.",
+  "salesVoidTitle": "Void this sale?",
+  "salesVoidMessage": "{receipt} will be removed from profit totals and its products returned to stock.",
+  "@salesVoidMessage": {
+    "placeholders": { "receipt": { "type": "String", "example": "R-0012" } }
+  },
+  "salesKeepSale": "Keep sale",
+  "salesVoidSale": "Void sale",
+  "salesVoidDone": "Sale voided and stock returned",
+  "salesDateSoldBy": "{date} · Sold by {seller}",
+  "@salesDateSoldBy": {
+    "placeholders": { "date": { "type": "String" }, "seller": { "type": "String" } }
+  },
+  "salesDiscount": "Discount",
+  "salesVoid": "Void",
+  "@salesVoid": { "description": "Button on a sale card that voids (cancels) the sale." },
+  "salesAllOutOfStock": "Everything is out of stock",
+  "salesReceiveStockFirst": "Receive stock before checking out.",
+  "salesSearchProducts": "Search products",
+  "salesSearchHint": "Product name or item code",
+  "salesClearSearch": "Clear search",
+  "salesProductsInStock": "Products in stock",
+  "salesBestSellers": "Best sellers",
+  "salesSearchPrompt": "Search by product name or item code to add items.",
+  "salesNoMatch": "No products in stock match \"{query}\".",
+  "@salesNoMatch": {
+    "placeholders": { "query": { "type": "String" } }
+  },
+  "salesProductLine": "{sku} · {price} · {stock} in stock",
+  "@salesProductLine": {
+    "placeholders": { "sku": { "type": "String" }, "price": { "type": "String" }, "stock": { "type": "String" } }
+  },
+  "salesPayment": "Payment",
+  "salesPaymentCash": "Cash",
+  "salesPaymentCard": "Card",
+  "salesPaymentMobileMoney": "Mobile money",
+  "salesPaymentCredit": "Credit",
+  "salesPaymentOther": "Other",
+  "salesSubtotal": "Subtotal",
+  "salesTotalDue": "Total due",
+  "salesCompleteSale": "Complete sale",
+  "salesCompleted": "Sale completed"
+}

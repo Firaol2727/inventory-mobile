@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import '../core/app_lock.dart';
 import '../core/app_state.dart';
+import '../l10n/l10n.dart';
 import '../widgets/common.dart';
 import '../widgets/pin_pad.dart';
 
@@ -48,7 +49,7 @@ class _LockScreenState extends State<LockScreen> {
     if (!mounted || ok) return;
     final waiting = widget.lock.waitRemaining > Duration.zero;
     setState(() {
-      _error = waiting ? null : 'Wrong PIN. Try again.';
+      _error = waiting ? null : context.l10n.lockWrongPin;
     });
     _startTickerIfWaiting();
   }
@@ -80,9 +81,9 @@ class _LockScreenState extends State<LockScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  'Koo is locked',
-                  style: TextStyle(
+                Text(
+                  context.l10n.lockLockedTitle,
+                  style: const TextStyle(
                     color: ink,
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
@@ -91,8 +92,10 @@ class _LockScreenState extends State<LockScreen> {
                 const SizedBox(height: 4),
                 Text(
                   widget.state.accountLabel == null
-                      ? 'Enter your PIN'
-                      : 'Enter your PIN for ${widget.state.accountLabel}',
+                      ? context.l10n.lockEnterPin
+                      : context.l10n.lockEnterPinFor(
+                          widget.state.accountLabel!,
+                        ),
                   textAlign: TextAlign.center,
                   style: const TextStyle(color: muted),
                 ),
@@ -101,7 +104,7 @@ class _LockScreenState extends State<LockScreen> {
                   fixedLength: widget.lock.pinLength,
                   enabled: !waiting,
                   error: waiting
-                      ? 'Too many wrong PINs. Try again in ${wait.inSeconds + 1}s.'
+                      ? context.l10n.lockTooManyTries(wait.inSeconds + 1)
                       : _error,
                   onSubmit: _submit,
                 ),
@@ -109,13 +112,13 @@ class _LockScreenState extends State<LockScreen> {
                 if (!_confirmSignOut)
                   TextButton(
                     onPressed: () => setState(() => _confirmSignOut = true),
-                    child: const Text('Forgot PIN? Sign out'),
+                    child: Text(context.l10n.lockForgotPinSignOut),
                   )
                 else ...[
-                  const Text(
-                    'Signing out removes the PIN. Sign in again with your account password.',
+                  Text(
+                    context.l10n.lockSignOutWarning,
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: muted, fontSize: 13),
+                    style: const TextStyle(color: muted, fontSize: 13),
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -123,11 +126,11 @@ class _LockScreenState extends State<LockScreen> {
                       TextButton(
                         onPressed: () =>
                             setState(() => _confirmSignOut = false),
-                        child: const Text('Cancel'),
+                        child: Text(context.l10n.cancel),
                       ),
                       FilledButton(
                         onPressed: widget.state.signOut,
-                        child: const Text('Sign out'),
+                        child: Text(context.l10n.lockSignOut),
                       ),
                     ],
                   ),

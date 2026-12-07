@@ -1,0 +1,1663 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Amharic (`am`).
+class AppLocalizationsAm extends AppLocalizations {
+  AppLocalizationsAm([String locale = 'am']) : super(locale);
+
+  @override
+  String get adminTitle => 'የደንበኝነት ክፍያ ግምገማ';
+
+  @override
+  String get adminSubtitle => 'ጥቅሎች እና በእጅ የሚጸድቁ ክፍያዎች';
+
+  @override
+  String get adminSignOut => 'ውጣ';
+
+  @override
+  String get adminPlansSection => 'የጥቅል ዋጋዎች እና የክፍያ መመሪያዎች';
+
+  @override
+  String get adminPendingSection => 'በመጠባበቅ ላይ ያሉ የክፍያ ጥያቄዎች';
+
+  @override
+  String get adminNoPending => 'ግምገማ የሚጠብቅ የክፍያ ጥያቄ የለም።';
+
+  @override
+  String get adminPriceNotSet => 'አልተወሰነም';
+
+  @override
+  String adminPlanLine(int months, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months ወራት · $price',
+      one: '1 ወር · $price',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminPlanAvailable => 'ለደንበኞች ቀርቧል';
+
+  @override
+  String get adminPlanHidden => 'እስኪዘጋጅ እና እስኪነቃ ድረስ ተደብቋል';
+
+  @override
+  String get adminEditPlan => 'ጥቅሉን አስተካክል';
+
+  @override
+  String adminRequestTitle(String shop, int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$shop · $months ወራት',
+      one: '$shop · 1 ወር',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminChannelBank => 'የባንክ ዝውውር';
+
+  @override
+  String get adminChannelMobileMoney => 'የሞባይል ገንዘብ';
+
+  @override
+  String get adminChannelOther => 'ሌላ';
+
+  @override
+  String adminProviderAndTransaction(String provider, String number) {
+    return 'ባንክ/አገልግሎት ሰጪ፦ $provider · የግብይት ቁጥር፦ $number';
+  }
+
+  @override
+  String adminOwner(String name) {
+    return 'ባለቤት፦ $name';
+  }
+
+  @override
+  String get adminReject => 'ውድቅ አድርግ';
+
+  @override
+  String get adminApprove => 'አጽድቅ';
+
+  @override
+  String get adminApproveTitle => 'ክፍያውን ላጽድቅ?';
+
+  @override
+  String get adminRejectTitle => 'ክፍያውን ውድቅ ላድርግ?';
+
+  @override
+  String get adminReviewNote => 'የግምገማ ማስታወሻ (አማራጭ)';
+
+  @override
+  String get adminApprovePlan => 'ጥቅሉን አጽድቅ';
+
+  @override
+  String get adminRejectRequest => 'ጥያቄውን ውድቅ አድርግ';
+
+  @override
+  String get adminPlanActivated => 'ጥቅሉ ነቅቷል';
+
+  @override
+  String get adminRequestRejected => 'የክፍያ ጥያቄው ውድቅ ተደርጓል';
+
+  @override
+  String adminConfigureTitle(String months) {
+    return 'የ$months ወር ጥቅል አዘጋጅ';
+  }
+
+  @override
+  String get adminPrice => 'ዋጋ';
+
+  @override
+  String get adminCurrencyCode => 'የገንዘብ ኮድ';
+
+  @override
+  String get adminPaymentInstructions => 'የክፍያ መመሪያዎች';
+
+  @override
+  String get adminMakeAvailable => 'ለደንበኞች አቅርብ';
+
+  @override
+  String get adminSavePlan => 'ጥቅሉን አስቀምጥ';
+
+  @override
+  String get authTitleSignIn => 'እንኳን ደህና መጡ';
+
+  @override
+  String get authTitleRegister => 'ሱቅዎን ያዘጋጁ';
+
+  @override
+  String get authSubtitleSignIn => 'በሱቅዎ ምን እየሆነ እንዳለ ለማየት ይግቡ።';
+
+  @override
+  String get authSubtitleRegister => 'ለመጀመር የባለቤት መለያዎን ይፍጠሩ።';
+
+  @override
+  String get authNameLabel => 'ስምዎ';
+
+  @override
+  String get authNameEmpty => 'ስምዎን ያስገቡ';
+
+  @override
+  String get authShopNameLabel => 'የሱቅ ስም';
+
+  @override
+  String get authIdentifierLabel => 'ስልክ ወይም ኢሜይል';
+
+  @override
+  String get authIdentifierHint => '0911 223 344 ወይም name@example.com';
+
+  @override
+  String get authIdentifierHelperRegister => 'ሌላውን በኋላ መጨመር ይችላሉ';
+
+  @override
+  String get authPasswordLabel => 'የይለፍ ቃል';
+
+  @override
+  String get authPasswordTooShort => 'ቢያንስ 10 ፊደላት ይጠቀሙ';
+
+  @override
+  String get authForgotPassword => 'የይለፍ ቃልዎን ረሱ?';
+
+  @override
+  String get authCreateAccountButton => 'የሱቅ መለያ ፍጠር';
+
+  @override
+  String get authSignInButton => 'ግባ';
+
+  @override
+  String get authSwitchToSignIn => 'መለያ አለዎት? ግባ';
+
+  @override
+  String get authSwitchToRegister => 'አዲስ ነዎት? የሱቅ መለያ ፍጠር';
+
+  @override
+  String get authFreeTrialNote => 'ሱቅዎ በነጻ ሙከራ ጊዜ ይጀምራል።';
+
+  @override
+  String get appTitle => 'Koo';
+
+  @override
+  String get save => 'አስቀምጥ';
+
+  @override
+  String get cancel => 'ተው';
+
+  @override
+  String get delete => 'አጥፋ';
+
+  @override
+  String get remove => 'አስወግድ';
+
+  @override
+  String get add => 'ጨምር';
+
+  @override
+  String get edit => 'አስተካክል';
+
+  @override
+  String get done => 'ጨርሷል';
+
+  @override
+  String get close => 'ዝጋ';
+
+  @override
+  String get back => 'ተመለስ';
+
+  @override
+  String get next => 'ቀጣይ';
+
+  @override
+  String get confirm => 'አረጋግጥ';
+
+  @override
+  String get search => 'ፈልግ';
+
+  @override
+  String get retry => 'እንደገና ሞክር';
+
+  @override
+  String get loading => 'በመጫን ላይ…';
+
+  @override
+  String get optional => 'አማራጭ';
+
+  @override
+  String get saved => 'ተቀምጧል';
+
+  @override
+  String get unknown => 'ያልታወቀ';
+
+  @override
+  String get showPassword => 'የይለፍ ቃሉን አሳይ';
+
+  @override
+  String get hidePassword => 'የይለፍ ቃሉን ደብቅ';
+
+  @override
+  String get tabOverview => 'አጠቃላይ';
+
+  @override
+  String get tabStock => 'ክምችት';
+
+  @override
+  String get tabSales => 'ሽያጭ';
+
+  @override
+  String get tabReports => 'ሪፖርት';
+
+  @override
+  String get tabMore => 'ተጨማሪ';
+
+  @override
+  String get tabMySales => 'የኔ ሽያጭ';
+
+  @override
+  String get tabAccount => 'መለያ';
+
+  @override
+  String get shopBarActive => 'የአሁኑ ሱቅ';
+
+  @override
+  String get shopBarLoading => 'ሱቁ በመጫን ላይ…';
+
+  @override
+  String get shopBarNoPlan => 'ንቁ ጥቅል የለም';
+
+  @override
+  String get shopBarSwitch => 'ቀይር';
+
+  @override
+  String get shopBarShops => 'ሱቆች';
+
+  @override
+  String get monthsShort => 'ጃንዋ ፌብሩ ማርች ኤፕሪ ሜይ ጁን ጁላይ ኦገስ ሴፕቴ ኦክቶ ኖቬም ዲሴም';
+
+  @override
+  String get saleFallback => 'ሽያጭ';
+
+  @override
+  String get itemFallback => 'እቃ';
+
+  @override
+  String get errorNetwork =>
+      'ከሰርቨሩ ጋር መገናኘት አልተቻለም። የኢንተርኔት ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።';
+
+  @override
+  String get errorTimeout => 'ጥያቄው ጊዜው አልፏል። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get errorBadResponse => 'ሰርቨሩ Koo ሊያነበው የማይችል መልስ ላከ።';
+
+  @override
+  String errorRequestFailed(int status) {
+    return 'ችግር ተፈጥሯል (ስህተት $status)። እባክዎ እንደገና ይሞክሩ።';
+  }
+
+  @override
+  String get identifierEmpty => 'ስልክ ቁጥርዎን ወይም ኢሜይልዎን ያስገቡ';
+
+  @override
+  String get identifierBadEmail => 'ትክክለኛ ኢሜይል ያስገቡ';
+
+  @override
+  String get identifierBadPhone => 'ትክክለኛ ስልክ ቁጥር ያስገቡ፣ ለምሳሌ 0911 223 344';
+
+  @override
+  String get language => 'ቋንቋ';
+
+  @override
+  String get languageFollowPhone => 'እንደ ስልኩ';
+
+  @override
+  String get languageSubtitle => 'Koo በዚህ ስልክ የሚጠቀመውን ቋንቋ ይምረጡ';
+
+  @override
+  String get contactTitle => 'የመግቢያ መረጃ';
+
+  @override
+  String get contactIntro =>
+      'በሁለቱም መግባት ይችላሉ። የይለፍ ቃል መቀየሪያ ኮዶች በSMS ወደ ስልክዎ ወይም በኢሜይል ይላካሉ።';
+
+  @override
+  String get contactPhoneLabel => 'ስልክ ቁጥር';
+
+  @override
+  String get contactKeepOne => 'ስልክ ቁጥር ወይም ኢሜይል ቢያንስ አንዱ ያስፈልጋል';
+
+  @override
+  String get contactEmailLabel => 'ኢሜይል';
+
+  @override
+  String get contactCurrentPasswordLabel => 'የአሁኑ የይለፍ ቃል';
+
+  @override
+  String get contactCurrentPasswordHelper => 'የመግቢያ መንገድዎን ለመቀየር ያስፈልጋል';
+
+  @override
+  String get contactCurrentPasswordEmpty => 'የአሁኑን የይለፍ ቃልዎን ያስገቡ';
+
+  @override
+  String get contactSaved => 'የመግቢያ መረጃ ተቀምጧል';
+
+  @override
+  String get dashboardSubtitle => 'ሱቅዎ በአጭሩ';
+
+  @override
+  String get dashboardSignOut => 'ውጣ';
+
+  @override
+  String get dashboardTodaysSales => 'የዛሬ ሽያጭ';
+
+  @override
+  String get dashboardTodayBadge => 'ዛሬ';
+
+  @override
+  String get dashboardGrossProfit => 'ጠቅላላ ትርፍ';
+
+  @override
+  String get dashboardNetProfit => 'የተጣራ ትርፍ';
+
+  @override
+  String get dashboardQuickActions => 'ፈጣን ተግባሮች';
+
+  @override
+  String get dashboardNewSale => 'አዲስ ሽያጭ';
+
+  @override
+  String get dashboardAddProduct => 'እቃ ጨምር';
+
+  @override
+  String get dashboardReceiveStock => 'ክምችት ተቀበል';
+
+  @override
+  String get dashboardStockSnapshot => 'የክምችት ሁኔታ';
+
+  @override
+  String get dashboardViewAll => 'ሁሉንም እይ';
+
+  @override
+  String get dashboardUnitsInStock => 'በክምችት ያለ ብዛት';
+
+  @override
+  String get dashboardStockCostValue => 'የክምችቱ የግዢ ዋጋ';
+
+  @override
+  String get dashboardAtReorderLevel => 'እንደገና መግዛት ያለባቸው';
+
+  @override
+  String get dashboardRecentSales => 'የቅርብ ጊዜ ሽያጮች';
+
+  @override
+  String get dashboardNoSales => 'እስካሁን ሽያጭ የለም';
+
+  @override
+  String get dashboardNoSalesMessage => 'የተጠናቀቁ ሽያጮችዎ እዚህ ይታያሉ።';
+
+  @override
+  String get dashboardVoided => 'ተሰርዟል';
+
+  @override
+  String get forgotTitle => 'የይለፍ ቃል ቀይር';
+
+  @override
+  String get forgotHeading => 'የይለፍ ቃልዎን ረሱ?';
+
+  @override
+  String get forgotIntro =>
+      'የሚገቡበትን ስልክ ቁጥር ወይም ኢሜይል ያስገቡ። ባለ 6 አሃዝ ኮድ በSMS ወይም በኢሜይል እንልክልዎታለን።';
+
+  @override
+  String get forgotSendCode => 'ኮድ ላክ';
+
+  @override
+  String get forgotCodeSentFallback => 'ለባለ 6 አሃዝ ኮድ መልዕክቶችዎን ይመልከቱ።';
+
+  @override
+  String get forgotPasswordChanged => 'የይለፍ ቃል ተቀይሯል';
+
+  @override
+  String get forgotCheckPhone => 'ስልክዎን ይመልከቱ';
+
+  @override
+  String get forgotCheckEmail => 'ኢሜይልዎን ይመልከቱ';
+
+  @override
+  String forgotEnterCodeFor(String identifier) {
+    return 'ወደ $identifier የላክነውን ኮድ ያስገቡና አዲስ የይለፍ ቃል ይምረጡ።';
+  }
+
+  @override
+  String get forgotCodeLabel => 'ባለ 6 አሃዝ ኮድ';
+
+  @override
+  String get forgotCodeInvalid => 'የላክንልዎን 6 አሃዞች ያስገቡ';
+
+  @override
+  String get forgotNewPasswordLabel => 'አዲስ የይለፍ ቃል';
+
+  @override
+  String get forgotNewPasswordHelper => 'ቢያንስ 10 ፊደላት';
+
+  @override
+  String get forgotPasswordTooLong => 'ቢበዛ 128 ፊደላት ይጠቀሙ';
+
+  @override
+  String get forgotSetNewPassword => 'አዲስ የይለፍ ቃል አስቀምጥ';
+
+  @override
+  String forgotResendIn(int seconds) {
+    return 'ከ$seconds ሰከንድ በኋላ አዲስ ኮድ ላክ';
+  }
+
+  @override
+  String get forgotResend => 'አዲስ ኮድ ላክ';
+
+  @override
+  String get forgotChangePhone => 'ስልክ ቀይር';
+
+  @override
+  String get forgotChangeEmail => 'ኢሜይል ቀይር';
+
+  @override
+  String get inventoryTitleOwner => 'የእቃ ክምችት';
+
+  @override
+  String inventorySummary(int products, int low) {
+    String _temp0 = intl.Intl.pluralLogic(
+      products,
+      locale: localeName,
+      other: '$products እቃዎች',
+      one: '1 እቃ',
+    );
+    return '$_temp0 · $low ትኩረት ይፈልጋሉ';
+  }
+
+  @override
+  String get inventoryAddProduct => 'እቃ ጨምር';
+
+  @override
+  String get inventorySearchHint => 'በስም ወይም በእቃ ኮድ ይፈልጉ';
+
+  @override
+  String get inventoryLowStock => 'ዝቅተኛ ክምችት';
+
+  @override
+  String get inventoryEmptyTitle => 'እስካሁን እቃ የለም';
+
+  @override
+  String get inventoryNothingFound => 'ምንም አልተገኘም';
+
+  @override
+  String get inventoryNothingFoundMessage => 'ሌላ ስም ወይም የእቃ ኮድ ይሞክሩ።';
+
+  @override
+  String get inventoryEmptyOwnerMessage => 'ክምችትዎን ለመከታተል እቃዎችዎን ያስገቡ።';
+
+  @override
+  String get inventoryEmptyStaffMessage => 'የሱቁ ባለቤት እስካሁን እቃ አላስገባም።';
+
+  @override
+  String get inventoryNeedCategory =>
+      'መጀመሪያ በ«ተጨማሪ → ምድቦችን አስተዳድር» ውስጥ ምድብ ይጨምሩ';
+
+  @override
+  String inventorySkuLabel(String sku) {
+    return 'የእቃ ኮድ $sku';
+  }
+
+  @override
+  String get inventoryOnHand => 'ያለው ብዛት';
+
+  @override
+  String get inventorySellPrice => 'የመሸጫ ዋጋ';
+
+  @override
+  String get inventoryCost => 'የግዢ ዋጋ';
+
+  @override
+  String get inventoryReorderAt => 'የማዘዣ ደረጃ';
+
+  @override
+  String inventoryCategoryLine(String category) {
+    return 'ምድብ · $category';
+  }
+
+  @override
+  String get inventoryUncategorised => 'ምድብ የሌለው';
+
+  @override
+  String get inventoryRunningLow => 'ክምችቱ እያለቀ ነው። እንዲሞላ ለሱቁ ባለቤት ያሳውቁ።';
+
+  @override
+  String get inventoryInStock => 'በክምችት አለ።';
+
+  @override
+  String get inventoryEditProduct => 'እቃ አስተካክል';
+
+  @override
+  String get inventoryAdjustStock => 'ክምችት አስተካክል';
+
+  @override
+  String get inventoryViewHistory => 'የክምችት ታሪክ እይ';
+
+  @override
+  String get inventoryHistoryTitle => 'የክምችት ታሪክ';
+
+  @override
+  String inventoryHistorySubtitle(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count የቅርብ እንቅስቃሴዎች',
+      one: '1 የቅርብ እንቅስቃሴ',
+    );
+    return '$name · $_temp0';
+  }
+
+  @override
+  String get inventoryNoMovements => 'ምንም እንቅስቃሴ የለም';
+
+  @override
+  String get inventoryNoMovementsMessage => 'የክምችት እንቅስቃሴዎች እዚህ ይታያሉ።';
+
+  @override
+  String get inventoryReasonSale => 'ሽያጭ';
+
+  @override
+  String get inventoryReasonPurchase => 'የገባ ግዢ';
+
+  @override
+  String inventoryReasonVoid(String receipt) {
+    return 'የተሰረዘ ሽያጭ $receipt';
+  }
+
+  @override
+  String get inventoryMovementIn => 'የገባ ክምችት';
+
+  @override
+  String get inventoryMovementOut => 'የወጣ ክምችት';
+
+  @override
+  String get inventoryMovementAdjustment => 'ማስተካከያ';
+
+  @override
+  String get inventoryNoCategory => 'ምድብ የለም';
+
+  @override
+  String get inventoryBadgeLow => 'ዝቅተኛ';
+
+  @override
+  String get inventoryBadgeInStock => 'አለ';
+
+  @override
+  String get inventoryRequired => 'ያስፈልጋል';
+
+  @override
+  String get inventoryInvalidAmount => 'ትክክለኛ መጠን ያስገቡ';
+
+  @override
+  String get inventoryWholeNumber => 'ሙሉ ቁጥር ያስገቡ';
+
+  @override
+  String inventoryPhotoCameraError(String error) {
+    return 'ካሜራውን መክፈት አልተቻለም፦ $error';
+  }
+
+  @override
+  String inventoryPhotoGalleryError(String error) {
+    return 'የፎቶ ማከማቻውን መክፈት አልተቻለም፦ $error';
+  }
+
+  @override
+  String get inventoryPhotoOptional => 'ፎቶ (አማራጭ)';
+
+  @override
+  String get inventoryPhotoTake => 'ካሜራ';
+
+  @override
+  String get inventoryPhotoGallery => 'ጋለሪ';
+
+  @override
+  String get inventoryAddAProduct => 'እቃ ጨምር';
+
+  @override
+  String get inventoryProductName => 'የእቃ ስም';
+
+  @override
+  String get inventorySkuField => 'የእቃ ኮድ';
+
+  @override
+  String get inventoryCategory => 'ምድብ';
+
+  @override
+  String get inventoryCostPrice => 'የግዢ ዋጋ';
+
+  @override
+  String get inventorySellingPrice => 'የመሸጫ ዋጋ';
+
+  @override
+  String get inventoryLowStockAlert => 'ማሳሰቢያ የሚሰጥበት ብዛት';
+
+  @override
+  String get inventoryOpeningStock => 'የመነሻ ክምችት';
+
+  @override
+  String get inventorySaveChanges => 'ለውጦቹን አስቀምጥ';
+
+  @override
+  String get inventorySaveProduct => 'እቃውን አስቀምጥ';
+
+  @override
+  String get inventoryProductUpdated => 'እቃው ተስተካክሏል';
+
+  @override
+  String get inventoryProductAdded => 'እቃው ተጨምሯል';
+
+  @override
+  String inventoryPhotoNotSaved(String error) {
+    return 'እቃው ተቀምጧል፣ ፎቶው ግን አልተቀመጠም፦ $error';
+  }
+
+  @override
+  String inventoryAdjustSubtitle(String name, String quantity) {
+    return '$name · ያለው $quantity';
+  }
+
+  @override
+  String get inventoryAddStock => 'ክምችት ጨምር';
+
+  @override
+  String get inventoryQuantity => 'ብዛት';
+
+  @override
+  String get inventoryReason => 'ምክንያት';
+
+  @override
+  String get inventorySaveAdjustment => 'ማስተካከያውን አስቀምጥ';
+
+  @override
+  String get inventoryStockUpdated => 'ክምችቱ ተስተካክሏል';
+
+  @override
+  String get lockLockedTitle => 'Koo ተቆልፏል';
+
+  @override
+  String get lockEnterPin => 'PINዎን ያስገቡ';
+
+  @override
+  String lockEnterPinFor(String account) {
+    return 'የ$account PIN ያስገቡ';
+  }
+
+  @override
+  String get lockWrongPin => 'የተሳሳተ PIN። እንደገና ይሞክሩ።';
+
+  @override
+  String lockTooManyTries(int seconds) {
+    return 'ብዙ ጊዜ የተሳሳተ PIN ገብቷል። ከ$seconds ሰከንድ በኋላ እንደገና ይሞክሩ።';
+  }
+
+  @override
+  String get lockForgotPinSignOut => 'PIN ረሱ? ውጣ';
+
+  @override
+  String get lockSignOutWarning => 'መውጣት PINን ያጠፋል። በመለያዎ የይለፍ ቃል እንደገና ይግቡ።';
+
+  @override
+  String get lockSignOut => 'ውጣ';
+
+  @override
+  String get lockAppLockTitle => 'የመተግበሪያ መቆለፊያ';
+
+  @override
+  String get lockRequirePin => 'Kooን ለመክፈት PIN ይጠየቅ';
+
+  @override
+  String lockPinOn(int length) {
+    return 'ባለ $length አሃዝ PIN በርቷል';
+  }
+
+  @override
+  String get lockOff => 'ጠፍቷል — ይህ ስልክ ያለው ማንኛውም ሰው Kooን መክፈት ይችላል';
+
+  @override
+  String get lockChangePin => 'PIN ቀይር';
+
+  @override
+  String get lockHelp =>
+      'PIN የሚጠብቀው በዚህ ስልክ ላይ ያለውን Koo ብቻ ነው። Koo ሲከፈት እና ከ30 ሰከንድ በላይ ቆይተው ሲመለሱ ይቆለፋል።\n\nPINዎን ረሱ? በመቆለፊያ ገጹ ላይ \"PIN ረሱ? ውጣ\" የሚለውን ይምረጡና በመለያዎ የይለፍ ቃል እንደገና ይግቡ። መውጣት ሁልጊዜ PINን ያጠፋል።';
+
+  @override
+  String get lockAppLockOn => 'የመተግበሪያ መቆለፊያ በርቷል';
+
+  @override
+  String get lockAppLockOff => 'የመተግበሪያ መቆለፊያ ጠፍቷል';
+
+  @override
+  String get lockConfirmToTurnOff => 'የመተግበሪያ መቆለፊያን ለማጥፋት PINዎን ያስገቡ';
+
+  @override
+  String get lockEnterCurrentPin => 'የአሁኑን PINዎን ያስገቡ';
+
+  @override
+  String get lockPinChanged => 'PIN ተቀይሯል';
+
+  @override
+  String get lockPinsDidNotMatch => 'PINዎቹ አልተመሳሰሉም። PIN እንደገና ይምረጡ።';
+
+  @override
+  String get lockSetPinTitle => 'PIN አዘጋጅ';
+
+  @override
+  String lockChoosePin(int min, int max) {
+    return 'ከ$min እስከ $max አሃዝ ያለው PIN ይምረጡ';
+  }
+
+  @override
+  String get lockEnterSameAgain => 'ተመሳሳዩን PIN እንደገና ያስገቡ';
+
+  @override
+  String get lockConfirmPinTitle => 'PIN አረጋግጥ';
+
+  @override
+  String lockDigitsEntered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count አሃዞች ገብተዋል',
+      one: '1 አሃዝ ገብቷል',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lockDeleteDigit => 'አሃዝ አጥፋ';
+
+  @override
+  String get moreStaffHeaderSubtitle => 'የሻጭ ሰራተኛ መግቢያ';
+
+  @override
+  String get moreSalesStaff => 'ሻጭ ሰራተኛ';
+
+  @override
+  String get moreHeaderSubtitle => 'ግዢ፣ ወጪ እና ቅንብሮች';
+
+  @override
+  String get moreShopOwner => 'የሱቅ ባለቤት';
+
+  @override
+  String get moreShopOperations => 'የሱቅ ስራዎች';
+
+  @override
+  String get moreReceivePurchase => 'ግዢ ተቀበል';
+
+  @override
+  String get moreReceivePurchaseSubtitle => 'የደረሱ እቃዎችን ወደ ክምችት ይጨምሩ';
+
+  @override
+  String get moreRecordExpense => 'ወጪ መዝግብ';
+
+  @override
+  String get moreRecordExpenseSubtitle => 'ኪራይ፣ ትራንስፖርት፣ መብራትና ውሃ እና ሌሎች';
+
+  @override
+  String get moreManageCategories => 'ምድቦችን አስተዳድር';
+
+  @override
+  String moreCategoryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count የእቃ ምድቦች',
+      one: '1 የእቃ ምድብ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get moreStaffAccess => 'የሻጭ ሰራተኛ መግቢያ';
+
+  @override
+  String get moreStaffAccessSubtitle => 'ሽያጭ መመዝገብና ሪፖርት ማየት የሚችሉ ሰራተኞችን ይጨምሩ';
+
+  @override
+  String get moreStaffPerformance => 'የሰራተኞች አፈጻጸም';
+
+  @override
+  String get moreStaffPerformanceSubtitle =>
+      'ሽያጭና ትርፍ በየሰው፣ ዛሬ፣ በዚህ ሳምንት እና በዚህ ወር';
+
+  @override
+  String get moreRecentPurchases => 'የቅርብ ጊዜ ግዢዎች';
+
+  @override
+  String get moreNoPurchases => 'እስካሁን ግዢ የለም';
+
+  @override
+  String get moreNoPurchasesMessage => 'የተቀበሉት ክምችት እዚህ ይታያል።';
+
+  @override
+  String morePurchaseLine(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count እቃዎች',
+      one: '1 እቃ',
+    );
+    return '$_temp0 · $date';
+  }
+
+  @override
+  String get moreRecentExpenses => 'የቅርብ ጊዜ ወጪዎች';
+
+  @override
+  String get moreNoExpenses => 'እስካሁን ወጪ የለም';
+
+  @override
+  String get moreNoExpensesMessage => 'የተጣራ ትርፍን ለማወቅ የሱቁን የስራ ወጪዎች ይመዝግቡ።';
+
+  @override
+  String get moreExpenseGeneral => 'አጠቃላይ';
+
+  @override
+  String get moreAddProductsFirst => 'ክምችት ከመቀበልዎ በፊት እቃዎችን ይጨምሩ።';
+
+  @override
+  String get moreSupplierOptional => 'አቅራቢ (አማራጭ)';
+
+  @override
+  String get morePurchaseNotes => 'የግዢው መግለጫ (አማራጭ)';
+
+  @override
+  String get morePurchaseNotesHint => 'ስለዚህ ግዢ ወይም ስለደረሰው እቃ ዝርዝር ይጻፉ';
+
+  @override
+  String get moreDeliveredItems => 'የደረሱ እቃዎች';
+
+  @override
+  String get moreUnitCost => 'የአንዱ የግዢ ዋጋ';
+
+  @override
+  String get morePurchaseTotal => 'የግዢው ድምር';
+
+  @override
+  String get moreReceiveStock => 'ክምችት ተቀበል';
+
+  @override
+  String get moreEnterValidCost => 'ለተመረጠው እያንዳንዱ እቃ ትክክለኛ የግዢ ዋጋ ያስገቡ።';
+
+  @override
+  String get morePurchaseReceived => 'ግዢው ገብቷል፣ ክምችቱም ተዘምኗል';
+
+  @override
+  String get moreCategories => 'ምድቦች';
+
+  @override
+  String get moreNoCategories => 'ምድብ የለም';
+
+  @override
+  String get moreNoCategoriesMessage => 'እቃዎችዎን ለማደራጀት ምድብ ይፍጠሩ።';
+
+  @override
+  String get moreProductCategory => 'የእቃ ምድብ';
+
+  @override
+  String get moreDeleteCategoryTitle => 'ምድቡ ይጥፋ?';
+
+  @override
+  String moreDeleteCategoryMessage(String name) {
+    return '$name ይጥፋ? ለእቃዎች የተሰጡ ምድቦች ሊጠፉ አይችሉም።';
+  }
+
+  @override
+  String get moreCategoryDeleted => 'ምድቡ ጠፍቷል';
+
+  @override
+  String get moreAddSalesStaff => 'ሻጭ ሰራተኛ ጨምር';
+
+  @override
+  String get moreNoSalesStaff => 'እስካሁን ሻጭ ሰራተኛ የለም';
+
+  @override
+  String get moreNoSalesStaffMessage =>
+      'ሽያጭ ለመመዝገብና የሽያጭ ሪፖርት ለማየት የሰራተኛ መግቢያ ይጨምሩ።';
+
+  @override
+  String get moreSalesAccess => 'የሽያጭ መግቢያ';
+
+  @override
+  String get moreFullNameOptional => 'ሙሉ ስም (አማራጭ)';
+
+  @override
+  String get morePhoneOrEmail => 'ስልክ ወይም ኢሜይል';
+
+  @override
+  String get morePhoneOrEmailHint => '0911 223 344 ወይም name@example.com';
+
+  @override
+  String get moreStaffSignInHelper => 'በዚህ ይገባሉ';
+
+  @override
+  String get moreStaffPassword => 'የሰራተኛው የይለፍ ቃል';
+
+  @override
+  String get morePasswordTooShort => 'ቢያንስ 10 ፊደላት ይጠቀሙ';
+
+  @override
+  String get moreCreateLogin => 'መግቢያ ፍጠር';
+
+  @override
+  String get moreStaffCreated => 'የሻጭ ሰራተኛ መግቢያ ተፈጥሯል';
+
+  @override
+  String get moreRemoveStaffTitle => 'ሻጭ ሰራተኛው ይወገድ?';
+
+  @override
+  String moreRemoveStaffMessage(String name) {
+    return '$name ከሻጭ ሰራተኞች ይወገድ? ከዚህ በኋላ ይህን ሱቅ መጠቀም አይችሉም።';
+  }
+
+  @override
+  String get moreThisPerson => 'ይህ ሰው';
+
+  @override
+  String get moreStaffRemoved => 'ሻጭ ሰራተኛው ተወግዷል';
+
+  @override
+  String get moreSignOut => 'ውጣ';
+
+  @override
+  String get moreTrialEnded => 'የነጻ ሙከራ ጊዜዎ አልቋል';
+
+  @override
+  String moreTrialDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ከነጻ ሙከራ ጊዜዎ $count ቀናት ቀርተዋል',
+      one: 'ከነጻ ሙከራ ጊዜዎ 1 ቀን ቀርቷል',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get moreSubscriptionActive => 'የደንበኝነት ክፍያዎ ንቁ ነው';
+
+  @override
+  String get moreSubscriptionEnded => 'የሙከራ ጊዜዎ ወይም የደንበኝነት ክፍያዎ አልቋል';
+
+  @override
+  String get moreSubscriptionUnavailable => 'የደንበኝነት ክፍያ መረጃ አይገኝም';
+
+  @override
+  String get moreShopPlan => 'የሱቅ ጥቅል';
+
+  @override
+  String get moreStatusTrial => 'የሙከራ ጊዜ';
+
+  @override
+  String get moreStatusActive => 'ንቁ';
+
+  @override
+  String get moreStatusExpired => 'ጊዜው አልፏል';
+
+  @override
+  String get moreYourShops => 'ሱቆችዎ';
+
+  @override
+  String get moreShopsSubtitleNone => 'ሱቅ ይቀይሩ ወይም አዲስ ይጨምሩ';
+
+  @override
+  String moreShopsSubtitle(String shop, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ሱቆች',
+      one: '1 ሱቅ',
+    );
+    return '$shop · $_temp0';
+  }
+
+  @override
+  String get moreSignInDetails => 'የመግቢያ መረጃ';
+
+  @override
+  String get moreAddPhoneToo => 'ስልክ ቁጥርም ይጨምሩ';
+
+  @override
+  String get moreAddEmailToo => 'ኢሜይልም ይጨምሩ';
+
+  @override
+  String get moreAppLock => 'የመተግበሪያ መቆለፊያ';
+
+  @override
+  String get moreAppLockOn => 'PIN በርቷል · ከKoo ሲወጡ ይቆለፋል';
+
+  @override
+  String get moreAppLockOff => 'ጠፍቷል · በዚህ ስልክ Kooን ለመጠበቅ PIN ያስገቡ';
+
+  @override
+  String get moreRequired => 'ያስፈልጋል';
+
+  @override
+  String get moreAmountAboveZero => 'ከዜሮ በላይ የሆነ መጠን ያስገቡ';
+
+  @override
+  String get moreExpenseWhatFor => 'ለምን ነበር?';
+
+  @override
+  String get moreAmount => 'መጠን';
+
+  @override
+  String get moreCategoryOptional => 'ምድብ (አማራጭ)';
+
+  @override
+  String get moreExpenseCategoryHint => 'ኪራይ፣ ትራንስፖርት፣ መብራትና ውሃ';
+
+  @override
+  String get moreSaveExpense => 'ወጪውን አስቀምጥ';
+
+  @override
+  String get moreExpenseRecorded => 'ወጪው ተመዝግቧል';
+
+  @override
+  String get moreEditCategory => 'ምድብ አስተካክል';
+
+  @override
+  String get moreNewCategory => 'አዲስ ምድብ';
+
+  @override
+  String get moreCategoryName => 'የምድቡ ስም';
+
+  @override
+  String get moreDescriptionOptional => 'መግለጫ (አማራጭ)';
+
+  @override
+  String get moreSaveChanges => 'ለውጦቹን አስቀምጥ';
+
+  @override
+  String get moreSaveCategory => 'ምድቡን አስቀምጥ';
+
+  @override
+  String get moreCategoryUpdated => 'ምድቡ ተስተካክሏል';
+
+  @override
+  String get moreCategoryAdded => 'ምድቡ ተጨምሯል';
+
+  @override
+  String reportsOnlyYourSales(String range) {
+    return 'እርስዎ የሸጡት ብቻ · $range';
+  }
+
+  @override
+  String get reportsWeek => 'ሳምንት';
+
+  @override
+  String get reportsMonth => 'ወር';
+
+  @override
+  String get reportsYear => 'ዓመት';
+
+  @override
+  String get reportsCategory => 'ምድብ';
+
+  @override
+  String get reportsAllCategories => 'ሁሉም ምድቦች';
+
+  @override
+  String get reportsProduct => 'እቃ';
+
+  @override
+  String get reportsAllProducts => 'ሁሉም እቃዎች';
+
+  @override
+  String get reportsTotals => 'ድምር';
+
+  @override
+  String get reportsByProduct => 'በእቃ';
+
+  @override
+  String get reportsByCategory => 'በምድብ';
+
+  @override
+  String get reportsLoadError => 'ሪፖርቱን መጫን አልተቻለም';
+
+  @override
+  String get reportsProductBreakdown => 'ሽያጭ በእቃ';
+
+  @override
+  String reportsItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count እቃዎች',
+      one: '1 እቃ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportsCategoryBreakdown => 'ሽያጭ በምድብ';
+
+  @override
+  String reportsCategoryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ምድቦች',
+      one: '1 ምድብ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportsNoSalesInPeriod => 'በዚህ ጊዜ ውስጥ ሽያጭ የለም';
+
+  @override
+  String get reportsProductsEmpty => 'ሽያጭ ሲጠናቀቅ እቃዎች እዚህ ይታያሉ።';
+
+  @override
+  String get reportsCategoriesEmpty => 'ሽያጭ ሲጠናቀቅ ምድቦች እዚህ ይታያሉ።';
+
+  @override
+  String get reportsWeekdaysShort => 'ሰኞ ማክሰ ረቡዕ ሐሙስ ዓርብ ቅዳሜ እሑድ';
+
+  @override
+  String get reportsSalesByStaff => 'ሽያጭ በሰራተኛ';
+
+  @override
+  String get reportsSalesByStaffSubtitle => 'ማን ምን እንደሸጠ እና ትርፉ';
+
+  @override
+  String get reportsChartTitleOwner => 'ሽያጭ እና የተጣራ ትርፍ';
+
+  @override
+  String get reportsChartTitle => 'ሽያጭ';
+
+  @override
+  String get reportsTotalSales => 'ጠቅላላ ሽያጭ';
+
+  @override
+  String get reportsNetProfit => 'የተጣራ ትርፍ';
+
+  @override
+  String get reportsSalesRevenue => 'የሽያጭ ገቢ';
+
+  @override
+  String get reportsUnitsSold => 'የተሸጠ ብዛት';
+
+  @override
+  String get reportsTransactions => 'ግብይቶች';
+
+  @override
+  String get reportsDiscounts => 'ቅናሾች';
+
+  @override
+  String get reportsCostOfGoods => 'የእቃዎቹ የግዢ ዋጋ';
+
+  @override
+  String get reportsGrossProfit => 'ጠቅላላ ትርፍ';
+
+  @override
+  String get reportsExpenses => 'ወጪዎች';
+
+  @override
+  String get reportsUncategorised => 'ምድብ የሌለው';
+
+  @override
+  String get reportsUnits => 'ብዛት';
+
+  @override
+  String get reportsRevenue => 'ገቢ';
+
+  @override
+  String get reportsCost => 'የግዢ ዋጋ';
+
+  @override
+  String salesTodaySummary(int count, String total) {
+    return 'ዛሬ $count · $total';
+  }
+
+  @override
+  String get salesNewSale => 'አዲስ ሽያጭ';
+
+  @override
+  String get salesFilterAll => 'ሁሉም';
+
+  @override
+  String get salesFilterCompleted => 'የተጠናቀቀ';
+
+  @override
+  String get salesFilterVoided => 'የተሰረዘ';
+
+  @override
+  String get salesEmptyTitle => 'እስካሁን ሽያጭ የለም';
+
+  @override
+  String get salesEmptyMessage => 'ደንበኛ ለመክፈል ሲዘጋጅ «አዲስ ሽያጭ»ን ይንኩ።';
+
+  @override
+  String get salesStartSale => 'ሽያጭ ጀምር';
+
+  @override
+  String get salesNeedProducts => 'ሽያጭ ከመፍጠርዎ በፊት እቃዎችን ወደ ክምችት ይጨምሩ።';
+
+  @override
+  String get salesVoidTitle => 'ይህ ሽያጭ ይሰረዝ?';
+
+  @override
+  String salesVoidMessage(String receipt) {
+    return '$receipt ከትርፍ ድምር ይወጣል፤ እቃዎቹም ወደ ክምችት ይመለሳሉ።';
+  }
+
+  @override
+  String get salesKeepSale => 'ሽያጩን አቆይ';
+
+  @override
+  String get salesVoidSale => 'ሽያጭ ሰርዝ';
+
+  @override
+  String get salesVoidDone => 'ሽያጩ ተሰርዟል፤ እቃዎቹ ወደ ክምችት ተመልሰዋል';
+
+  @override
+  String salesDateSoldBy(String date, String seller) {
+    return '$date · የሸጠው $seller';
+  }
+
+  @override
+  String get salesDiscount => 'ቅናሽ';
+
+  @override
+  String get salesVoid => 'ሰርዝ';
+
+  @override
+  String get salesAllOutOfStock => 'ሁሉም እቃ አልቋል';
+
+  @override
+  String get salesReceiveStockFirst => 'ከመሸጥዎ በፊት ክምችት ይቀበሉ።';
+
+  @override
+  String get salesSearchProducts => 'እቃ ፈልግ';
+
+  @override
+  String get salesSearchHint => 'የእቃ ስም ወይም የእቃ ኮድ';
+
+  @override
+  String get salesClearSearch => 'ፍለጋውን አጽዳ';
+
+  @override
+  String get salesProductsInStock => 'በክምችት ያሉ እቃዎች';
+
+  @override
+  String get salesBestSellers => 'በብዛት የሚሸጡ';
+
+  @override
+  String get salesSearchPrompt => 'እቃ ለመጨመር በእቃ ስም ወይም በእቃ ኮድ ይፈልጉ።';
+
+  @override
+  String salesNoMatch(String query) {
+    return 'ከ\"$query\" ጋር የሚመሳሰል በክምችት ያለ እቃ የለም።';
+  }
+
+  @override
+  String salesProductLine(String sku, String price, String stock) {
+    return '$sku · $price · $stock በክምችት';
+  }
+
+  @override
+  String get salesPayment => 'ክፍያ';
+
+  @override
+  String get salesPaymentCash => 'ጥሬ ገንዘብ';
+
+  @override
+  String get salesPaymentCard => 'ካርድ';
+
+  @override
+  String get salesPaymentMobileMoney => 'የሞባይል ገንዘብ';
+
+  @override
+  String get salesPaymentCredit => 'ዱቤ';
+
+  @override
+  String get salesPaymentOther => 'ሌላ';
+
+  @override
+  String get salesSubtotal => 'ንዑስ ድምር';
+
+  @override
+  String get salesTotalDue => 'የሚከፈል ጠቅላላ';
+
+  @override
+  String get salesCompleteSale => 'ሽያጩን ጨርስ';
+
+  @override
+  String get salesCompleted => 'ሽያጩ ተጠናቋል';
+
+  @override
+  String get shopsTitle => 'ሱቆችዎ';
+
+  @override
+  String get shopsAdd => 'ሱቅ ጨምር';
+
+  @override
+  String shopsOwnerSummary(int owned, int max) {
+    return 'ከ$max ሱቆች ውስጥ $owned የእርስዎ ናቸው። እያንዳንዱ ሱቅ የራሱ ክምችት፣ ሰራተኞች እና የደንበኝነት ክፍያ አለው።';
+  }
+
+  @override
+  String get shopsStaffSummary =>
+      'የሚሰሩባቸው ሱቆች። ሱቅ መጨመር የሚችሉት የሱቅ ባለቤቶች ብቻ ናቸው።';
+
+  @override
+  String get shopsNoneFound => 'ምንም ሱቅ አልተገኘም';
+
+  @override
+  String get shopsPullToRefresh => 'ለማደስ ወደ ታች ይጎትቱ።';
+
+  @override
+  String shopsSwitchedTo(String name) {
+    return 'ወደ $name ተቀይሯል';
+  }
+
+  @override
+  String shopsLimitReached(int max) {
+    return 'እስከ $max ሱቆች ብቻ ሊኖርዎት ይችላል።';
+  }
+
+  @override
+  String get shopsAddDialogTitle => 'ሱቅ ጨምር';
+
+  @override
+  String get shopsNameLabel => 'የሱቅ ስም';
+
+  @override
+  String get shopsNameEmpty => 'የሱቅ ስም ያስገቡ';
+
+  @override
+  String shopsNameTooLong(int max) {
+    return 'ከ$max ፊደላት አይብለጥ';
+  }
+
+  @override
+  String get shopsNewShopNote =>
+      'አዲስ ሱቅ ክምችት ወይም ሽያጭ ከመመዝገቡ በፊት የደንበኝነት ክፍያ ያስፈልገዋል። ሱቁን እንደፈጠሩ ወዲያው ጥቅል መምረጥ ይችላሉ።';
+
+  @override
+  String get shopsCreate => 'ሱቅ ፍጠር';
+
+  @override
+  String shopsCreated(String name) {
+    return '$name ተፈጥሯል። መጠቀም ለመጀመር ጥቅል ይምረጡ።';
+  }
+
+  @override
+  String get shopsRoleOwner => 'ባለቤት';
+
+  @override
+  String get shopsRoleSales => 'ሻጭ ሰራተኛ';
+
+  @override
+  String get shopsPlanTrial => 'የነጻ ሙከራ ጊዜ';
+
+  @override
+  String get shopsPlanActive => 'ንቁ ጥቅል';
+
+  @override
+  String get shopsPlanOverdue => 'ክፍያው ዘግይቷል';
+
+  @override
+  String get shopsPlanCanceled => 'ተሰርዟል';
+
+  @override
+  String get shopsPlanUnknown => 'ጥቅሉ አይታወቅም';
+
+  @override
+  String get shopsCurrent => 'የአሁኑ';
+
+  @override
+  String get staffPerfTitle => 'የሰራተኞች አፈጻጸም';
+
+  @override
+  String get staffPerfToday => 'ዛሬ';
+
+  @override
+  String get staffPerfThisWeek => 'በዚህ ሳምንት';
+
+  @override
+  String get staffPerfThisMonth => 'በዚህ ወር';
+
+  @override
+  String get staffPerfMonths =>
+      'ጃንዋሪ ፌብሩዋሪ ማርች ኤፕሪል ሜይ ጁን ጁላይ ኦገስት ሴፕቴምበር ኦክቶበር ኖቬምበር ዲሴምበር';
+
+  @override
+  String staffPerfRangeToday(String date) {
+    return 'ዛሬ፣ $date';
+  }
+
+  @override
+  String staffPerfRangeWeek(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String staffPerfRangeMonth(String month, String year) {
+    return '$month $year';
+  }
+
+  @override
+  String get staffPerfCouldNotLoad => 'መጫን አልተቻለም';
+
+  @override
+  String staffPerfErrorPullDown(String error) {
+    return '$error\nእንደገና ለመሞከር ወደ ታች ይጎትቱ።';
+  }
+
+  @override
+  String get staffPerfSales => 'ሽያጭ';
+
+  @override
+  String get staffPerfProfit => 'ትርፍ';
+
+  @override
+  String staffPerfSaleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ሽያጮች',
+      one: '1 ሽያጭ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staffPerfAfterCosts => 'የእቃው የግዢ ዋጋ ከተቀነሰ በኋላ';
+
+  @override
+  String get staffPerfByPerson => 'በሰው';
+
+  @override
+  String get staffPerfNoSalesToday => 'ዛሬ እስካሁን ሽያጭ የለም።';
+
+  @override
+  String get staffPerfNoSalesWeek => 'በዚህ ሳምንት እስካሁን ሽያጭ የለም።';
+
+  @override
+  String get staffPerfNoSalesMonth => 'በዚህ ወር እስካሁን ሽያጭ የለም።';
+
+  @override
+  String get staffPerfAddStaffHint =>
+      'እዚህ ለማወዳደር ሻጭ ሰራተኞችን በ«ተጨማሪ → የሻጭ ሰራተኛ መግቢያ» ውስጥ ይጨምሩ።';
+
+  @override
+  String get staffPerfYou => 'እርስዎ';
+
+  @override
+  String get staffPerfLeftShop => 'ሱቁን ለቀዋል';
+
+  @override
+  String get staffPerfOwner => 'ባለቤት';
+
+  @override
+  String staffPerfPersonProfit(String amount) {
+    return 'ትርፍ $amount';
+  }
+
+  @override
+  String staffPerfShareOfSales(int percent) {
+    return 'ከሁሉም ሽያጭ $percent በመቶ';
+  }
+
+  @override
+  String get subscriptionTitle => 'የደንበኝነት ክፍያ';
+
+  @override
+  String get subscriptionYourShop => 'ሱቅዎ';
+
+  @override
+  String get subscriptionChoosePlan => 'ጥቅል ይምረጡ';
+
+  @override
+  String get subscriptionPlansConfiguring => 'ጥቅሎች እየተዘጋጁ ነው';
+
+  @override
+  String get subscriptionPlansConfiguringMessage =>
+      'የመድረኩ አስተዳዳሪ ዋጋዎችን እና የክፍያ መመሪያዎችን እዚህ ያወጣል።';
+
+  @override
+  String get subscriptionPaymentRequests => 'የክፍያ ጥያቄዎች';
+
+  @override
+  String get subscriptionNoRequests => 'እስካሁን የክፍያ ጥያቄ የለም።';
+
+  @override
+  String get subscriptionSafetyNote =>
+      'የከፋዩን ስም፣ ባንኩን ወይም የሞባይል ገንዘብ አገልግሎቱን እና የግብይት ቁጥሩን ብቻ ያስገቡ። PIN፣ የይለፍ ቃል፣ የካርድ ቁጥር ወይም የባንክ መግቢያ በፍጹም አያስገቡ።';
+
+  @override
+  String get subscriptionTrialEnded => 'የነጻ ሙከራ ጊዜው አልቋል';
+
+  @override
+  String subscriptionTrialDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'ከነጻ ሙከራ ጊዜዎ $days ቀናት ቀርተዋል',
+      one: 'ከነጻ ሙከራ ጊዜዎ 1 ቀን ቀርቷል',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String subscriptionPaidThrough(String date) {
+    return 'እስከ $date ተከፍሏል';
+  }
+
+  @override
+  String get subscriptionStatusTrialing => 'የነጻ ሙከራ ጊዜ';
+
+  @override
+  String get subscriptionStatusActive => 'ንቁ';
+
+  @override
+  String get subscriptionStatusExpired => 'ጊዜው አልፏል';
+
+  @override
+  String get subscriptionStatusPastDue => 'ክፍያው ዘግይቷል';
+
+  @override
+  String get subscriptionStatusCanceled => 'ተሰርዟል';
+
+  @override
+  String get subscriptionCurrentPlan => 'የአሁኑ ጥቅል';
+
+  @override
+  String subscriptionPlanMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months ወራት',
+      one: '1 ወር',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get subscriptionAwaitingReview => 'ጥያቄው እየተገመገመ ነው';
+
+  @override
+  String get subscriptionIHavePaid => 'ከፍያለሁ';
+
+  @override
+  String subscriptionRequestTitle(String months, String amount) {
+    return 'የ$months ወር ጥቅል · $amount';
+  }
+
+  @override
+  String get subscriptionRequestPending => 'በመጠባበቅ ላይ';
+
+  @override
+  String get subscriptionRequestApproved => 'ጸድቋል';
+
+  @override
+  String get subscriptionRequestRejected => 'ውድቅ ተደርጓል';
+
+  @override
+  String subscriptionTransaction(String number) {
+    return 'የግብይት ቁጥር፦ $number';
+  }
+
+  @override
+  String subscriptionNote(String note) {
+    return 'ማስታወሻ፦ $note';
+  }
+
+  @override
+  String get subscriptionRequestSent => 'የክፍያ ጥያቄው ለግምገማ ተልኳል';
+
+  @override
+  String get subscriptionSubmitPayment => 'ክፍያ አስገባ';
+
+  @override
+  String subscriptionPlanTotal(String amount) {
+    return 'የጥቅሉ ጠቅላላ ዋጋ፦ $amount';
+  }
+
+  @override
+  String get subscriptionPayerName => 'የከፋዩ ስም';
+
+  @override
+  String get subscriptionPaymentChannel => 'የክፍያ መንገድ';
+
+  @override
+  String get subscriptionChannelBank => 'የባንክ ዝውውር';
+
+  @override
+  String get subscriptionChannelMobileMoney => 'የሞባይል ገንዘብ';
+
+  @override
+  String get subscriptionChannelOther => 'ሌላ';
+
+  @override
+  String get subscriptionProviderName => 'የባንኩ ወይም የአገልግሎት ሰጪው ስም';
+
+  @override
+  String get subscriptionTransactionNumber => 'የግብይት ቁጥር / ማጣቀሻ';
+
+  @override
+  String get subscriptionNoSecrets => 'የባንክ የይለፍ ቃል፣ PIN ወይም የካርድ መረጃ አያስገቡ።';
+
+  @override
+  String get subscriptionSendForReview => 'ለግምገማ ላክ';
+
+  @override
+  String get subscriptionRequired => 'ያስፈልጋል';
+}
