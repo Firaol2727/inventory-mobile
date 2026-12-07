@@ -13,6 +13,7 @@ import 'screens/more_screen.dart';
 import 'screens/reports_screen.dart';
 import 'screens/sales_screen.dart';
 import 'screens/platform_admin_screen.dart';
+import 'screens/welcome_screen.dart';
 import 'widgets/common.dart';
 import 'widgets/active_shop_bar.dart';
 
@@ -136,6 +137,8 @@ class _InventoryAppState extends State<InventoryApp>
       animation: state,
       builder: (context, _) => !state.ready
           ? const LoadingScreen()
+          : !state.signedIn && !state.introSeen
+          ? WelcomeScreen(state: state, onDone: state.markIntroSeen)
           : !state.signedIn
           ? AuthScreen(state: state)
           : HomeShell(state: state),

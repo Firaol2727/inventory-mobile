@@ -1660,4 +1660,100 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get subscriptionRequired => 'ያስፈልጋል';
+
+  @override
+  String get welcomeSkip => 'ዝለል';
+
+  @override
+  String get welcomeStart => 'ጀምር';
+
+  @override
+  String welcomePageOf(int current, int total) {
+    return 'ገጽ $current ከ$total';
+  }
+
+  @override
+  String get welcomeAboutTile => 'Koo እንዴት ይሰራል';
+
+  @override
+  String get welcomeAboutSubtitle => 'Koo የሚሰራውን በአጭሩ ይመልከቱ';
+
+  @override
+  String get welcomeIntroTitle => 'እንኳን ወደ Koo በደህና መጡ';
+
+  @override
+  String get welcomeIntroBody =>
+      'ሱቅዎን ከስልክዎ ያስተዳድሩ፦ ክምችት፣ ሽያጭ እና ትርፍ በአንድ ቀላል መተግበሪያ።';
+
+  @override
+  String get welcomeIntroPoint1 => 'ለትንሽም ለሚያድግም ሱቅ ይሆናል';
+
+  @override
+  String get welcomeIntroPoint2 => 'በነጻ የሙከራ ጊዜ ይጀምሩ';
+
+  @override
+  String get welcomeIntroPoint3 => 'በአማርኛ፣ በአፋን ኦሮሞ እና በእንግሊዝኛ';
+
+  @override
+  String get welcomeStockTitle => 'ክምችትዎን ሁልጊዜ ይወቁ';
+
+  @override
+  String get welcomeStockBody => 'ያለዎትን፣ ሊያልቅ የተቃረበውን እና ቀጥሎ የሚገዙትን ይመልከቱ።';
+
+  @override
+  String get welcomeStockPoint1 => 'ክምችት ሲያንስ ማሳሰቢያ';
+
+  @override
+  String get welcomeStockPoint2 => 'የእቃ ፎቶ እና የእቃ ኮድ';
+
+  @override
+  String get welcomeStockPoint3 => 'የገባ ግዢን ወደ ክምችት ይጨምሩ';
+
+  @override
+  String get welcomeSellTitle => 'በሰከንዶች ይሽጡ';
+
+  @override
+  String get welcomeSellBody =>
+      'እቃን በስም ወይም በኮድ ያግኙ፤ በብዛት የሚሸጡት ቀድመው ይታያሉ። እያንዳንዱ ሽያጭ ክምችቱን ያስተካክላል።';
+
+  @override
+  String get welcomeSellPoint1 => 'በብዛት የሚሸጡ እቃዎች ከላይ';
+
+  @override
+  String get welcomeSellPoint2 => 'ለእያንዳንዱ ሽያጭ ደረሰኝ';
+
+  @override
+  String get welcomeSellPoint3 => 'ስህተት ሲፈጠር ሽያጩን ይሰርዙ';
+
+  @override
+  String get welcomeProfitTitle => 'እውነተኛ ትርፍዎን ይመልከቱ';
+
+  @override
+  String get welcomeProfitBody =>
+      'ዛሬ፣ በዚህ ሳምንት ወይም በዚህ ወር፦ ሽያጭ፣ የግዢ ዋጋ፣ ወጪ እና በእርግጥ ያገኙት ትርፍ።';
+
+  @override
+  String get welcomeProfitPoint1 => 'ከግዢ ዋጋና ከወጪ በኋላ ያለ ትርፍ';
+
+  @override
+  String get welcomeProfitPoint2 => 'በብዛት የተሸጡ እቃዎችዎ';
+
+  @override
+  String get welcomeProfitPoint3 => 'የእያንዳንዱ ሰራተኛ ሽያጭ';
+
+  @override
+  String get welcomeTeamTitle => 'ቡድንዎ፣ ደህንነቱ ተጠብቆ';
+
+  @override
+  String get welcomeTeamBody =>
+      'ለእያንዳንዱ ሻጭ የራሱን መግቢያ ይስጡ። ሻጮች ይሸጣሉ፣ የራሳቸውን ሽያጭም ያያሉ፤ እርስዎ ሁሉንም ያያሉ።';
+
+  @override
+  String get welcomeTeamPoint1 => 'ሻጭ ሰራተኞች ክምችትና ዋጋ መቀየር አይችሉም';
+
+  @override
+  String get welcomeTeamPoint2 => 'ከአንድ በላይ ሱቅ ያስተዳድሩ';
+
+  @override
+  String get welcomeTeamPoint3 => 'የPIN መቆለፊያ Kooን ከሌሎች ይጠብቃል';
 }

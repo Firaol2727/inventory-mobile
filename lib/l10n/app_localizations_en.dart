@@ -1681,4 +1681,101 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get subscriptionRequired => 'Required';
+
+  @override
+  String get welcomeSkip => 'Skip';
+
+  @override
+  String get welcomeStart => 'Get started';
+
+  @override
+  String welcomePageOf(int current, int total) {
+    return 'Page $current of $total';
+  }
+
+  @override
+  String get welcomeAboutTile => 'How Koo works';
+
+  @override
+  String get welcomeAboutSubtitle => 'A quick tour of what Koo can do';
+
+  @override
+  String get welcomeIntroTitle => 'Welcome to Koo';
+
+  @override
+  String get welcomeIntroBody =>
+      'Run your shop from your phone: stock, sales and profit in one simple app.';
+
+  @override
+  String get welcomeIntroPoint1 => 'For small shops and growing ones';
+
+  @override
+  String get welcomeIntroPoint2 => 'Start with a free trial';
+
+  @override
+  String get welcomeIntroPoint3 => 'In English, Amharic and Afaan Oromo';
+
+  @override
+  String get welcomeStockTitle => 'Always know your stock';
+
+  @override
+  String get welcomeStockBody =>
+      'See what you have, what is running low and what to buy next.';
+
+  @override
+  String get welcomeStockPoint1 => 'Alerts when stock runs low';
+
+  @override
+  String get welcomeStockPoint2 => 'Product photos and item codes';
+
+  @override
+  String get welcomeStockPoint3 => 'Add received purchases to stock';
+
+  @override
+  String get welcomeSellTitle => 'Sell in seconds';
+
+  @override
+  String get welcomeSellBody =>
+      'Find items by name or code, with best sellers first. Every sale updates your stock.';
+
+  @override
+  String get welcomeSellPoint1 => 'Best sellers at the top';
+
+  @override
+  String get welcomeSellPoint2 => 'A receipt for every sale';
+
+  @override
+  String get welcomeSellPoint3 => 'Void a sale if you make a mistake';
+
+  @override
+  String get welcomeProfitTitle => 'See your real profit';
+
+  @override
+  String get welcomeProfitBody =>
+      'Today, this week or this month: sales, costs, expenses and what you really earned.';
+
+  @override
+  String get welcomeProfitPoint1 => 'Profit after costs and expenses';
+
+  @override
+  String get welcomeProfitPoint2 => 'Your best-selling products';
+
+  @override
+  String get welcomeProfitPoint3 => 'Sales by each staff member';
+
+  @override
+  String get welcomeTeamTitle => 'Your team, safely';
+
+  @override
+  String get welcomeTeamBody =>
+      'Give each seller their own sign-in. They sell and see their own sales; you see everything.';
+
+  @override
+  String get welcomeTeamPoint1 => 'Sales staff can\'t change stock or prices';
+
+  @override
+  String get welcomeTeamPoint2 => 'Run more than one shop';
+
+  @override
+  String get welcomeTeamPoint3 => 'A PIN lock keeps Koo private';
 }

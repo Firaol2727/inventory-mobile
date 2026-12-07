@@ -2991,6 +2991,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Required'**
   String get subscriptionRequired;
+
+  /// No description provided for @welcomeSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get welcomeSkip;
+
+  /// No description provided for @welcomeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get welcomeStart;
+
+  /// No description provided for @welcomePageOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {current} of {total}'**
+  String welcomePageOf(int current, int total);
+
+  /// No description provided for @welcomeAboutTile.
+  ///
+  /// In en, this message translates to:
+  /// **'How Koo works'**
+  String get welcomeAboutTile;
+
+  /// No description provided for @welcomeAboutSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A quick tour of what Koo can do'**
+  String get welcomeAboutSubtitle;
+
+  /// No description provided for @welcomeIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Koo'**
+  String get welcomeIntroTitle;
+
+  /// No description provided for @welcomeIntroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Run your shop from your phone: stock, sales and profit in one simple app.'**
+  String get welcomeIntroBody;
+
+  /// No description provided for @welcomeIntroPoint1.
+  ///
+  /// In en, this message translates to:
+  /// **'For small shops and growing ones'**
+  String get welcomeIntroPoint1;
+
+  /// No description provided for @welcomeIntroPoint2.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with a free trial'**
+  String get welcomeIntroPoint2;
+
+  /// No description provided for @welcomeIntroPoint3.
+  ///
+  /// In en, this message translates to:
+  /// **'In English, Amharic and Afaan Oromo'**
+  String get welcomeIntroPoint3;
+
+  /// No description provided for @welcomeStockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Always know your stock'**
+  String get welcomeStockTitle;
+
+  /// No description provided for @welcomeStockBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See what you have, what is running low and what to buy next.'**
+  String get welcomeStockBody;
+
+  /// No description provided for @welcomeStockPoint1.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts when stock runs low'**
+  String get welcomeStockPoint1;
+
+  /// No description provided for @welcomeStockPoint2.
+  ///
+  /// In en, this message translates to:
+  /// **'Product photos and item codes'**
+  String get welcomeStockPoint2;
+
+  /// No description provided for @welcomeStockPoint3.
+  ///
+  /// In en, this message translates to:
+  /// **'Add received purchases to stock'**
+  String get welcomeStockPoint3;
+
+  /// No description provided for @welcomeSellTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell in seconds'**
+  String get welcomeSellTitle;
+
+  /// No description provided for @welcomeSellBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Find items by name or code, with best sellers first. Every sale updates your stock.'**
+  String get welcomeSellBody;
+
+  /// No description provided for @welcomeSellPoint1.
+  ///
+  /// In en, this message translates to:
+  /// **'Best sellers at the top'**
+  String get welcomeSellPoint1;
+
+  /// No description provided for @welcomeSellPoint2.
+  ///
+  /// In en, this message translates to:
+  /// **'A receipt for every sale'**
+  String get welcomeSellPoint2;
+
+  /// No description provided for @welcomeSellPoint3.
+  ///
+  /// In en, this message translates to:
+  /// **'Void a sale if you make a mistake'**
+  String get welcomeSellPoint3;
+
+  /// No description provided for @welcomeProfitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'See your real profit'**
+  String get welcomeProfitTitle;
+
+  /// No description provided for @welcomeProfitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Today, this week or this month: sales, costs, expenses and what you really earned.'**
+  String get welcomeProfitBody;
+
+  /// No description provided for @welcomeProfitPoint1.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit after costs and expenses'**
+  String get welcomeProfitPoint1;
+
+  /// No description provided for @welcomeProfitPoint2.
+  ///
+  /// In en, this message translates to:
+  /// **'Your best-selling products'**
+  String get welcomeProfitPoint2;
+
+  /// No description provided for @welcomeProfitPoint3.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales by each staff member'**
+  String get welcomeProfitPoint3;
+
+  /// No description provided for @welcomeTeamTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your team, safely'**
+  String get welcomeTeamTitle;
+
+  /// No description provided for @welcomeTeamBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Give each seller their own sign-in. They sell and see their own sales; you see everything.'**
+  String get welcomeTeamBody;
+
+  /// No description provided for @welcomeTeamPoint1.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales staff can\'t change stock or prices'**
+  String get welcomeTeamPoint1;
+
+  /// No description provided for @welcomeTeamPoint2.
+  ///
+  /// In en, this message translates to:
+  /// **'Run more than one shop'**
+  String get welcomeTeamPoint2;
+
+  /// No description provided for @welcomeTeamPoint3.
+  ///
+  /// In en, this message translates to:
+  /// **'A PIN lock keeps Koo private'**
+  String get welcomeTeamPoint3;
 }
 
 class _AppLocalizationsDelegate

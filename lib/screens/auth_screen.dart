@@ -3,6 +3,7 @@ import '../core/app_state.dart';
 import '../core/identity.dart';
 import '../l10n/l10n.dart';
 import '../widgets/common.dart';
+import '../widgets/koo_logo.dart';
 import '../widgets/language_picker.dart';
 import 'forgot_password_screen.dart';
 
@@ -65,19 +66,7 @@ class _AuthScreenState extends State<AuthScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Container(
-                          width: 58,
-                          height: 58,
-                          decoration: BoxDecoration(
-                            color: green,
-                            borderRadius: BorderRadius.circular(19),
-                          ),
-                          child: const Icon(
-                            Icons.storefront_rounded,
-                            color: Colors.white,
-                            size: 29,
-                          ),
-                        ),
+                        const KooLogo(size: 58),
                         const SizedBox(height: 30),
                         Text(
                           _register

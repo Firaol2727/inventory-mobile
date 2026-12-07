@@ -1705,4 +1705,104 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get subscriptionRequired => 'Barbaachisaa dha';
+
+  @override
+  String get welcomeSkip => 'Irra darbi';
+
+  @override
+  String get welcomeStart => 'Jalqabi';
+
+  @override
+  String welcomePageOf(int current, int total) {
+    return 'Fuula $current $total keessaa';
+  }
+
+  @override
+  String get welcomeAboutTile => 'Koon akkamitti hojjeta';
+
+  @override
+  String get welcomeAboutSubtitle => 'Waan Koon hojjetu gabaabinaan ilaalaa';
+
+  @override
+  String get welcomeIntroTitle => 'Baga gara Koo dhuftan';
+
+  @override
+  String get welcomeIntroBody =>
+      'Suuqii keessan bilbila keessan irraa bulchaa: kuusaa, gurgurtaa fi bu\'aa appii salphaa tokko keessatti.';
+
+  @override
+  String get welcomeIntroPoint1 =>
+      'Suuqii xiqqaa fi kan guddachaa jiruuf ni ta\'a';
+
+  @override
+  String get welcomeIntroPoint2 => 'Yeroo yaalii bilisaatiin jalqabaa';
+
+  @override
+  String get welcomeIntroPoint3 => 'Afaan Oromoo, Amaariffaa fi Ingiliffaan';
+
+  @override
+  String get welcomeStockTitle => 'Kuusaa keessan yeroo hunda beekaa';
+
+  @override
+  String get welcomeStockBody =>
+      'Waan qabdan, waan dhumuuf jiru fi waan itti aantanii bitattan ilaalaa.';
+
+  @override
+  String get welcomeStockPoint1 => 'Akeekkachiisa yeroo kuusaan gadi bu\'u';
+
+  @override
+  String get welcomeStockPoint2 => 'Suuraa fi koodii meeshaa';
+
+  @override
+  String get welcomeStockPoint3 => 'Bittaa gale kuusaatti dabalaa';
+
+  @override
+  String get welcomeSellTitle => 'Sekondii keessatti gurguraa';
+
+  @override
+  String get welcomeSellBody =>
+      'Meeshaa maqaan ykn koodiin argadhaa; kanneen baay\'ee gurguraman dursanii mul\'atu. Gurgurtaan hundi kuusaa keessan ni sirreessa.';
+
+  @override
+  String get welcomeSellPoint1 => 'Meeshaaleen baay\'ee gurguraman olitti';
+
+  @override
+  String get welcomeSellPoint2 => 'Gurgurtaa hundaaf nagahee';
+
+  @override
+  String get welcomeSellPoint3 =>
+      'Dogoggora yoo raawwattan gurgurtaa haquu dandeessu';
+
+  @override
+  String get welcomeProfitTitle => 'Bu\'aa dhugaa keessan ilaalaa';
+
+  @override
+  String get welcomeProfitBody =>
+      'Har\'a, torban kana ykn ji\'a kana: gurgurtaa, gatii bittaa, baasii fi bu\'aa dhugumaan argattan.';
+
+  @override
+  String get welcomeProfitPoint1 => 'Bu\'aa gatii bittaa fi baasii booda';
+
+  @override
+  String get welcomeProfitPoint2 => 'Meeshaalee keessan baay\'ee gurguraman';
+
+  @override
+  String get welcomeProfitPoint3 => 'Gurgurtaa hojjetaa tokkoon tokkoo';
+
+  @override
+  String get welcomeTeamTitle => 'Garee keessan, nageenyaan';
+
+  @override
+  String get welcomeTeamBody =>
+      'Gurguraa hundaaf seensa mataa isaa kennaa. Isaan ni gurguru, gurgurtaa ofii isaanii ni ilaalu; isin hunda ni ilaaltu.';
+
+  @override
+  String get welcomeTeamPoint1 =>
+      'Hojjettoonni gurgurtaa kuusaa fi gatii jijjiiruu hin danda\'an';
+
+  @override
+  String get welcomeTeamPoint2 => 'Suuqii tokkoo ol bulchaa';
+
+  @override
+  String get welcomeTeamPoint3 => 'Cufaan PIN Koo dhuunfaa keessan taasisa';
 }

@@ -9,6 +9,7 @@ import 'contact_screen.dart';
 import 'shops_screen.dart';
 import 'staff_performance_screen.dart';
 import 'subscription_screen.dart';
+import 'welcome_screen.dart';
 
 class MoreScreen extends StatelessWidget {
   const MoreScreen({super.key, required this.state});
@@ -41,6 +42,8 @@ class MoreScreen extends StatelessWidget {
                 _AppLockTile(state: state),
                 const SizedBox(height: 8),
                 _LanguageTile(state: state),
+                const SizedBox(height: 8),
+                _AboutTile(state: state),
               ]),
             ),
           ),
@@ -82,6 +85,8 @@ class MoreScreen extends StatelessWidget {
               _AppLockTile(state: state),
               const SizedBox(height: 8),
               _LanguageTile(state: state),
+              const SizedBox(height: 8),
+              _AboutTile(state: state),
               const SizedBox(height: 18),
               SectionTitle(context.l10n.moreShopOperations),
               const SizedBox(height: 11),
@@ -1027,6 +1032,29 @@ class _ContactTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Opens the welcome tour again.
+class _AboutTile extends StatelessWidget {
+  const _AboutTile({required this.state});
+  final AppState state;
+  @override
+  Widget build(BuildContext context) => _OperationTile(
+    icon: Icons.auto_awesome_rounded,
+    title: context.l10n.welcomeAboutTile,
+    subtitle: context.l10n.welcomeAboutSubtitle,
+    tint: const Color(0xffe5f2ef),
+    onTap: () => Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (tourContext) => WelcomeScreen(
+          state: state,
+          showLanguage: false,
+          onDone: () => Navigator.pop(tourContext),
+        ),
+      ),
+    ),
+  );
 }
 
 /// Opens the language picker; shows the language now in use.

@@ -95,7 +95,11 @@ class LanguageButton extends StatelessWidget {
   Widget build(BuildContext context) => TextButton.icon(
     onPressed: () => showLanguagePicker(context, state),
     icon: const Icon(Icons.translate_rounded, size: 18),
-    label: Text(currentLanguageName(context, state)),
+    label: Text(
+      currentLanguageName(context, state),
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+    ),
     style: TextButton.styleFrom(foregroundColor: muted),
   );
 }

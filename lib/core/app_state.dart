@@ -20,6 +20,11 @@ class AppState extends ChangeNotifier {
   /// The language picked in Koo, or null to follow the phone's language.
   final ValueNotifier<Locale?> locale = ValueNotifier(null);
   static const _languageKey = 'language';
+
+  /// Whether the welcome tour was already shown on this phone. Without a
+  /// settings store (tests) it counts as seen.
+  bool introSeen = true;
+  static const _introKey = 'intro_seen';
   bool ready = false;
   bool busy = false;
   String? error;
@@ -64,6 +69,7 @@ class AppState extends ChangeNotifier {
     try {
       await appLock?.load();
       await _loadLanguage();
+      await _loadIntroSeen();
       api.token = await tokenStore.read();
       if (api.token != null) {
         final claims = _claimsFromToken(api.token!);
@@ -167,6 +173,24 @@ class AppState extends ChangeNotifier {
     shops = List<dynamic>.from(data['shops'] as List? ?? []);
     maxOwnedShops = (data['maxOwnedShops'] as num?)?.toInt() ?? 3;
     ownedShopCount = (data['ownedCount'] as num?)?.toInt() ?? 0;
+  }
+
+  Future<void> _loadIntroSeen() async {
+    if (settings == null) return;
+    try {
+      introSeen = await settings!.read(_introKey) == 'yes';
+    } catch (_) {
+      introSeen = true; // never block the app on a storage error
+    }
+  }
+
+  /// Called when the welcome tour is finished or skipped.
+  Future<void> markIntroSeen() async {
+    introSeen = true;
+    notifyListeners();
+    try {
+      await settings?.write(_introKey, 'yes');
+    } catch (_) {}
   }
 
   Future<void> _loadLanguage() async {
