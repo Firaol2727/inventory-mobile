@@ -2314,6 +2314,12 @@ abstract class AppLocalizations {
   /// **'Sales'**
   String get reportsChartTitle;
 
+  /// No description provided for @reportsChartTapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a bar to see its numbers'**
+  String get reportsChartTapHint;
+
   /// No description provided for @reportsTotalSales.
   ///
   /// In en, this message translates to:

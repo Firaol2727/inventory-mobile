@@ -126,6 +126,8 @@ void main() {
         (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
       ),
     );
+    await tester.ensureVisible(find.text('Sales by staff'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Sales by staff'));
     await tester.pumpAndSettle();
     expect(find.text('Staff performance'), findsOneWidget);

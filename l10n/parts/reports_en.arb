@@ -36,6 +36,7 @@
   "reportsSalesByStaffSubtitle": "Who sold what, and the profit",
   "reportsChartTitleOwner": "Sales and net profit",
   "reportsChartTitle": "Sales",
+  "reportsChartTapHint": "Tap a bar to see its numbers",
   "reportsTotalSales": "Total sales",
   "reportsNetProfit": "Net profit",
   "reportsSalesRevenue": "Sales revenue",

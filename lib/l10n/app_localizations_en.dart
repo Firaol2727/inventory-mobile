@@ -1308,6 +1308,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportsChartTitle => 'Sales';
 
   @override
+  String get reportsChartTapHint => 'Tap a bar to see its numbers';
+
+  @override
   String get reportsTotalSales => 'Total sales';
 
   @override

@@ -1280,6 +1280,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get reportsChartTitle => 'ሽያጭ';
 
   @override
+  String get reportsChartTapHint => 'ቁጥሮቹን ለማየት አንድ አምድ ይንኩ';
+
+  @override
   String get reportsTotalSales => 'ጠቅላላ ሽያጭ';
 
   @override

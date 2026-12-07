@@ -1327,6 +1327,10 @@ class AppLocalizationsOm extends AppLocalizations {
   String get reportsChartTitle => 'Gurgurtaa';
 
   @override
+  String get reportsChartTapHint =>
+      'Lakkoofsota isaa ilaaluuf utubaa tokko tuqaa';
+
+  @override
   String get reportsTotalSales => 'Gurgurtaa waliigalaa';
 
   @override

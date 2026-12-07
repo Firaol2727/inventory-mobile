@@ -388,15 +388,22 @@ class _ReportsScreenState extends State<ReportsScreen> {
         _ReportPeriod.yearly => DateTime(_year, index + 1),
       };
       final row = series['${date.year}-${date.month}-${date.day}'];
+      final weekday = context.l10n.reportsWeekdaysShort.split(' ')[index % 7];
       final label = switch (_period) {
-        _ReportPeriod.weekly => context.l10n.reportsWeekdaysShort.split(
-          ' ',
-        )[index],
+        _ReportPeriod.weekly => weekday,
         _ReportPeriod.monthly => '${index + 1}',
         _ReportPeriod.yearly => _months[index],
       };
+      // Shown above the chart when this bar is tapped.
+      final detail = switch (_period) {
+        _ReportPeriod.weekly =>
+          '$weekday ${date.day} ${_monthName(date.month)}',
+        _ReportPeriod.monthly => '${date.day} ${_monthName(date.month)}',
+        _ReportPeriod.yearly => '${_months[index]} $_year',
+      };
       return _ChartPoint(
         label,
+        detail,
         asDouble(row?['revenue']),
         asDouble(row?['netProfit']),
       );
@@ -452,27 +459,11 @@ class _ReportsScreenState extends State<ReportsScreen> {
           const SizedBox(height: 3),
           Text(_rangeLabel, style: const TextStyle(color: muted, fontSize: 12)),
           const SizedBox(height: 8),
-          SizedBox(
-            height: 214,
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final plotWidth = math
-                    .max(constraints.maxWidth, points.length * 48.0)
-                    .toDouble();
-                return SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: SizedBox(
-                    width: plotWidth,
-                    child: CustomPaint(
-                      painter: _BarsPainter(
-                        points,
-                        showProfit: widget.state.isOwner,
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
+          _BarChart(
+            // A new period starts with nothing selected.
+            key: ValueKey('$_period $_rangeLabel'),
+            points: points,
+            showProfit: widget.state.isOwner,
           ),
           const SizedBox(height: 6),
           Wrap(
@@ -644,20 +635,188 @@ class _ReportsScreenState extends State<ReportsScreen> {
 }
 
 class _ChartPoint {
-  const _ChartPoint(this.label, this.sales, this.profit);
+  const _ChartPoint(this.label, this.detail, this.sales, this.profit);
+
+  /// Under the bar, e.g. "Mon" or "12".
   final String label;
+
+  /// Full date for the tapped-bar panel, e.g. "Mon 3 Dec".
+  final String detail;
   final double sales;
   final double profit;
 }
 
-class _BarsPainter extends CustomPainter {
-  _BarsPainter(this.points, {required this.showProfit});
+/// Bars with their sales value on top. Tapping a bar highlights it and shows
+/// its exact sales (and net profit for owners) above the chart.
+class _BarChart extends StatefulWidget {
+  const _BarChart({super.key, required this.points, required this.showProfit});
   final List<_ChartPoint> points;
   final bool showProfit;
 
   @override
+  State<_BarChart> createState() => _BarChartState();
+}
+
+class _BarChartState extends State<_BarChart> {
+  int? _selected;
+
+  void _tap(Offset position, double width) {
+    final points = widget.points;
+    if (points.isEmpty) return;
+    final step =
+        (width - _BarsPainter.left - _BarsPainter.right) / points.length;
+    final index = ((position.dx - _BarsPainter.left) / step).floor().clamp(
+      0,
+      points.length - 1,
+    );
+    setState(() => _selected = _selected == index ? null : index);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final points = widget.points;
+    final selected = _selected == null || _selected! >= points.length
+        ? null
+        : points[_selected!];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 180),
+          // Full width and left-aligned, like the rest of the card.
+          layoutBuilder: (current, previous) => Stack(
+            alignment: AlignmentDirectional.centerStart,
+            children: [...previous, ?current],
+          ),
+          child: selected == null
+              ? Padding(
+                  key: const ValueKey('hint'),
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Text(
+                    l10n.reportsChartTapHint,
+                    style: const TextStyle(color: muted, fontSize: 11),
+                  ),
+                )
+              : Container(
+                  key: ValueKey('detail-${_selected!}'),
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0xffe6f4f1),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Wrap(
+                    spacing: 14,
+                    runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(
+                        selected.detail,
+                        style: const TextStyle(
+                          color: ink,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 13,
+                        ),
+                      ),
+                      _value(
+                        const Color(0xff177e73),
+                        l10n.reportsTotalSales,
+                        money(selected.sales),
+                      ),
+                      if (widget.showProfit)
+                        _value(
+                          const Color(0xfff2a65a),
+                          l10n.reportsNetProfit,
+                          money(selected.profit),
+                        ),
+                    ],
+                  ),
+                ),
+        ),
+        const SizedBox(height: 6),
+        SizedBox(
+          height: 214,
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final plotWidth = math
+                  .max(constraints.maxWidth, points.length * 48.0)
+                  .toDouble();
+              return SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: GestureDetector(
+                  key: const ValueKey('report-chart'),
+                  behavior: HitTestBehavior.opaque,
+                  onTapUp: (details) => _tap(details.localPosition, plotWidth),
+                  child: SizedBox(
+                    width: plotWidth,
+                    height: 214,
+                    child: CustomPaint(
+                      painter: _BarsPainter(
+                        points,
+                        showProfit: widget.showProfit,
+                        selected: _selected,
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _value(Color color, String label, String value) => Text.rich(
+    TextSpan(
+      children: [
+        WidgetSpan(
+          alignment: PlaceholderAlignment.middle,
+          child: Container(
+            width: 8,
+            height: 8,
+            margin: const EdgeInsetsDirectional.only(end: 5),
+            decoration: BoxDecoration(
+              color: color,
+              borderRadius: BorderRadius.circular(2),
+            ),
+          ),
+        ),
+        TextSpan(
+          text: '$label ',
+          style: const TextStyle(color: muted, fontSize: 12),
+        ),
+        TextSpan(
+          text: value,
+          style: const TextStyle(
+            color: ink,
+            fontSize: 12,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+class _BarsPainter extends CustomPainter {
+  _BarsPainter(this.points, {required this.showProfit, this.selected});
+  final List<_ChartPoint> points;
+  final bool showProfit;
+
+  /// Index of the tapped bar, drawn highlighted.
+  final int? selected;
+
+  static const left = 2.0, right = 2.0;
+
+  @override
   void paint(Canvas canvas, Size size) {
-    const top = 8.0, bottom = 28.0, left = 2.0, right = 2.0;
+    // Room above the bars for their value labels.
+    const top = 20.0, bottom = 28.0;
     final chartHeight = size.height - top - bottom;
     final minValue = showProfit
         ? math.min(0.0, points.fold<double>(0, (v, p) => math.min(v, p.profit)))
@@ -678,12 +837,37 @@ class _BarsPainter extends CustomPainter {
     }
     final salesPaint = Paint()..color = const Color(0xff177e73);
     final profitPaint = Paint()..color = const Color(0xfff2a65a);
-    final labelStyle = const TextStyle(color: muted, fontSize: 10);
+    const labelStyle = TextStyle(color: muted, fontSize: 10);
+    const selectedLabelStyle = TextStyle(
+      color: green,
+      fontSize: 10,
+      fontWeight: FontWeight.w800,
+    );
+    const valueStyle = TextStyle(
+      color: ink,
+      fontSize: 9.5,
+      fontWeight: FontWeight.w700,
+    );
     final step = (size.width - left - right) / points.length;
     final barWidth = math.min(15.0, step * (showProfit ? .31 : .48)).toDouble();
     for (var i = 0; i < points.length; i++) {
       final point = points[i];
       final center = left + step * (i + .5);
+      final isSelected = i == selected;
+      if (isSelected) {
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromLTRB(
+              center - step / 2 + 2,
+              2,
+              center + step / 2 - 2,
+              size.height - 4,
+            ),
+            const Radius.circular(10),
+          ),
+          Paint()..color = const Color(0xffeef6f4),
+        );
+      }
       final values = showProfit ? [point.sales, point.profit] : [point.sales];
       for (var j = 0; j < values.length; j++) {
         final value = values[j];
@@ -704,8 +888,24 @@ class _BarsPainter extends CustomPainter {
             j == 0 ? salesPaint : profitPaint,
           );
       }
+      // Sales value above the tallest bar of the day.
+      if (point.sales > 0) {
+        final tallest = math.max(point.sales, showProfit ? point.profit : 0);
+        final barTop = top + (maxValue - tallest) / range * chartHeight;
+        final value = TextPainter(
+          text: TextSpan(text: compactMoney(point.sales), style: valueStyle),
+          textDirection: TextDirection.ltr,
+        )..layout();
+        value.paint(
+          canvas,
+          Offset(center - value.width / 2, math.max(0, barTop - 14)),
+        );
+      }
       final tp = TextPainter(
-        text: TextSpan(text: point.label, style: labelStyle),
+        text: TextSpan(
+          text: point.label,
+          style: isSelected ? selectedLabelStyle : labelStyle,
+        ),
         textDirection: TextDirection.ltr,
       )..layout();
       tp.paint(canvas, Offset(center - tp.width / 2, size.height - 19));
@@ -714,5 +914,7 @@ class _BarsPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _BarsPainter oldDelegate) =>
-      oldDelegate.points != points || oldDelegate.showProfit != showProfit;
+      oldDelegate.points != points ||
+      oldDelegate.showProfit != showProfit ||
+      oldDelegate.selected != selected;
 }
