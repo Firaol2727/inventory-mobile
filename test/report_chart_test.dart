@@ -13,15 +13,12 @@ class _ReportApi extends ApiClient {
   @override
   Future<dynamic> get(String path, {Map<String, String>? query}) async {
     final now = DateTime.now();
-    final day = DateTime.utc(now.year, now.month, 3);
+    // The calendar day in the phone's time zone, as the server sends it.
+    final day = '${now.year}-${'${now.month}'.padLeft(2, '0')}-03';
     return {
       'summary': {'revenue': '12480.00', 'netProfit': '3920.00'},
       'series': [
-        {
-          'date': day.toIso8601String(),
-          'revenue': '12480.00',
-          'netProfit': '3920.00',
-        },
+        {'date': day, 'revenue': '12480.00', 'netProfit': '3920.00'},
       ],
       'rows': <dynamic>[],
     };

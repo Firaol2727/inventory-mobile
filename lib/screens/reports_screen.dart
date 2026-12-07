@@ -372,8 +372,12 @@ class _ReportsScreenState extends State<ReportsScreen> {
     final series = <String, Map>{};
     for (final raw in rawSeries) {
       final row = raw as Map;
-      final date = DateTime.tryParse('${row['date']}')?.toUtc();
-      if (date == null) continue;
+      // The server sends the calendar day in this phone's time zone, e.g.
+      // "2026-12-07". Older servers sent a UTC timestamp instead.
+      final text = '${row['date']}';
+      final parsed = DateTime.tryParse(text);
+      if (parsed == null) continue;
+      final date = text.length == 10 ? parsed : parsed.toUtc();
       series['${date.year}-${date.month}-${date.day}'] = row;
     }
     final count = switch (_period) {
