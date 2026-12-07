@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import '../core/app_state.dart';
+import '../core/identity.dart';
 import '../widgets/common.dart';
 import 'app_lock_screen.dart';
+import 'contact_screen.dart';
 import 'shops_screen.dart';
 import 'staff_performance_screen.dart';
 import 'subscription_screen.dart';
@@ -22,11 +24,14 @@ class MoreScreen extends StatelessWidget {
             sliver: SliverList(
               delegate: SliverChildListDelegate([
                 _AccountCard(
-                  email: state.email ?? '',
+                  title: 'Sales staff',
+                  label: state.accountLabel ?? '',
                   onSignOut: state.signOut,
                 ),
                 const SizedBox(height: 12),
                 _ShopsTile(state: state),
+                const SizedBox(height: 8),
+                _ContactTile(state: state),
                 const SizedBox(height: 8),
                 _AppLockTile(state: state),
               ]),
@@ -47,7 +52,11 @@ class MoreScreen extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
           sliver: SliverList(
             delegate: SliverChildListDelegate([
-              _AccountCard(email: state.email ?? '', onSignOut: state.signOut),
+              _AccountCard(
+                title: 'Shop owner',
+                label: state.accountLabel ?? '',
+                onSignOut: state.signOut,
+              ),
               const SizedBox(height: 16),
               _SubscriptionCard(
                 subscription: state.subscription,
@@ -60,6 +69,8 @@ class MoreScreen extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               _ShopsTile(state: state),
+              const SizedBox(height: 8),
+              _ContactTile(state: state),
               const SizedBox(height: 8),
               _AppLockTile(state: state),
               const SizedBox(height: 18),
@@ -699,13 +710,19 @@ class _SalesStaffManagerState extends State<SalesStaffManager> {
                       child: Icon(Icons.point_of_sale_rounded, color: green),
                     ),
                     title: Text(
-                      '${user['fullName'] ?? user['email']}',
+                      accountLabel(user, fallback: 'Sales staff'),
                       style: const TextStyle(
                         fontWeight: FontWeight.w700,
                         color: ink,
                       ),
                     ),
-                    subtitle: Text('${user['email']} · Sales access'),
+                    subtitle: Text(
+                      [
+                        if ('${user['fullName'] ?? ''}'.trim().isNotEmpty)
+                          contactLine(user),
+                        'Sales access',
+                      ].where((part) => part.isNotEmpty).join(' · '),
+                    ),
                     trailing: IconButton(
                       onPressed: () => _delete(context, user),
                       icon: const Icon(
@@ -723,7 +740,7 @@ class _SalesStaffManagerState extends State<SalesStaffManager> {
 
   Future<void> _add(BuildContext context) async {
     final name = TextEditingController();
-    final email = TextEditingController();
+    final identifier = TextEditingController();
     final password = TextEditingController();
     final form = GlobalKey<FormState>();
     final details = await showDialog<Map<String, String>>(
@@ -744,16 +761,15 @@ class _SalesStaffManagerState extends State<SalesStaffManager> {
               ),
               const SizedBox(height: 10),
               TextFormField(
-                controller: email,
+                controller: identifier,
                 keyboardType: TextInputType.emailAddress,
-                decoration: const InputDecoration(labelText: 'Email'),
-                validator: (value) =>
-                    value != null &&
-                        RegExp(
-                          r'^[^\s@]+@[^\s@]+\.[^\s@]+$',
-                        ).hasMatch(value.trim())
-                    ? null
-                    : 'Enter a valid email',
+                autocorrect: false,
+                decoration: const InputDecoration(
+                  labelText: 'Phone or email',
+                  hintText: '0911 223 344 or name@example.com',
+                  helperText: 'They sign in with this',
+                ),
+                validator: validateIdentifier,
               ),
               const SizedBox(height: 10),
               TextFormField(
@@ -778,7 +794,7 @@ class _SalesStaffManagerState extends State<SalesStaffManager> {
             onPressed: () {
               if (!form.currentState!.validate()) return;
               Navigator.pop(dialogContext, {
-                'email': email.text.trim(),
+                'identifier': identifier.text.trim(),
                 'password': password.text,
                 'fullName': name.text.trim(),
               });
@@ -789,7 +805,7 @@ class _SalesStaffManagerState extends State<SalesStaffManager> {
       ),
     );
     name.dispose();
-    email.dispose();
+    identifier.dispose();
     password.dispose();
     if (details == null || !context.mounted) return;
     await performAction(context, widget.state, () async {
@@ -804,7 +820,7 @@ class _SalesStaffManagerState extends State<SalesStaffManager> {
       builder: (context) => AlertDialog(
         title: const Text('Remove sales staff?'),
         content: Text(
-          'Remove ${user['fullName'] ?? user['email']} from sales staff? They will no longer be able to access this shop.',
+          'Remove ${accountLabel(user, fallback: 'this person')} from sales staff? They will no longer be able to access this shop.',
         ),
         actions: [
           TextButton(
@@ -827,8 +843,13 @@ class _SalesStaffManagerState extends State<SalesStaffManager> {
 }
 
 class _AccountCard extends StatelessWidget {
-  const _AccountCard({required this.email, required this.onSignOut});
-  final String email;
+  const _AccountCard({
+    required this.title,
+    required this.label,
+    required this.onSignOut,
+  });
+  final String title;
+  final String label;
   final VoidCallback onSignOut;
   @override
   Widget build(BuildContext context) => SurfaceCard(
@@ -844,11 +865,11 @@ class _AccountCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Shop owner',
-                style: TextStyle(color: ink, fontWeight: FontWeight.w700),
+              Text(
+                title,
+                style: const TextStyle(color: ink, fontWeight: FontWeight.w700),
               ),
-              Text(email, style: const TextStyle(color: muted, fontSize: 12)),
+              Text(label, style: const TextStyle(color: muted, fontSize: 12)),
             ],
           ),
         ),
@@ -957,6 +978,34 @@ class _ShopsTile extends StatelessWidget {
 }
 
 /// Opens the optional app-lock (PIN) settings.
+/// Opens the screen for adding or changing the phone number and email used
+/// to sign in.
+class _ContactTile extends StatelessWidget {
+  const _ContactTile({required this.state});
+  final AppState state;
+  @override
+  Widget build(BuildContext context) {
+    final missing = state.phone == null
+        ? 'Add a phone number too'
+        : state.email == null
+        ? 'Add an email too'
+        : null;
+    return _OperationTile(
+      icon: Icons.contact_phone_outlined,
+      title: 'Sign-in details',
+      subtitle: [
+        contactLine({'phone': state.phone, 'email': state.email}),
+        if (missing != null) missing,
+      ].where((part) => part.isNotEmpty).join(' · '),
+      tint: const Color(0xffe5f2ef),
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => ContactScreen(state: state)),
+      ),
+    );
+  }
+}
+
 class _AppLockTile extends StatelessWidget {
   const _AppLockTile({required this.state});
   final AppState state;

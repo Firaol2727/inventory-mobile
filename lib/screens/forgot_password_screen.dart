@@ -3,18 +3,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../core/api_client.dart';
 import '../core/app_state.dart';
+import '../core/identity.dart';
 import '../widgets/common.dart';
 
-/// Two short steps: send a code to your email, then enter the code and a new
-/// password. On success the user is signed straight in.
+/// Two short steps: send a code to your phone (SMS) or email, then enter the
+/// code and a new password. On success the user is signed straight in.
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({
     super.key,
     required this.state,
-    this.initialEmail = '',
+    this.initialIdentifier = '',
   });
   final AppState state;
-  final String initialEmail;
+  final String initialIdentifier;
 
   @override
   State<ForgotPasswordScreen> createState() => _ForgotPasswordScreenState();
@@ -23,9 +24,9 @@ class ForgotPasswordScreen extends StatefulWidget {
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   static const resendAfter = 60;
 
-  final _emailForm = GlobalKey<FormState>();
+  final _identifierForm = GlobalKey<FormState>();
   final _resetForm = GlobalKey<FormState>();
-  late final TextEditingController _email;
+  late final TextEditingController _identifier;
   final _code = TextEditingController();
   final _password = TextEditingController();
   bool _codeSent = false;
@@ -39,13 +40,13 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   @override
   void initState() {
     super.initState();
-    _email = TextEditingController(text: widget.initialEmail.trim());
+    _identifier = TextEditingController(text: widget.initialIdentifier.trim());
   }
 
   @override
   void dispose() {
     _timer?.cancel();
-    _email.dispose();
+    _identifier.dispose();
     _code.dispose();
     _password.dispose();
     super.dispose();
@@ -78,18 +79,18 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   }
 
   Future<void> _sendCode() async {
-    if (!_emailForm.currentState!.validate()) return;
+    if (!_identifierForm.currentState!.validate()) return;
     await _run(() async {
       final result =
           await widget.state.api.post('/auth/password/forgot', {
-                'email': _email.text.trim(),
+                'identifier': _identifier.text.trim(),
               })
               as Map;
       if (!mounted) return;
       setState(() {
         _codeSent = true;
         _info =
-            '${result['message'] ?? 'Check your email for a 6-digit code.'}';
+            '${result['message'] ?? 'Check your messages for a 6-digit code.'}';
       });
       _startResendTimer();
     });
@@ -99,13 +100,13 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     if (!_resetForm.currentState!.validate()) return;
     await _run(() async {
       await widget.state.api.post('/auth/password/reset', {
-        'email': _email.text.trim(),
+        'identifier': _identifier.text.trim(),
         'code': _code.text.trim(),
         'password': _password.text,
       });
       // Sign straight in with the new password.
       await widget.state.authenticate(
-        email: _email.text,
+        identifier: _identifier.text,
         password: _password.text,
         register: false,
       );
@@ -124,7 +125,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           padding: const EdgeInsets.fromLTRB(26, 8, 26, 24),
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 440),
-            child: _codeSent ? _resetStep() : _emailStep(),
+            child: _codeSent ? _resetStep() : _identifierStep(),
           ),
         ),
       ),
@@ -172,30 +173,33 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           ),
         );
 
-  Widget _emailStep() => Form(
-    key: _emailForm,
+  bool get _byPhone => !looksLikeEmail(_identifier.text);
+
+  Widget _identifierStep() => Form(
+    key: _identifierForm,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _heading(
           'Forgot your password?',
-          'Enter the email you sign in with. We’ll send you a 6-digit code.',
+          'Enter the phone number or email you sign in with. We’ll send you a 6-digit code by SMS or email.',
         ),
         TextFormField(
-          controller: _email,
+          controller: _identifier,
           keyboardType: TextInputType.emailAddress,
-          autofillHints: const [AutofillHints.email],
+          autocorrect: false,
+          autofillHints: const [
+            AutofillHints.username,
+            AutofillHints.telephoneNumber,
+            AutofillHints.email,
+          ],
           textInputAction: TextInputAction.send,
           decoration: const InputDecoration(
-            labelText: 'Email address',
-            prefixIcon: Icon(Icons.mail_outline_rounded),
+            labelText: 'Phone or email',
+            hintText: '0911 223 344 or name@example.com',
+            prefixIcon: Icon(Icons.person_outline_rounded),
           ),
-          validator: (value) =>
-              RegExp(
-                r'^[^\s@]+@[^\s@]+\.[^\s@]+$',
-              ).hasMatch((value ?? '').trim())
-              ? null
-              : 'Enter a valid email address',
+          validator: validateIdentifier,
           onFieldSubmitted: (_) => _sendCode(),
         ),
         _errorBox(),
@@ -216,8 +220,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _heading(
-          'Check your email',
-          'Enter the code we sent to ${_email.text.trim()} and choose a new password.',
+          _byPhone ? 'Check your phone' : 'Check your email',
+          'Enter the code we sent to ${_identifier.text.trim()} and choose a new password.',
         ),
         if (_info != null)
           Padding(
@@ -246,7 +250,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           ),
           validator: (value) => RegExp(r'^\d{6}$').hasMatch(value ?? '')
               ? null
-              : 'Enter the 6 digits from the email',
+              : 'Enter the 6 digits we sent you',
         ),
         const SizedBox(height: 13),
         TextFormField(
@@ -305,7 +309,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       _timer?.cancel();
                       _resendIn = 0;
                     }),
-              child: const Text('Change email'),
+              child: Text(_byPhone ? 'Change phone' : 'Change email'),
             ),
           ],
         ),

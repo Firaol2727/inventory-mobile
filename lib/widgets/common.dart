@@ -64,8 +64,11 @@ String? saleSellerLabel(Map sale) {
   if (user == null) return null;
   final fullName = '${user['fullName'] ?? ''}'.trim();
   if (fullName.isNotEmpty) return fullName;
-  final email = '${user['email'] ?? ''}'.trim();
-  return email.isEmpty ? null : email;
+  for (final key in ['email', 'phone']) {
+    final value = '${user[key] ?? ''}'.trim();
+    if (value.isNotEmpty) return value;
+  }
+  return null;
 }
 
 String saleItemsSummary(Map sale) {

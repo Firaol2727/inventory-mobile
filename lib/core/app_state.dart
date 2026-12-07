@@ -15,6 +15,10 @@ class AppState extends ChangeNotifier {
   bool busy = false;
   String? error;
   String? email;
+  String? phone;
+
+  /// How this account is shown (lock screen, account card): email, else phone.
+  String? get accountLabel => email ?? phone;
   String role = 'OWNER';
   int selectedTab = 0;
   Map<String, dynamic> dashboard = {};
@@ -54,6 +58,7 @@ class AppState extends ChangeNotifier {
       if (api.token != null) {
         final claims = _claimsFromToken(api.token!);
         email = claims?['email'] as String?;
+        phone = claims?['phone'] as String?;
         role = claims?['role'] as String? ?? 'OWNER';
         try {
           await refresh();
@@ -73,8 +78,9 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  /// Signs in or signs up. [identifier] is a phone number or an email.
   Future<void> authenticate({
-    required String email,
+    required String identifier,
     required String password,
     required bool register,
     String? fullName,
@@ -83,7 +89,7 @@ class AppState extends ChangeNotifier {
     await _perform(() async {
       final response =
           await api.post(register ? '/auth/register' : '/auth/login', {
-                'email': email.trim(),
+                'identifier': identifier.trim(),
                 'password': password,
                 if (register && (fullName ?? '').trim().isNotEmpty)
                   'fullName': fullName!.trim(),
@@ -91,7 +97,7 @@ class AppState extends ChangeNotifier {
                   'shopName': shopName!.trim(),
               })
               as Map;
-      await _applySession(response, fallbackEmail: email);
+      await _applySession(response);
     });
   }
 
@@ -108,10 +114,32 @@ class AppState extends ChangeNotifier {
     await _applySession(response);
   }
 
-  Future<void> _applySession(Map response, {String? fallbackEmail}) async {
+  /// Adds or changes the phone number or email used to sign in. An empty
+  /// value removes that one; the server keeps at least one.
+  Future<void> updateContact({
+    required String phone,
+    required String email,
+    required String currentPassword,
+  }) async {
+    final user =
+        await api.patch('/auth/me/contact', {
+              'phone': phone.trim(),
+              'email': email.trim(),
+              'currentPassword': currentPassword,
+            })
+            as Map;
+    this.email = user['email'] as String?;
+    this.phone = user['phone'] as String?;
+    notifyListeners();
+  }
+
+  Future<void> _applySession(Map response) async {
     api.token = response['accessToken'] as String;
     final user = response['user'] as Map?;
-    email = user?['email'] as String? ?? fallbackEmail ?? email;
+    if (user != null) {
+      email = user['email'] as String?;
+      phone = user['phone'] as String?;
+    }
     role = user?['role'] as String? ?? 'OWNER';
     selectedTab = 0;
     await tokenStore.write(api.token!);
@@ -136,6 +164,7 @@ class AppState extends ChangeNotifier {
     await appLock?.clear();
     api.token = null;
     email = null;
+    phone = null;
     role = 'OWNER';
     await tokenStore.delete();
     dashboard = {};

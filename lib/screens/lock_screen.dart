@@ -90,9 +90,9 @@ class _LockScreenState extends State<LockScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  widget.state.email == null
+                  widget.state.accountLabel == null
                       ? 'Enter your PIN'
-                      : 'Enter your PIN for ${widget.state.email}',
+                      : 'Enter your PIN for ${widget.state.accountLabel}',
                   textAlign: TextAlign.center,
                   style: const TextStyle(color: muted),
                 ),

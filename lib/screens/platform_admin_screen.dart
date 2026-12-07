@@ -91,7 +91,7 @@ class _PlatformAdminScreenState extends State<PlatformAdminScreen> {
         const SizedBox(height: 5),
         Text('${request['currency']} ${asDouble(request['amount']).toStringAsFixed(2)} · $payer', style: const TextStyle(color: muted, fontSize: 12)),
         Text('Bank/provider: ${request['bankOrProvider'] ?? '—'} · Transaction: ${request['transactionNumber']}', style: const TextStyle(color: muted, fontSize: 12)),
-        Text('Owner: ${request['requestedBy']?['fullName'] ?? request['requestedBy']?['email']}', style: const TextStyle(color: muted, fontSize: 12)),
+        Text('Owner: ${request['requestedBy']?['fullName'] ?? request['requestedBy']?['email'] ?? request['requestedBy']?['phone']}', style: const TextStyle(color: muted, fontSize: 12)),
         const SizedBox(height: 12),
         Row(children: [
           Expanded(child: OutlinedButton.icon(onPressed: () => _review(request, approve: false), icon: const Icon(Icons.close_rounded), label: const Text('Reject'))),

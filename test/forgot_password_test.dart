@@ -50,7 +50,7 @@ Future<AppState> _open(WidgetTester tester, _FakeApi api) async {
   final state = AppState(api, _FakeTokenStore());
   await tester.pumpWidget(MaterialApp(home: AuthScreen(state: state)));
   await tester.enterText(
-    find.widgetWithText(TextFormField, 'Email address'),
+    find.widgetWithText(TextFormField, 'Phone or email'),
     'owner@example.com',
   );
   await tester.tap(find.text('Forgot password?'));
@@ -69,14 +69,16 @@ void main() {
     await tester.tap(find.text('Send code'));
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
 
-    expect(api.posts['/auth/password/forgot'], {'email': 'owner@example.com'});
+    expect(api.posts['/auth/password/forgot'], {
+      'identifier': 'owner@example.com',
+    });
     expect(find.text('Check your email'), findsOneWidget);
     expect(find.text('Send a new code in 60s'), findsOneWidget);
 
     // Validation before calling the server.
     await tester.tap(find.text('Set new password'));
     await tester.pump();
-    expect(find.text('Enter the 6 digits from the email'), findsOneWidget);
+    expect(find.text('Enter the 6 digits we sent you'), findsOneWidget);
     expect(find.text('Use at least 10 characters'), findsOneWidget);
     expect(api.posts.containsKey('/auth/password/reset'), isFalse);
 
@@ -92,12 +94,12 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
 
     expect(api.posts['/auth/password/reset'], {
-      'email': 'owner@example.com',
+      'identifier': 'owner@example.com',
       'code': '123456', // digits only, at most 6
       'password': 'BrandNew-Password1',
     });
     expect(api.posts['/auth/login'], {
-      'email': 'owner@example.com',
+      'identifier': 'owner@example.com',
       'password': 'BrandNew-Password1',
     });
     expect(state.signedIn, isTrue);

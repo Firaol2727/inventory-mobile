@@ -279,7 +279,8 @@ class _PersonCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final name = '${person['name'] ?? person['email'] ?? 'Unknown'}';
+    final name =
+        '${person['name'] ?? person['email'] ?? person['phone'] ?? 'Unknown'}';
     final revenue = asDouble(person['revenue']);
     final share = totalRevenue > 0 ? revenue / totalRevenue : 0.0;
     final isYou = person['isYou'] == true;

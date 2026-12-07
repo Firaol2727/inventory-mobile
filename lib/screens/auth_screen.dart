@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/app_state.dart';
+import '../core/identity.dart';
 import '../widgets/common.dart';
 import 'forgot_password_screen.dart';
 
@@ -12,7 +13,7 @@ class AuthScreen extends StatefulWidget {
 
 class _AuthScreenState extends State<AuthScreen> {
   final _form = GlobalKey<FormState>();
-  final _email = TextEditingController();
+  final _identifier = TextEditingController();
   final _password = TextEditingController();
   final _name = TextEditingController();
   final _shopName = TextEditingController();
@@ -21,7 +22,7 @@ class _AuthScreenState extends State<AuthScreen> {
 
   @override
   void dispose() {
-    _email.dispose();
+    _identifier.dispose();
     _password.dispose();
     _name.dispose();
     _shopName.dispose();
@@ -32,7 +33,7 @@ class _AuthScreenState extends State<AuthScreen> {
     if (!_form.currentState!.validate()) return;
     try {
       await widget.state.authenticate(
-        email: _email.text,
+        identifier: _identifier.text,
         password: _password.text,
         register: _register,
         fullName: _name.text,
@@ -97,7 +98,7 @@ class _AuthScreenState extends State<AuthScreen> {
                         textCapitalization: TextCapitalization.words,
                         decoration: const InputDecoration(
                           labelText: 'Your name',
-                          prefixIcon: Icon(Icons.person_outline_rounded),
+                          prefixIcon: Icon(Icons.badge_outlined),
                         ),
                         validator: (value) => (value ?? '').trim().isEmpty
                             ? 'Enter your name'
@@ -115,19 +116,23 @@ class _AuthScreenState extends State<AuthScreen> {
                       const SizedBox(height: 13),
                     ],
                     TextFormField(
-                      controller: _email,
+                      controller: _identifier,
                       keyboardType: TextInputType.emailAddress,
+                      autocorrect: false,
                       autofillHints: const [
                         AutofillHints.username,
+                        AutofillHints.telephoneNumber,
                         AutofillHints.email,
                       ],
-                      decoration: const InputDecoration(
-                        labelText: 'Email address',
-                        prefixIcon: Icon(Icons.mail_outline_rounded),
+                      decoration: InputDecoration(
+                        labelText: 'Phone or email',
+                        hintText: '0911 223 344 or name@example.com',
+                        helperText: _register
+                            ? 'You can add the other one later'
+                            : null,
+                        prefixIcon: const Icon(Icons.person_outline_rounded),
                       ),
-                      validator: (value) => (value ?? '').contains('@')
-                          ? null
-                          : 'Enter a valid email address',
+                      validator: validateIdentifier,
                     ),
                     const SizedBox(height: 13),
                     TextFormField(
@@ -168,7 +173,7 @@ class _AuthScreenState extends State<AuthScreen> {
                                     MaterialPageRoute(
                                       builder: (_) => ForgotPasswordScreen(
                                         state: state,
-                                        initialEmail: _email.text,
+                                        initialIdentifier: _identifier.text,
                                       ),
                                     ),
                                   );
