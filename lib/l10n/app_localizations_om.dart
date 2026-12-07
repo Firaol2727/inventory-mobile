@@ -1127,6 +1127,9 @@ class AppLocalizationsOm extends AppLocalizations {
   String get moreCategoryAdded => 'Gosni dabalameera';
 
   @override
+  String get notificationView => 'Ilaali';
+
+  @override
   String get offlineBannerTitle => 'Interneetii hin qabdan';
 
   @override

@@ -2032,6 +2032,12 @@ abstract class AppLocalizations {
   /// **'Category added'**
   String get moreCategoryAdded;
 
+  /// Button on the banner shown when a sale notification arrives while Koo is open; opens Sales.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get notificationView;
+
   /// No description provided for @offlineBannerTitle.
   ///
   /// In en, this message translates to:

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Koo mark for the status bar (notifications). Same glyph as ic_launcher_monochrome, filling a 24dp icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <group android:translateX="-2" android:translateY="-1">
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="13" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M40,28V92 M46,70L82,94 M42,64L84,32 M64,32H84V52" />
+    </group>
+</vector>

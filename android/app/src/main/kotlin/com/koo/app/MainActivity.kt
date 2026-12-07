@@ -1,5 +1,9 @@
 package com.koo.app
 
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.os.Build
+import android.os.Bundle
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
@@ -17,6 +21,19 @@ class MainActivity : FlutterActivity() {
   private val prefsName = "koo_secure"
   private val tokenKey = "access_token"
   private val keyAlias = "koo_token_key"
+
+  override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    createSalesChannel()
+  }
+
+  /** Channel for "your staff made a sale" notifications (Android 8+), shown in the phone's settings. */
+  private fun createSalesChannel() {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+    val channel = NotificationChannel("sales", getString(R.string.sales_channel_name), NotificationManager.IMPORTANCE_HIGH)
+    channel.description = getString(R.string.sales_channel_description)
+    getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+  }
 
   override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
     super.configureFlutterEngine(flutterEngine)

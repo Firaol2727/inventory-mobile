@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notification channel, shown in the phone's notification settings for Koo. -->
+    <string name="sales_channel_name">Sales</string>
+    <string name="sales_channel_description">When your staff make a sale</string>
+</resources>

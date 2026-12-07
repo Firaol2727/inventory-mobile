@@ -2,11 +2,12 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart' show Locale;
+import 'package:flutter/widgets.dart' show Locale, WidgetsBinding;
 import '../l10n/l10n.dart';
 import 'api_client.dart';
 import 'app_lock.dart';
 import 'offline_store.dart';
+import 'push.dart';
 import 'secure_store.dart';
 import 'token_store.dart';
 
@@ -18,6 +19,7 @@ class AppState extends ChangeNotifier {
     this.settings,
     this.offline,
     this.retryInterval,
+    this.push,
   }) {
     api.onReachable = _onReachable;
   }
@@ -30,6 +32,14 @@ class AppState extends ChangeNotifier {
   /// How often to try again while offline or while sales wait to sync
   /// (null: only when asked, e.g. on pull-to-refresh or when the app reopens).
   final Duration? retryInterval;
+
+  /// Push notifications (null in tests): owners hear about their staff's sales.
+  final PushMessaging? push;
+
+  /// The address and language last given to the server for this phone.
+  String? _deviceToken;
+  String? _deviceLanguage;
+  StreamSubscription<String>? _tokenRefreshes;
 
   /// Optional local PIN lock (null in tests).
   final AppLock? appLock;
@@ -295,9 +305,13 @@ class AppState extends ChangeNotifier {
     } catch (_) {
       // Still applies for this session.
     }
+    // Notifications are written in the app's language.
+    unawaited(registerDevice());
   }
 
   Future<void> signOut() async {
+    // Stop this phone's notifications for the account first (needs the token).
+    await _unregisterDevice();
     // The PIN belongs to this sign-in; the next account starts without one.
     await appLock?.clear();
     _retryTimer?.cancel();
@@ -362,6 +376,7 @@ class AppState extends ChangeNotifier {
     _updateRetryTimer();
     notifyListeners();
     await _saveCache();
+    unawaited(registerDevice());
   }
 
   Future<void> _fetchAll() async {
@@ -703,7 +718,93 @@ class AppState extends ChangeNotifier {
   @override
   void dispose() {
     _retryTimer?.cancel();
+    _tokenRefreshes?.cancel();
     super.dispose();
+  }
+
+  // ------------------------------------------------------ Push notifications
+
+  /// The app language for notifications: the one picked in Koo, else the
+  /// phone's (when Koo has it), else English.
+  String get _notificationLanguage {
+    final code =
+        locale.value?.languageCode ??
+        WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+    return const ['en', 'am', 'om'].contains(code) ? code : 'en';
+  }
+
+  /// Tells the server where to send this account's notifications. Owners are
+  /// asked to allow notifications. Without internet nothing happens; it is
+  /// tried again after the next successful refresh.
+  Future<void> registerDevice() async {
+    final push = this.push;
+    if (push == null || !signedIn || role == 'SUPERADMIN') return;
+    try {
+      _tokenRefreshes ??= push.tokenRefreshes.listen((_) {
+        _deviceToken = null;
+        unawaited(registerDevice());
+      });
+      if (isOwner) await push.requestPermission();
+      final token = await push.token();
+      final language = _notificationLanguage;
+      if (token == null || !signedIn) return;
+      if (token == _deviceToken && language == _deviceLanguage) return;
+      await api.post('/devices', {
+        'token': token,
+        'platform': push.platform,
+        'language': language,
+      });
+      _deviceToken = token;
+      _deviceLanguage = language;
+    } catch (exception) {
+      debugPrint('Koo push: could not register this phone: $exception');
+    }
+  }
+
+  /// On sign-out: the server forgets this phone, and its address is replaced
+  /// so nothing more arrives for this account, even if the server missed it.
+  Future<void> _unregisterDevice() async {
+    final push = this.push;
+    final token = _deviceToken;
+    _deviceToken = null;
+    _deviceLanguage = null;
+    if (push == null) return;
+    try {
+      if (token != null && api.token != null) {
+        await api
+            .post('/devices/remove', {'token': token})
+            .timeout(const Duration(seconds: 4));
+      }
+    } catch (_) {}
+    try {
+      await push.deleteToken().timeout(const Duration(seconds: 4));
+    } catch (_) {}
+  }
+
+  /// A notification was tapped: show its shop's sales.
+  Future<void> openNotification(Map<String, String> data) async {
+    if (!signedIn || role == 'SUPERADMIN') return;
+    final shopId = data['shopId'];
+    try {
+      final otherShop =
+          shopId != null &&
+          shopId != _shopId &&
+          shops.any((shop) => shop is Map && '${shop['id']}' == shopId);
+      if (otherShop) {
+        await switchShop(shopId);
+      } else {
+        await refresh();
+      }
+    } catch (_) {
+      // The saved data still shows; errors appear where data is used.
+    }
+    setTab(isOwner ? 2 : 0);
+  }
+
+  /// A notification arrived while Koo is open: load the new sale.
+  Future<void> notificationReceived(Map<String, String> data) async {
+    if (!signedIn || data['shopId'] != _shopId) return;
+    await checkConnection();
   }
 
   // ---------------------------------------------------- Saved on this phone

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "203369227013",
+    "project_id": "koo-tracker-app",
+    "storage_bucket": "koo-tracker-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:203369227013:android:7b53c8781bf94d930b4d6c",
+        "android_client_info": {
+          "package_name": "com.koo.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDjnkxXB3h6wXs_7SqOZu-HJ6DBVpLgmzY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

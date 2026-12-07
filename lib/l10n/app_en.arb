@@ -624,6 +624,10 @@
   "moreSaveCategory": "Save category",
   "moreCategoryUpdated": "Category updated",
   "moreCategoryAdded": "Category added",
+  "notificationView": "View",
+  "@notificationView": {
+    "description": "Button on the banner shown when a sale notification arrives while Koo is open; opens Sales."
+  },
   "offlineBannerTitle": "You're offline",
   "offlineBannerBody": "You can keep selling. Sales are saved on this phone and sent when you're back online.",
   "offlineLastUpdated": "Last updated {time}",

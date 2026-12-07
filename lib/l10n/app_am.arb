@@ -322,6 +322,7 @@
   "moreSaveCategory": "ምድቡን አስቀምጥ",
   "moreCategoryUpdated": "ምድቡ ተስተካክሏል",
   "moreCategoryAdded": "ምድቡ ተጨምሯል",
+  "notificationView": "ይመልከቱ",
   "offlineBannerTitle": "ከኢንተርኔት ውጪ ነዎት",
   "offlineBannerBody": "መሸጥ መቀጠል ይችላሉ። ሽያጮች በዚህ ስልክ ላይ ይቀመጣሉ፤ ኢንተርኔት ሲመለስ ይላካሉ።",
   "offlineLastUpdated": "መጨረሻ የተዘመነው {time}",

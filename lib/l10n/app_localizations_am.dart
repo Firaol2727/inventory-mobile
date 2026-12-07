@@ -1092,6 +1092,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get moreCategoryAdded => 'ምድቡ ተጨምሯል';
 
   @override
+  String get notificationView => 'ይመልከቱ';
+
+  @override
   String get offlineBannerTitle => 'ከኢንተርኔት ውጪ ነዎት';
 
   @override

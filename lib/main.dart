@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'core/api_client.dart';
 import 'core/app_lock.dart';
 import 'core/secure_store.dart';
 import 'core/app_state.dart';
 import 'core/offline_store.dart';
+import 'core/push.dart';
 import 'core/token_store.dart';
 import 'l10n/l10n.dart';
 import 'screens/auth_screen.dart';
@@ -28,9 +30,14 @@ void main() {
     settings: ChannelSecureStore(),
     offline: FileOfflineStore(),
     retryInterval: const Duration(seconds: 30),
+    push: FirebasePushMessaging(),
   );
   runApp(InventoryApp(state: state));
-  state.initialize();
+  state.initialize().then((_) async {
+    // Koo was opened by tapping a notification.
+    final note = await state.push?.launchNote();
+    if (note != null) await state.openNotification(note.data);
+  });
 }
 
 class InventoryApp extends StatefulWidget {
@@ -44,17 +51,61 @@ class InventoryApp extends StatefulWidget {
 class _InventoryAppState extends State<InventoryApp>
     with WidgetsBindingObserver {
   AppState get state => widget.state;
+  final _messenger = GlobalKey<ScaffoldMessengerState>();
+  final List<StreamSubscription<PushNote>> _pushSubscriptions = [];
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    final push = state.push;
+    if (push != null) {
+      _pushSubscriptions
+        ..add(push.received.listen(_showNote))
+        ..add(push.opened.listen((note) => state.openNotification(note.data)));
+    }
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    for (final subscription in _pushSubscriptions) {
+      subscription.cancel();
+    }
     super.dispose();
+  }
+
+  /// The phone shows no notification while Koo is open, so show a banner.
+  void _showNote(PushNote note) {
+    if (!state.signedIn) return;
+    unawaited(state.notificationReceived(note.data));
+    final messenger = _messenger.currentState;
+    final context = _messenger.currentContext;
+    if (messenger == null || context == null) return;
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 6),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if ((note.title ?? '').isNotEmpty)
+                Text(
+                  note.title!,
+                  style: const TextStyle(fontWeight: FontWeight.w800),
+                ),
+              if ((note.body ?? '').isNotEmpty) Text(note.body!),
+            ],
+          ),
+          action: SnackBarAction(
+            label: context.l10n.notificationView,
+            onPressed: () => state.openNotification(note.data),
+          ),
+        ),
+      );
   }
 
   @override
@@ -128,6 +179,7 @@ class _InventoryAppState extends State<InventoryApp>
 
   Widget _app(Locale? locale) => MaterialApp(
     onGenerateTitle: (context) => context.l10n.appTitle,
+    scaffoldMessengerKey: _messenger,
     debugShowCheckedModeBanner: false,
     theme: _theme,
     locale: locale,

@@ -1,0 +1,6 @@
+{
+  "notificationView": "View",
+  "@notificationView": {
+    "description": "Button on the banner shown when a sale notification arrives while Koo is open; opens Sales."
+  }
+}

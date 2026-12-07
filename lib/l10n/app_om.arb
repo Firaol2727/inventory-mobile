@@ -322,6 +322,7 @@
   "moreSaveCategory": "Gosa olkaa'i",
   "moreCategoryUpdated": "Gosni haaromfameera",
   "moreCategoryAdded": "Gosni dabalameera",
+  "notificationView": "Ilaali",
   "offlineBannerTitle": "Interneetii hin qabdan",
   "offlineBannerBody": "Gurguruu itti fufuu dandeessu. Gurgurtaan bilbila kana irratti olkaa'amee yeroo interneetiin deebi'u ergama.",
   "offlineLastUpdated": "Yeroo dhumaaf kan haaromfame {time}",

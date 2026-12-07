@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Koo brand green, used to tint notification icons. -->
+    <color name="koo_green">#177E73</color>
+</resources>

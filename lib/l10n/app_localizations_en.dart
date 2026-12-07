@@ -1107,6 +1107,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moreCategoryAdded => 'Category added';
 
   @override
+  String get notificationView => 'View';
+
+  @override
   String get offlineBannerTitle => 'You\'re offline';
 
   @override
