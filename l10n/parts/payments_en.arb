@@ -1,0 +1,49 @@
+{
+  "paymentAccountsTitle": "Where to pay",
+  "paymentAccountsHint": "Send the plan price to one of these accounts, then enter the transaction number from your receipt.",
+  "paymentCopy": "Copy number",
+  "paymentCopied": "{name} number copied",
+  "@paymentCopied": {
+    "description": "Shown after copying a payment account number.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Telebirr"
+      }
+    }
+  },
+  "paymentSendTo": "Send {amount} to:",
+  "@paymentSendTo": {
+    "description": "Above the payment accounts in the \"I have paid\" dialog.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "ETB 500.00"
+      }
+    }
+  },
+  "paymentPaidWith": "Paid with",
+  "paymentOther": "Other",
+  "adminPaymentAccountsSection": "Payment accounts",
+  "adminPaymentAccountsHint": "Shop owners see the accounts that are switched on when they pay for a plan.",
+  "adminAccountNotSet": "Not set up yet",
+  "adminAccountShown": "Shown to owners",
+  "adminAccountHidden": "Hidden from owners",
+  "adminAccountTitle": "{name} account",
+  "@adminAccountTitle": {
+    "description": "Title of the dialog that edits a payment account.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Telebirr"
+      }
+    }
+  },
+  "adminAccountNumberTelebirr": "Telebirr number or merchant ID",
+  "adminAccountNumberCbe": "CBE account number",
+  "adminAccountName": "Account name",
+  "adminAccountShow": "Show to shop owners",
+  "adminAccountNeedsDetails": "Enter the account name and number first.",
+  "adminSaveAccount": "Save account",
+  "adminAccountSaved": "Account saved"
+}

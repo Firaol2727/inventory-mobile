@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../core/app_state.dart';
 import '../l10n/l10n.dart';
 import '../widgets/common.dart';
+import '../widgets/payment_account_tile.dart';
 
 class SubscriptionScreen extends StatefulWidget {
   const SubscriptionScreen({super.key, required this.state});
@@ -15,6 +16,9 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
   Map<String, dynamic> _subscription = {};
   List<dynamic> _plans = [];
   List<dynamic> _requests = [];
+
+  /// Koo's Telebirr / CBE accounts to pay into (empty when none are set up).
+  List<dynamic> _accounts = [];
   bool _loading = true;
   String? _error;
 
@@ -34,12 +38,17 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
         widget.state.api.get('/shops/me/subscription'),
         widget.state.api.get('/shops/plans'),
         widget.state.api.get('/shops/me/payment-requests'),
+        // Optional: the page still works if the accounts can't be loaded.
+        widget.state.api
+            .get('/shops/payment-accounts')
+            .catchError((_) => <dynamic>[]),
       ]);
       if (!mounted) return;
       setState(() {
         _subscription = Map<String, dynamic>.from(results[0] as Map);
         _plans = List<dynamic>.from(results[1] as List);
         _requests = List<dynamic>.from(results[2] as List);
+        _accounts = List<dynamic>.from(results[3] as List? ?? const []);
       });
     } catch (error) {
       if (mounted) setState(() => _error = '$error');
@@ -84,6 +93,25 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                           ),
                         ),
                       _currentPlanCard(),
+                      if (_accounts.isNotEmpty) ...[
+                        const SizedBox(height: 20),
+                        SectionTitle(l10n.paymentAccountsTitle),
+                        const SizedBox(height: 4),
+                        Text(
+                          l10n.paymentAccountsHint,
+                          style: const TextStyle(
+                            color: muted,
+                            fontSize: 12,
+                            height: 1.4,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        for (final account in _accounts)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: PaymentAccountTile(account: account as Map),
+                          ),
+                      ],
                       const SizedBox(height: 20),
                       SectionTitle(l10n.subscriptionChoosePlan),
                       const SizedBox(height: 10),
@@ -183,12 +211,17 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
               ],
             ),
           ),
-          Text(
-            _statusLabel(status).toUpperCase(),
-            style: const TextStyle(
-              color: green,
-              fontWeight: FontWeight.w800,
-              fontSize: 11,
+          const SizedBox(width: 8),
+          // Long status names (e.g. in Afaan Oromo) wrap instead of overflowing.
+          Flexible(
+            child: Text(
+              _statusLabel(status).toUpperCase(),
+              textAlign: TextAlign.end,
+              style: const TextStyle(
+                color: green,
+                fontWeight: FontWeight.w800,
+                fontSize: 11,
+              ),
             ),
           ),
         ],
@@ -327,7 +360,11 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
   Future<void> _submitPayment(Map plan) async {
     final submitted = await showDialog<bool>(
       context: context,
-      builder: (_) => _PaymentRequestDialog(state: widget.state, plan: plan),
+      builder: (_) => _PaymentRequestDialog(
+        state: widget.state,
+        plan: plan,
+        accounts: _accounts,
+      ),
     );
     if (submitted == true && mounted) {
       await _load();
@@ -337,9 +374,14 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
 }
 
 class _PaymentRequestDialog extends StatefulWidget {
-  const _PaymentRequestDialog({required this.state, required this.plan});
+  const _PaymentRequestDialog({
+    required this.state,
+    required this.plan,
+    this.accounts = const [],
+  });
   final AppState state;
   final Map plan;
+  final List<dynamic> accounts;
   @override
   State<_PaymentRequestDialog> createState() => _PaymentRequestDialogState();
 }
@@ -350,7 +392,26 @@ class _PaymentRequestDialogState extends State<_PaymentRequestDialog> {
   final _provider = TextEditingController();
   final _transaction = TextEditingController();
   String _channel = 'bank_transfer';
+
+  /// The Koo account paid into ('telebirr', 'cbe'), or null for "Other".
+  String? _method;
   bool _saving = false;
+
+  Map? get _account {
+    for (final raw in widget.accounts) {
+      if (raw is Map && raw['method'] == _method) return raw;
+    }
+    return null;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.accounts.isNotEmpty) {
+      _method = '${(widget.accounts.first as Map)['method']}';
+    }
+  }
+
   String? _error;
 
   @override
@@ -364,6 +425,9 @@ class _PaymentRequestDialogState extends State<_PaymentRequestDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final amount =
+        '${widget.plan['currency']} ${asDouble(widget.plan['price']).toStringAsFixed(2)}';
+    final other = _account == null;
     return AlertDialog(
       title: Text(l10n.subscriptionSubmitPayment),
       content: SingleChildScrollView(
@@ -372,12 +436,67 @@ class _PaymentRequestDialogState extends State<_PaymentRequestDialog> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                l10n.subscriptionPlanTotal(
-                  '${widget.plan['currency']} ${asDouble(widget.plan['price']).toStringAsFixed(2)}',
+              if (widget.accounts.isEmpty)
+                Text(
+                  l10n.subscriptionPlanTotal(amount),
+                  style: const TextStyle(
+                    color: ink,
+                    fontWeight: FontWeight.w700,
+                  ),
+                )
+              else ...[
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    l10n.paymentSendTo(amount),
+                    style: const TextStyle(
+                      color: ink,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
                 ),
-                style: const TextStyle(color: ink, fontWeight: FontWeight.w700),
-              ),
+                const SizedBox(height: 8),
+                for (final account in widget.accounts)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: PaymentAccountTile(
+                      account: account as Map,
+                      dense: true,
+                    ),
+                  ),
+                const SizedBox(height: 8),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    l10n.paymentPaidWith,
+                    style: const TextStyle(color: muted, fontSize: 12),
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    children: [
+                      for (final account in widget.accounts)
+                        ChoiceChip(
+                          label: Text(
+                            paymentMethodName((account as Map)['method']),
+                          ),
+                          selected: _method == account['method'],
+                          onSelected: (_) =>
+                              setState(() => _method = '${account['method']}'),
+                        ),
+                      ChoiceChip(
+                        label: Text(l10n.paymentOther),
+                        selected: other,
+                        onSelected: (_) => setState(() => _method = null),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
               const SizedBox(height: 12),
               TextFormField(
                 controller: _payer,
@@ -386,38 +505,40 @@ class _PaymentRequestDialogState extends State<_PaymentRequestDialog> {
                 ),
                 validator: _required,
               ),
-              const SizedBox(height: 10),
-              DropdownButtonFormField<String>(
-                initialValue: _channel,
-                decoration: InputDecoration(
-                  labelText: l10n.subscriptionPaymentChannel,
+              if (other) ...[
+                const SizedBox(height: 10),
+                DropdownButtonFormField<String>(
+                  initialValue: _channel,
+                  decoration: InputDecoration(
+                    labelText: l10n.subscriptionPaymentChannel,
+                  ),
+                  items: [
+                    DropdownMenuItem(
+                      value: 'bank_transfer',
+                      child: Text(l10n.subscriptionChannelBank),
+                    ),
+                    DropdownMenuItem(
+                      value: 'mobile_money',
+                      child: Text(l10n.subscriptionChannelMobileMoney),
+                    ),
+                    DropdownMenuItem(
+                      value: 'other',
+                      child: Text(l10n.subscriptionChannelOther),
+                    ),
+                  ],
+                  onChanged: (value) {
+                    if (value != null) setState(() => _channel = value);
+                  },
                 ),
-                items: [
-                  DropdownMenuItem(
-                    value: 'bank_transfer',
-                    child: Text(l10n.subscriptionChannelBank),
+                const SizedBox(height: 10),
+                TextFormField(
+                  controller: _provider,
+                  decoration: InputDecoration(
+                    labelText: l10n.subscriptionProviderName,
                   ),
-                  DropdownMenuItem(
-                    value: 'mobile_money',
-                    child: Text(l10n.subscriptionChannelMobileMoney),
-                  ),
-                  DropdownMenuItem(
-                    value: 'other',
-                    child: Text(l10n.subscriptionChannelOther),
-                  ),
-                ],
-                onChanged: (value) {
-                  if (value != null) setState(() => _channel = value);
-                },
-              ),
-              const SizedBox(height: 10),
-              TextFormField(
-                controller: _provider,
-                decoration: InputDecoration(
-                  labelText: l10n.subscriptionProviderName,
+                  validator: _required,
                 ),
-                validator: _required,
-              ),
+              ],
               const SizedBox(height: 10),
               TextFormField(
                 controller: _transaction,
@@ -475,8 +596,11 @@ class _PaymentRequestDialogState extends State<_PaymentRequestDialog> {
       await widget.state.api.post('/shops/me/payment-requests', {
         'planKey': widget.plan['key'],
         'payerName': _payer.text.trim(),
-        'paymentChannel': _channel,
-        'bankOrProvider': _provider.text.trim(),
+        // Paid into one of Koo's accounts: its channel and name, not typed.
+        'paymentChannel': _account?['paymentChannel'] ?? _channel,
+        'bankOrProvider': _account == null
+            ? _provider.text.trim()
+            : paymentMethodName(_account!['method']),
         'transactionNumber': _transaction.text.trim(),
       });
       if (mounted) Navigator.pop(context, true);

@@ -1219,6 +1219,75 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offlineSignOut => 'Sign out';
 
   @override
+  String get paymentAccountsTitle => 'Where to pay';
+
+  @override
+  String get paymentAccountsHint =>
+      'Send the plan price to one of these accounts, then enter the transaction number from your receipt.';
+
+  @override
+  String get paymentCopy => 'Copy number';
+
+  @override
+  String paymentCopied(String name) {
+    return '$name number copied';
+  }
+
+  @override
+  String paymentSendTo(String amount) {
+    return 'Send $amount to:';
+  }
+
+  @override
+  String get paymentPaidWith => 'Paid with';
+
+  @override
+  String get paymentOther => 'Other';
+
+  @override
+  String get adminPaymentAccountsSection => 'Payment accounts';
+
+  @override
+  String get adminPaymentAccountsHint =>
+      'Shop owners see the accounts that are switched on when they pay for a plan.';
+
+  @override
+  String get adminAccountNotSet => 'Not set up yet';
+
+  @override
+  String get adminAccountShown => 'Shown to owners';
+
+  @override
+  String get adminAccountHidden => 'Hidden from owners';
+
+  @override
+  String adminAccountTitle(String name) {
+    return '$name account';
+  }
+
+  @override
+  String get adminAccountNumberTelebirr => 'Telebirr number or merchant ID';
+
+  @override
+  String get adminAccountNumberCbe => 'CBE account number';
+
+  @override
+  String get adminAccountName => 'Account name';
+
+  @override
+  String get adminAccountShow => 'Show to shop owners';
+
+  @override
+  String get adminAccountNeedsDetails =>
+      'Enter the account name and number first.';
+
+  @override
+  String get adminSaveAccount => 'Save account';
+
+  @override
+  String get adminAccountSaved => 'Account saved';
+
+  @override
   String reportsOnlyYourSales(String range) {
     return 'Only sales you made · $range';
   }

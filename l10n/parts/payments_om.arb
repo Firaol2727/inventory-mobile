@@ -1,0 +1,22 @@
+{
+  "paymentAccountsTitle": "Herrega itti kaffaltan",
+  "paymentAccountsHint": "Gatii karooraa herrega kana keessaa tokkotti ergaa, achiis lakkoofsa daldalaa nagahee keessan irraa galchaa.",
+  "paymentCopy": "Lakkoofsa garagalchi",
+  "paymentCopied": "Lakkoofsi {name} garagalfameera",
+  "paymentSendTo": "{amount} asitti ergaa:",
+  "paymentPaidWith": "Kan ittiin kaffaltan",
+  "paymentOther": "Kan biraa",
+  "adminPaymentAccountsSection": "Herrega kaffaltii",
+  "adminPaymentAccountsHint": "Abbootiin suuqii yeroo karoora kaffalan herrega banaa ta'e ni argu.",
+  "adminAccountNotSet": "Ammallee hin qophoofne",
+  "adminAccountShown": "Abbootiif ni mul'ata",
+  "adminAccountHidden": "Abbootii jalaa dhokateera",
+  "adminAccountTitle": "Herrega {name}",
+  "adminAccountNumberTelebirr": "Lakkoofsa Telebirr ykn ID daldalaa",
+  "adminAccountNumberCbe": "Lakkoofsa herrega CBE",
+  "adminAccountName": "Maqaa herregaa",
+  "adminAccountShow": "Abbootii suuqiitiif agarsiisi",
+  "adminAccountNeedsDetails": "Dura maqaa fi lakkoofsa herregaa galchaa.",
+  "adminSaveAccount": "Herrega olkaa'i",
+  "adminAccountSaved": "Herregni olkaa'ameera"
+}

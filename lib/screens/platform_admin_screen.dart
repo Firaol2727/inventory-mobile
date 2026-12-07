@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../core/app_state.dart';
 import '../l10n/l10n.dart';
 import '../widgets/common.dart';
+import '../widgets/payment_account_tile.dart';
 
 class PlatformAdminScreen extends StatefulWidget {
   const PlatformAdminScreen({super.key, required this.state});
@@ -14,6 +15,9 @@ class PlatformAdminScreen extends StatefulWidget {
 class _PlatformAdminScreenState extends State<PlatformAdminScreen> {
   List<dynamic> _plans = [];
   List<dynamic> _requests = [];
+
+  /// Koo's Telebirr and CBE accounts (always both, set up or not).
+  List<dynamic> _accounts = [];
   bool _loading = true;
   String? _error;
 
@@ -35,11 +39,13 @@ class _PlatformAdminScreenState extends State<PlatformAdminScreen> {
           '/platform/payment-requests',
           query: {'status': 'pending'},
         ),
+        widget.state.api.get('/platform/payment-accounts'),
       ]);
       if (!mounted) return;
       setState(() {
         _plans = List<dynamic>.from(results[0] as List);
         _requests = List<dynamic>.from(results[1] as List);
+        _accounts = List<dynamic>.from(results[2] as List);
       });
     } catch (error) {
       if (mounted) setState(() => _error = '$error');
@@ -75,6 +81,15 @@ class _PlatformAdminScreenState extends State<PlatformAdminScreen> {
                       style: const TextStyle(color: Color(0xffa63f39)),
                     ),
                   ),
+                SectionTitle(l10n.adminPaymentAccountsSection),
+                const SizedBox(height: 4),
+                Text(
+                  l10n.adminPaymentAccountsHint,
+                  style: const TextStyle(color: muted, fontSize: 12),
+                ),
+                const SizedBox(height: 10),
+                ..._accounts.map((raw) => _accountCard(raw as Map)),
+                const SizedBox(height: 18),
                 SectionTitle(l10n.adminPlansSection),
                 const SizedBox(height: 10),
                 if (_plans.isEmpty && _loading)
@@ -218,6 +233,71 @@ class _PlatformAdminScreenState extends State<PlatformAdminScreen> {
         ),
       ),
     );
+  }
+
+  Widget _accountCard(Map account) {
+    final l10n = context.l10n;
+    final number = '${account['accountNumber'] ?? ''}';
+    final active = account['active'] == true;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: SurfaceCard(
+        padding: const EdgeInsets.all(14),
+        child: InkWell(
+          onTap: () => _editAccount(account),
+          child: Row(
+            children: [
+              paymentMethodMark(account['method']),
+              const SizedBox(width: 11),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      paymentMethodName(account['method']),
+                      style: const TextStyle(
+                        color: ink,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    Text(
+                      number.isEmpty
+                          ? l10n.adminAccountNotSet
+                          : [
+                              number,
+                              if ('${account['accountName'] ?? ''}'.isNotEmpty)
+                                '${account['accountName']}',
+                            ].join(' · '),
+                      style: const TextStyle(color: muted, fontSize: 12),
+                    ),
+                    Text(
+                      active ? l10n.adminAccountShown : l10n.adminAccountHidden,
+                      style: TextStyle(
+                        color: active ? green : muted,
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(Icons.edit_outlined, color: muted, size: 20),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _editAccount(Map account) async {
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (_) => _AccountEditor(account: account, state: widget.state),
+    );
+    if (saved == true && mounted) {
+      await _load();
+      if (mounted) showMessage(context, context.l10n.adminAccountSaved);
+    }
   }
 
   Future<void> _editPlan(Map plan) async {
@@ -384,6 +464,129 @@ class _PlanEditorState extends State<_PlanEditor> {
             'price': double.parse(_price.text.trim()),
             'currency': _currency.text.trim().toUpperCase(),
             'paymentInstructions': _instructions.text.trim(),
+            'active': _active,
+          });
+      if (mounted) Navigator.pop(context, true);
+    } catch (error) {
+      if (mounted) setState(() => _error = '$error');
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+}
+
+/// Edits Koo's Telebirr or CBE account that owners pay into.
+class _AccountEditor extends StatefulWidget {
+  const _AccountEditor({required this.account, required this.state});
+  final Map account;
+  final AppState state;
+  @override
+  State<_AccountEditor> createState() => _AccountEditorState();
+}
+
+class _AccountEditorState extends State<_AccountEditor> {
+  late final TextEditingController _number;
+  late final TextEditingController _name;
+  late bool _active;
+  bool _saving = false;
+  String? _error;
+
+  bool get _telebirr => widget.account['method'] == 'telebirr';
+
+  @override
+  void initState() {
+    super.initState();
+    _number = TextEditingController(
+      text: '${widget.account['accountNumber'] ?? ''}',
+    );
+    _name = TextEditingController(
+      text: '${widget.account['accountName'] ?? ''}',
+    );
+    // A new account is meant to be shown; an existing one keeps its setting.
+    _active = _number.text.isEmpty || widget.account['active'] == true;
+  }
+
+  @override
+  void dispose() {
+    _number.dispose();
+    _name.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(
+        l10n.adminAccountTitle(paymentMethodName(widget.account['method'])),
+      ),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              key: const ValueKey('account-number'),
+              controller: _number,
+              keyboardType: TextInputType.phone,
+              decoration: InputDecoration(
+                labelText: _telebirr
+                    ? l10n.adminAccountNumberTelebirr
+                    : l10n.adminAccountNumberCbe,
+              ),
+            ),
+            const SizedBox(height: 10),
+            TextField(
+              key: const ValueKey('account-name'),
+              controller: _name,
+              textCapitalization: TextCapitalization.words,
+              decoration: InputDecoration(labelText: l10n.adminAccountName),
+            ),
+            SwitchListTile(
+              value: _active,
+              onChanged: (value) => setState(() => _active = value),
+              title: Text(l10n.adminAccountShow),
+              contentPadding: EdgeInsets.zero,
+            ),
+            if (_error != null)
+              Text(_error!, style: const TextStyle(color: Color(0xffa63f39))),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: _saving ? null : () => Navigator.pop(context),
+          child: Text(l10n.cancel),
+        ),
+        FilledButton(
+          onPressed: _saving ? null : _save,
+          child: _saving
+              ? const SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : Text(l10n.adminSaveAccount),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _save() async {
+    final number = _number.text.trim();
+    final name = _name.text.trim();
+    if (_active && (number.isEmpty || name.isEmpty)) {
+      setState(() => _error = context.l10n.adminAccountNeedsDetails);
+      return;
+    }
+    setState(() {
+      _saving = true;
+      _error = null;
+    });
+    try {
+      await widget.state.api
+          .put('/platform/payment-accounts/${widget.account['method']}', {
+            'accountNumber': number.isEmpty ? null : number,
+            'accountName': name.isEmpty ? null : name,
             'active': _active,
           });
       if (mounted) Navigator.pop(context, true);

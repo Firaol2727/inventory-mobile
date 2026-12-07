@@ -1193,6 +1193,73 @@ class AppLocalizationsAm extends AppLocalizations {
   String get offlineSignOut => 'ውጣ';
 
   @override
+  String get paymentAccountsTitle => 'የሚከፍሉበት ሂሳብ';
+
+  @override
+  String get paymentAccountsHint =>
+      'የዕቅዱን ዋጋ ከእነዚህ ሂሳቦች ወደ አንዱ ይላኩ፤ ከዚያ በደረሰኝዎ ላይ ያለውን የግብይት ቁጥር ያስገቡ።';
+
+  @override
+  String get paymentCopy => 'ቁጥሩን ቅዳ';
+
+  @override
+  String paymentCopied(String name) {
+    return 'የ$name ቁጥር ተቀድቷል';
+  }
+
+  @override
+  String paymentSendTo(String amount) {
+    return '$amount ወደዚህ ይላኩ፦';
+  }
+
+  @override
+  String get paymentPaidWith => 'የከፈሉበት';
+
+  @override
+  String get paymentOther => 'ሌላ';
+
+  @override
+  String get adminPaymentAccountsSection => 'የክፍያ ሂሳቦች';
+
+  @override
+  String get adminPaymentAccountsHint => 'የሱቅ ባለቤቶች ለዕቅድ ሲከፍሉ የበሩትን ሂሳቦች ያያሉ።';
+
+  @override
+  String get adminAccountNotSet => 'ገና አልተዘጋጀም';
+
+  @override
+  String get adminAccountShown => 'ለባለቤቶች ይታያል';
+
+  @override
+  String get adminAccountHidden => 'ከባለቤቶች ተደብቋል';
+
+  @override
+  String adminAccountTitle(String name) {
+    return 'የ$name ሂሳብ';
+  }
+
+  @override
+  String get adminAccountNumberTelebirr => 'የቴሌብር ቁጥር ወይም የነጋዴ መለያ';
+
+  @override
+  String get adminAccountNumberCbe => 'የንግድ ባንክ (CBE) ሂሳብ ቁጥር';
+
+  @override
+  String get adminAccountName => 'የሂሳቡ ስም';
+
+  @override
+  String get adminAccountShow => 'ለሱቅ ባለቤቶች አሳይ';
+
+  @override
+  String get adminAccountNeedsDetails => 'መጀመሪያ የሂሳቡን ስም እና ቁጥር ያስገቡ።';
+
+  @override
+  String get adminSaveAccount => 'ሂሳቡን አስቀምጥ';
+
+  @override
+  String get adminAccountSaved => 'ሂሳቡ ተቀምጧል';
+
+  @override
   String reportsOnlyYourSales(String range) {
     return 'እርስዎ የሸጡት ብቻ · $range';
   }

@@ -1237,6 +1237,75 @@ class AppLocalizationsOm extends AppLocalizations {
   String get offlineSignOut => 'Ba\'i';
 
   @override
+  String get paymentAccountsTitle => 'Herrega itti kaffaltan';
+
+  @override
+  String get paymentAccountsHint =>
+      'Gatii karooraa herrega kana keessaa tokkotti ergaa, achiis lakkoofsa daldalaa nagahee keessan irraa galchaa.';
+
+  @override
+  String get paymentCopy => 'Lakkoofsa garagalchi';
+
+  @override
+  String paymentCopied(String name) {
+    return 'Lakkoofsi $name garagalfameera';
+  }
+
+  @override
+  String paymentSendTo(String amount) {
+    return '$amount asitti ergaa:';
+  }
+
+  @override
+  String get paymentPaidWith => 'Kan ittiin kaffaltan';
+
+  @override
+  String get paymentOther => 'Kan biraa';
+
+  @override
+  String get adminPaymentAccountsSection => 'Herrega kaffaltii';
+
+  @override
+  String get adminPaymentAccountsHint =>
+      'Abbootiin suuqii yeroo karoora kaffalan herrega banaa ta\'e ni argu.';
+
+  @override
+  String get adminAccountNotSet => 'Ammallee hin qophoofne';
+
+  @override
+  String get adminAccountShown => 'Abbootiif ni mul\'ata';
+
+  @override
+  String get adminAccountHidden => 'Abbootii jalaa dhokateera';
+
+  @override
+  String adminAccountTitle(String name) {
+    return 'Herrega $name';
+  }
+
+  @override
+  String get adminAccountNumberTelebirr => 'Lakkoofsa Telebirr ykn ID daldalaa';
+
+  @override
+  String get adminAccountNumberCbe => 'Lakkoofsa herrega CBE';
+
+  @override
+  String get adminAccountName => 'Maqaa herregaa';
+
+  @override
+  String get adminAccountShow => 'Abbootii suuqiitiif agarsiisi';
+
+  @override
+  String get adminAccountNeedsDetails =>
+      'Dura maqaa fi lakkoofsa herregaa galchaa.';
+
+  @override
+  String get adminSaveAccount => 'Herrega olkaa\'i';
+
+  @override
+  String get adminAccountSaved => 'Herregni olkaa\'ameera';
+
+  @override
   String reportsOnlyYourSales(String range) {
     return 'Gurgurtaa isin raawwattan qofa · $range';
   }

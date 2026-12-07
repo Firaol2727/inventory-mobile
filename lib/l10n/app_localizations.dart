@@ -2176,6 +2176,126 @@ abstract class AppLocalizations {
   /// **'Sign out'**
   String get offlineSignOut;
 
+  /// No description provided for @paymentAccountsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to pay'**
+  String get paymentAccountsTitle;
+
+  /// No description provided for @paymentAccountsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the plan price to one of these accounts, then enter the transaction number from your receipt.'**
+  String get paymentAccountsHint;
+
+  /// No description provided for @paymentCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy number'**
+  String get paymentCopy;
+
+  /// Shown after copying a payment account number.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} number copied'**
+  String paymentCopied(String name);
+
+  /// Above the payment accounts in the "I have paid" dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Send {amount} to:'**
+  String paymentSendTo(String amount);
+
+  /// No description provided for @paymentPaidWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid with'**
+  String get paymentPaidWith;
+
+  /// No description provided for @paymentOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get paymentOther;
+
+  /// No description provided for @adminPaymentAccountsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment accounts'**
+  String get adminPaymentAccountsSection;
+
+  /// No description provided for @adminPaymentAccountsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop owners see the accounts that are switched on when they pay for a plan.'**
+  String get adminPaymentAccountsHint;
+
+  /// No description provided for @adminAccountNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set up yet'**
+  String get adminAccountNotSet;
+
+  /// No description provided for @adminAccountShown.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown to owners'**
+  String get adminAccountShown;
+
+  /// No description provided for @adminAccountHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden from owners'**
+  String get adminAccountHidden;
+
+  /// Title of the dialog that edits a payment account.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} account'**
+  String adminAccountTitle(String name);
+
+  /// No description provided for @adminAccountNumberTelebirr.
+  ///
+  /// In en, this message translates to:
+  /// **'Telebirr number or merchant ID'**
+  String get adminAccountNumberTelebirr;
+
+  /// No description provided for @adminAccountNumberCbe.
+  ///
+  /// In en, this message translates to:
+  /// **'CBE account number'**
+  String get adminAccountNumberCbe;
+
+  /// No description provided for @adminAccountName.
+  ///
+  /// In en, this message translates to:
+  /// **'Account name'**
+  String get adminAccountName;
+
+  /// No description provided for @adminAccountShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show to shop owners'**
+  String get adminAccountShow;
+
+  /// No description provided for @adminAccountNeedsDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the account name and number first.'**
+  String get adminAccountNeedsDetails;
+
+  /// No description provided for @adminSaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Save account'**
+  String get adminSaveAccount;
+
+  /// No description provided for @adminAccountSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Account saved'**
+  String get adminAccountSaved;
+
   /// Subtitle on My sales for staff; range is the period, e.g. Dec 2026.
   ///
   /// In en, this message translates to:
