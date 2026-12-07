@@ -4,9 +4,12 @@ import 'dart:io';
 import '../l10n/l10n.dart';
 
 class ApiException implements Exception {
-  const ApiException(this.message, {this.statusCode});
+  const ApiException(this.message, {this.statusCode, this.network = false});
   final String message;
   final int? statusCode;
+
+  /// The server couldn't be reached (no internet, or it took too long).
+  final bool network;
   @override
   String toString() => message;
 }
@@ -25,6 +28,9 @@ class ApiClient {
   final HttpClient _client = HttpClient()
     ..connectionTimeout = const Duration(seconds: 12);
   String? token;
+
+  /// Told after each request whether the server could be reached.
+  void Function(bool reachable)? onReachable;
 
   Future<dynamic> get(String path, {Map<String, String>? query}) =>
       _send('GET', path, query: query);
@@ -107,6 +113,7 @@ class ApiClient {
         const Duration(seconds: 25),
       );
       final text = await utf8.decoder.bind(response).join();
+      onReachable?.call(true);
       dynamic data;
       if (text.isNotEmpty) {
         try {
@@ -132,9 +139,14 @@ class ApiClient {
     } on ApiException {
       rethrow;
     } on SocketException {
-      throw ApiException(KooLocalizations.current.errorNetwork);
+      onReachable?.call(false);
+      throw ApiException(KooLocalizations.current.errorNetwork, network: true);
+    } on HttpException {
+      onReachable?.call(false);
+      throw ApiException(KooLocalizations.current.errorNetwork, network: true);
     } on TimeoutException {
-      throw ApiException(KooLocalizations.current.errorTimeout);
+      onReachable?.call(false);
+      throw ApiException(KooLocalizations.current.errorTimeout, network: true);
     } on FormatException {
       throw ApiException(KooLocalizations.current.errorBadResponse);
     }

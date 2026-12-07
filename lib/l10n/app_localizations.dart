@@ -2032,6 +2032,144 @@ abstract class AppLocalizations {
   /// **'Category added'**
   String get moreCategoryAdded;
 
+  /// No description provided for @offlineBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline'**
+  String get offlineBannerTitle;
+
+  /// No description provided for @offlineBannerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can keep selling. Sales are saved on this phone and sent when you\'re back online.'**
+  String get offlineBannerBody;
+
+  /// In the offline banner: when data was last loaded from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated {time}'**
+  String offlineLastUpdated(String time);
+
+  /// Sales recorded without internet that will be sent automatically.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 sale waiting to sync} other{{count} sales waiting to sync}}'**
+  String offlineWaiting(int count);
+
+  /// No description provided for @offlineSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending sales to your shop…'**
+  String get offlineSyncing;
+
+  /// Offline sales the server refused, for example because stock ran out.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 offline sale couldn\'t be saved} other{{count} offline sales couldn\'t be saved}}'**
+  String offlineFailed(int count);
+
+  /// No description provided for @offlineFailedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Sales to try again or remove it.'**
+  String get offlineFailedHint;
+
+  /// No description provided for @offlineOpenSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Sales'**
+  String get offlineOpenSales;
+
+  /// No description provided for @offlineTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get offlineTryAgain;
+
+  /// No description provided for @offlineStillOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Still offline. Koo keeps trying by itself.'**
+  String get offlineStillOffline;
+
+  /// No description provided for @offlineBackOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re back online. Everything is up to date.'**
+  String get offlineBackOnline;
+
+  /// No description provided for @offlineStillWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet yet. The sale will be sent when you\'re back online.'**
+  String get offlineStillWaiting;
+
+  /// Shown instead of a receipt number on a sale not yet sent to the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved offline'**
+  String get offlineSaleLabel;
+
+  /// No description provided for @offlineSavedSale.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet. The sale is saved on this phone and will be sent automatically.'**
+  String get offlineSavedSale;
+
+  /// No description provided for @offlinePendingChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to sync'**
+  String get offlinePendingChip;
+
+  /// No description provided for @offlineSyncError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save: {reason}'**
+  String offlineSyncError(String reason);
+
+  /// No description provided for @offlineRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this sale?'**
+  String get offlineRemoveTitle;
+
+  /// No description provided for @offlineRemoveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'It was never saved to your shop. Its items go back into stock.'**
+  String get offlineRemoveMessage;
+
+  /// No description provided for @offlineRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale removed'**
+  String get offlineRemoved;
+
+  /// No description provided for @offlineSyncDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale saved to your shop'**
+  String get offlineSyncDone;
+
+  /// No description provided for @offlineSignOutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Some sales are not sent yet'**
+  String get offlineSignOutTitle;
+
+  /// No description provided for @offlineSignOutMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 sale is} other{{count} sales are}} still on this phone. {count, plural, =1{It} other{They}} will be sent the next time you sign in to this account with internet.'**
+  String offlineSignOutMessage(int count);
+
+  /// No description provided for @offlineSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get offlineSignOut;
+
   /// Subtitle on My sales for staff; range is the period, e.g. Dec 2026.
   ///
   /// In en, this message translates to:

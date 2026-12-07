@@ -624,6 +624,72 @@
   "moreSaveCategory": "Save category",
   "moreCategoryUpdated": "Category updated",
   "moreCategoryAdded": "Category added",
+  "offlineBannerTitle": "You're offline",
+  "offlineBannerBody": "You can keep selling. Sales are saved on this phone and sent when you're back online.",
+  "offlineLastUpdated": "Last updated {time}",
+  "@offlineLastUpdated": {
+    "description": "In the offline banner: when data was last loaded from the server.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "Today 10:42"
+      }
+    }
+  },
+  "offlineWaiting": "{count, plural, =1{1 sale waiting to sync} other{{count} sales waiting to sync}}",
+  "@offlineWaiting": {
+    "description": "Sales recorded without internet that will be sent automatically.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineSyncing": "Sending sales to your shop…",
+  "offlineFailed": "{count, plural, =1{1 offline sale couldn't be saved} other{{count} offline sales couldn't be saved}}",
+  "@offlineFailed": {
+    "description": "Offline sales the server refused, for example because stock ran out.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineFailedHint": "Open Sales to try again or remove it.",
+  "offlineOpenSales": "Open Sales",
+  "offlineTryAgain": "Try again",
+  "offlineStillOffline": "Still offline. Koo keeps trying by itself.",
+  "offlineBackOnline": "You're back online. Everything is up to date.",
+  "offlineStillWaiting": "No internet yet. The sale will be sent when you're back online.",
+  "offlineSaleLabel": "Saved offline",
+  "@offlineSaleLabel": {
+    "description": "Shown instead of a receipt number on a sale not yet sent to the server."
+  },
+  "offlineSavedSale": "No internet. The sale is saved on this phone and will be sent automatically.",
+  "offlinePendingChip": "Waiting to sync",
+  "offlineSyncError": "Couldn't save: {reason}",
+  "@offlineSyncError": {
+    "placeholders": {
+      "reason": {
+        "type": "String",
+        "example": "Insufficient stock for Bread"
+      }
+    }
+  },
+  "offlineRemoveTitle": "Remove this sale?",
+  "offlineRemoveMessage": "It was never saved to your shop. Its items go back into stock.",
+  "offlineRemoved": "Sale removed",
+  "offlineSyncDone": "Sale saved to your shop",
+  "offlineSignOutTitle": "Some sales are not sent yet",
+  "offlineSignOutMessage": "{count, plural, =1{1 sale is} other{{count} sales are}} still on this phone. {count, plural, =1{It} other{They}} will be sent the next time you sign in to this account with internet.",
+  "@offlineSignOutMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineSignOut": "Sign out",
   "reportsOnlyYourSales": "Only sales you made · {range}",
   "@reportsOnlyYourSales": {
     "description": "Subtitle on My sales for staff; range is the period, e.g. Dec 2026.",

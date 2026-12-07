@@ -1107,6 +1107,115 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moreCategoryAdded => 'Category added';
 
   @override
+  String get offlineBannerTitle => 'You\'re offline';
+
+  @override
+  String get offlineBannerBody =>
+      'You can keep selling. Sales are saved on this phone and sent when you\'re back online.';
+
+  @override
+  String offlineLastUpdated(String time) {
+    return 'Last updated $time';
+  }
+
+  @override
+  String offlineWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sales waiting to sync',
+      one: '1 sale waiting to sync',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get offlineSyncing => 'Sending sales to your shop…';
+
+  @override
+  String offlineFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count offline sales couldn\'t be saved',
+      one: '1 offline sale couldn\'t be saved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get offlineFailedHint => 'Open Sales to try again or remove it.';
+
+  @override
+  String get offlineOpenSales => 'Open Sales';
+
+  @override
+  String get offlineTryAgain => 'Try again';
+
+  @override
+  String get offlineStillOffline =>
+      'Still offline. Koo keeps trying by itself.';
+
+  @override
+  String get offlineBackOnline =>
+      'You\'re back online. Everything is up to date.';
+
+  @override
+  String get offlineStillWaiting =>
+      'No internet yet. The sale will be sent when you\'re back online.';
+
+  @override
+  String get offlineSaleLabel => 'Saved offline';
+
+  @override
+  String get offlineSavedSale =>
+      'No internet. The sale is saved on this phone and will be sent automatically.';
+
+  @override
+  String get offlinePendingChip => 'Waiting to sync';
+
+  @override
+  String offlineSyncError(String reason) {
+    return 'Couldn\'t save: $reason';
+  }
+
+  @override
+  String get offlineRemoveTitle => 'Remove this sale?';
+
+  @override
+  String get offlineRemoveMessage =>
+      'It was never saved to your shop. Its items go back into stock.';
+
+  @override
+  String get offlineRemoved => 'Sale removed';
+
+  @override
+  String get offlineSyncDone => 'Sale saved to your shop';
+
+  @override
+  String get offlineSignOutTitle => 'Some sales are not sent yet';
+
+  @override
+  String offlineSignOutMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sales are',
+      one: '1 sale is',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'They',
+      one: 'It',
+    );
+    return '$_temp0 still on this phone. $_temp1 will be sent the next time you sign in to this account with internet.';
+  }
+
+  @override
+  String get offlineSignOut => 'Sign out';
+
+  @override
   String reportsOnlyYourSales(String range) {
     return 'Only sales you made · $range';
   }

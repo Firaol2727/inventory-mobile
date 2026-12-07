@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../widgets/product_photo.dart';
+import '../core/api_client.dart';
 import '../core/app_state.dart';
 import '../l10n/l10n.dart';
 import '../widgets/common.dart';
@@ -114,6 +115,10 @@ class _SalesScreenState extends State<SalesScreen> {
                         sale: sale,
                         onVoid: () => _confirmVoid(context, sale),
                         showVoid: widget.state.isOwner,
+                        onRetry: () => _retryOffline(context, sale),
+                        onRemove: widget.state.isOwner
+                            ? () => _confirmRemoveOffline(context, sale)
+                            : null,
                       );
                     },
                   ),
@@ -135,6 +140,46 @@ class _SalesScreenState extends State<SalesScreen> {
       builder: (_) =>
           _CheckoutFormSheet(state: widget.state, parentContext: context),
     );
+  }
+
+  Future<void> _retryOffline(
+    BuildContext context,
+    Map<String, dynamic> sale,
+  ) async {
+    final l10n = context.l10n;
+    final problem = await widget.state.retryPendingSale('${sale['clientRef']}');
+    if (!context.mounted) return;
+    showMessage(
+      context,
+      problem ?? l10n.offlineSyncDone,
+      error: problem != null,
+    );
+  }
+
+  Future<void> _confirmRemoveOffline(
+    BuildContext context,
+    Map<String, dynamic> sale,
+  ) async {
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(context.l10n.offlineRemoveTitle),
+        content: Text(context.l10n.offlineRemoveMessage),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(context.l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(context.l10n.remove),
+          ),
+        ],
+      ),
+    );
+    if (confirm != true || !context.mounted) return;
+    await widget.state.discardPendingSale('${sale['clientRef']}');
+    if (context.mounted) showMessage(context, context.l10n.offlineRemoved);
   }
 
   Future<void> _confirmVoid(
@@ -173,15 +218,27 @@ class _SaleCard extends StatelessWidget {
     required this.sale,
     required this.onVoid,
     required this.showVoid,
+    required this.onRetry,
+    this.onRemove,
   });
   final Map<String, dynamic> sale;
   final VoidCallback onVoid;
   final bool showVoid;
 
+  /// For a sale recorded offline that the server refused.
+  final VoidCallback onRetry;
+
+  /// Deletes a sale recorded offline (owners only).
+  final VoidCallback? onRemove;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final voided = sale['status'] == 'VOIDED';
+    final pending = sale['pending'] == true;
+    final syncError = sale['syncError'] as String?;
+    const amber = Color(0xffa25d0f);
+    const red = Color(0xff9c3f3a);
     final items = sale['items'] as List? ?? [];
     final seller = saleSellerLabel(sale);
     final discount = asDouble(sale['discount']);
@@ -202,8 +259,10 @@ class _SaleCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(13),
                 ),
                 child: Icon(
-                  Icons.receipt_long_outlined,
-                  color: voided ? muted : green,
+                  pending
+                      ? Icons.cloud_upload_outlined
+                      : Icons.receipt_long_outlined,
+                  color: voided ? muted : (pending ? amber : green),
                   size: 19,
                 ),
               ),
@@ -309,32 +368,56 @@ class _SaleCard extends StatelessWidget {
                 ),
               ),
           ],
+          if (syncError != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(
+                l10n.offlineSyncError(syncError),
+                style: const TextStyle(
+                  color: red,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
           const Divider(height: 20, color: line),
           Row(
             children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-                decoration: BoxDecoration(
-                  color: voided
-                      ? const Color(0xfff0f1ef)
-                      : const Color(0xffe9f4ec),
-                  borderRadius: BorderRadius.circular(40),
-                ),
-                child: Text(
-                  (voided
-                          ? l10n.salesFilterVoided
-                          : _paymentLabel(l10n, '${sale['paymentMethod']}'))
-                      .toUpperCase(),
-                  style: TextStyle(
-                    color: voided ? muted : green,
-                    fontSize: 9,
-                    letterSpacing: .4,
-                    fontWeight: FontWeight.w800,
+              if (pending)
+                _Chip(
+                  label: l10n.offlinePendingChip,
+                  color: syncError != null ? red : amber,
+                  background: syncError != null
+                      ? const Color(0xfffbeceb)
+                      : const Color(0xfffff3e2),
+                )
+              else
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 9,
+                    vertical: 5,
+                  ),
+                  decoration: BoxDecoration(
+                    color: voided
+                        ? const Color(0xfff0f1ef)
+                        : const Color(0xffe9f4ec),
+                    borderRadius: BorderRadius.circular(40),
+                  ),
+                  child: Text(
+                    (voided
+                            ? l10n.salesFilterVoided
+                            : _paymentLabel(l10n, '${sale['paymentMethod']}'))
+                        .toUpperCase(),
+                    style: TextStyle(
+                      color: voided ? muted : green,
+                      fontSize: 9,
+                      letterSpacing: .4,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
                 ),
-              ),
               const Spacer(),
-              if (showVoid && !voided)
+              if (showVoid && !voided && !pending)
                 TextButton.icon(
                   onPressed: onVoid,
                   icon: const Icon(Icons.undo_rounded, size: 17),
@@ -346,10 +429,70 @@ class _SaleCard extends StatelessWidget {
                 ),
             ],
           ),
+          // Own line: these buttons don't fit next to the chip on small phones.
+          if (pending && (syncError != null || onRemove != null))
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: Wrap(
+                spacing: 4,
+                children: [
+                  if (pending && syncError != null)
+                    TextButton.icon(
+                      onPressed: onRetry,
+                      icon: const Icon(Icons.refresh_rounded, size: 17),
+                      label: Text(l10n.offlineTryAgain),
+                      style: TextButton.styleFrom(
+                        foregroundColor: green,
+                        visualDensity: VisualDensity.compact,
+                      ),
+                    ),
+                  if (pending && onRemove != null)
+                    TextButton(
+                      onPressed: onRemove,
+                      style: TextButton.styleFrom(
+                        foregroundColor: red,
+                        visualDensity: VisualDensity.compact,
+                      ),
+                      child: Text(l10n.remove),
+                    ),
+                ],
+              ),
+            ),
         ],
       ),
     );
   }
+}
+
+class _Chip extends StatelessWidget {
+  const _Chip({
+    required this.label,
+    required this.color,
+    required this.background,
+  });
+  final String label;
+  final Color color, background;
+  @override
+  Widget build(BuildContext context) => Flexible(
+    child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(40),
+      ),
+      child: Text(
+        label.toUpperCase(),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(
+          color: color,
+          fontSize: 9,
+          letterSpacing: .4,
+          fontWeight: FontWeight.w800,
+        ),
+      ),
+    ),
+  );
 }
 
 class _PriceRow extends StatelessWidget {
@@ -706,30 +849,37 @@ class _CheckoutFormSheetState extends State<_CheckoutFormSheet> {
                 _cart.isEmpty || discountValue < 0 || discountValue > subtotal
                 ? null
                 : () async {
-                    final items = _cart.entries
-                        .map(
-                          (entry) => {
-                            'productId': entry.key,
-                            'quantity': entry.value,
-                          },
-                        )
-                        .toList();
+                    final items = Map<String, int>.of(_cart);
                     final paymentMethod = _payment;
+                    final parent = widget.parentContext;
+                    final state = widget.state;
                     FocusScope.of(context).unfocus();
                     Navigator.pop(context);
-                    await performAction(
-                      widget.parentContext,
-                      widget.state,
-                      () async {
-                        await widget.state.api.post('/sales', {
-                          'items': items,
-                          'discount': discountValue,
-                          'paymentMethod': paymentMethod,
-                        });
-                        await widget.state.refresh();
-                      },
-                      success: l10n.salesCompleted,
-                    );
+                    // Without internet the sale is kept on the phone and sent later.
+                    var online = true;
+                    try {
+                      await state.runAction(() async {
+                        online = await state.recordSale(
+                          items: items,
+                          discount: discountValue,
+                          paymentMethod: paymentMethod,
+                        );
+                      });
+                      if (parent.mounted) {
+                        showMessage(
+                          parent,
+                          online ? l10n.salesCompleted : l10n.offlineSavedSale,
+                        );
+                      }
+                    } on ApiException catch (e) {
+                      if (parent.mounted) {
+                        showMessage(parent, e.message, error: true);
+                      }
+                    } catch (e) {
+                      if (parent.mounted) {
+                        showMessage(parent, e.toString(), error: true);
+                      }
+                    }
                   },
           ),
         ],

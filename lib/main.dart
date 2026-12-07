@@ -3,6 +3,7 @@ import 'core/api_client.dart';
 import 'core/app_lock.dart';
 import 'core/secure_store.dart';
 import 'core/app_state.dart';
+import 'core/offline_store.dart';
 import 'core/token_store.dart';
 import 'l10n/l10n.dart';
 import 'screens/auth_screen.dart';
@@ -16,6 +17,7 @@ import 'screens/platform_admin_screen.dart';
 import 'screens/welcome_screen.dart';
 import 'widgets/common.dart';
 import 'widgets/active_shop_bar.dart';
+import 'widgets/offline_banner.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -24,6 +26,8 @@ void main() {
     TokenStore(),
     appLock: AppLock(ChannelSecureStore()),
     settings: ChannelSecureStore(),
+    offline: FileOfflineStore(),
+    retryInterval: const Duration(seconds: 30),
   );
   runApp(InventoryApp(state: state));
   state.initialize();
@@ -55,6 +59,7 @@ class _InventoryAppState extends State<InventoryApp>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState lifecycle) {
+    if (lifecycle == AppLifecycleState.resumed) state.appResumed();
     final lock = state.appLock;
     if (lock == null) return;
     if (lifecycle == AppLifecycleState.paused ||
@@ -239,6 +244,10 @@ class HomeShell extends StatelessWidget {
         child: Column(
           children: [
             ActiveShopBar(state: state),
+            OfflineBanner(
+              state: state,
+              onOpenSales: () => state.setTab(isOwner ? 2 : 0),
+            ),
             Expanded(
               child: IndexedStack(index: state.selectedTab, children: pages),
             ),

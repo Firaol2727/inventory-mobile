@@ -1127,6 +1127,113 @@ class AppLocalizationsOm extends AppLocalizations {
   String get moreCategoryAdded => 'Gosni dabalameera';
 
   @override
+  String get offlineBannerTitle => 'Interneetii hin qabdan';
+
+  @override
+  String get offlineBannerBody =>
+      'Gurguruu itti fufuu dandeessu. Gurgurtaan bilbila kana irratti olkaa\'amee yeroo interneetiin deebi\'u ergama.';
+
+  @override
+  String offlineLastUpdated(String time) {
+    return 'Yeroo dhumaaf kan haaromfame $time';
+  }
+
+  @override
+  String offlineWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Gurgurtaa $count erguuf eegaa jira',
+      one: 'Gurgurtaa 1 erguuf eegaa jira',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get offlineSyncing =>
+      'Gurgurtaan gara suuqii keessaniitti ergamaa jira…';
+
+  @override
+  String offlineFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Gurgurtaa interneetii malee $count olkaa\'uun hin danda\'amne',
+      one: 'Gurgurtaa interneetii malee 1 olkaa\'uun hin danda\'amne',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get offlineFailedHint =>
+      'Irra deebi\'anii yaaluuf ykn haquuf Gurgurtaa banaa.';
+
+  @override
+  String get offlineOpenSales => 'Gurgurtaa bani';
+
+  @override
+  String get offlineTryAgain => 'Irra deebi\'ii yaali';
+
+  @override
+  String get offlineStillOffline =>
+      'Ammallee interneetiin hin jiru. Koo ofumaan yaaluu itti fufa.';
+
+  @override
+  String get offlineBackOnline =>
+      'Interneetiin deebi\'eera. Wanti hundi haaromfameera.';
+
+  @override
+  String get offlineStillWaiting =>
+      'Ammallee interneetiin hin jiru. Yeroo interneetiin deebi\'u gurgurtaan ni ergama.';
+
+  @override
+  String get offlineSaleLabel => 'Interneetii malee olkaa\'ame';
+
+  @override
+  String get offlineSavedSale =>
+      'Interneetiin hin jiru. Gurgurtaan bilbila kana irratti olkaa\'ameera, ofumaan ni ergama.';
+
+  @override
+  String get offlinePendingChip => 'Erguuf eegaa jira';
+
+  @override
+  String offlineSyncError(String reason) {
+    return 'Olkaa\'uun hin danda\'amne: $reason';
+  }
+
+  @override
+  String get offlineRemoveTitle => 'Gurgurtaa kana haqxuu?';
+
+  @override
+  String get offlineRemoveMessage =>
+      'Gara suuqii keessaniitti gonkumaa hin olkaa\'amne. Meeshaaleen isaa gara kuusaatti deebi\'u.';
+
+  @override
+  String get offlineRemoved => 'Gurgurtaan haqameera';
+
+  @override
+  String get offlineSyncDone =>
+      'Gurgurtaan gara suuqii keessaniitti olkaa\'ameera';
+
+  @override
+  String get offlineSignOutTitle =>
+      'Gurgurtaaleen tokko tokko ammallee hin ergamne';
+
+  @override
+  String offlineSignOutMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Gurgurtaaleen $count',
+      one: 'Gurgurtaan 1',
+    );
+    return '$_temp0 ammallee bilbila kana irra jiru. Yeroo itti aanu interneetiin herrega kanaan seentan ni ergamu.';
+  }
+
+  @override
+  String get offlineSignOut => 'Ba\'i';
+
+  @override
   String reportsOnlyYourSales(String range) {
     return 'Gurgurtaa isin raawwattan qofa · $range';
   }

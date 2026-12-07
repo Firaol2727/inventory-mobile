@@ -1092,6 +1092,104 @@ class AppLocalizationsAm extends AppLocalizations {
   String get moreCategoryAdded => 'ምድቡ ተጨምሯል';
 
   @override
+  String get offlineBannerTitle => 'ከኢንተርኔት ውጪ ነዎት';
+
+  @override
+  String get offlineBannerBody =>
+      'መሸጥ መቀጠል ይችላሉ። ሽያጮች በዚህ ስልክ ላይ ይቀመጣሉ፤ ኢንተርኔት ሲመለስ ይላካሉ።';
+
+  @override
+  String offlineLastUpdated(String time) {
+    return 'መጨረሻ የተዘመነው $time';
+  }
+
+  @override
+  String offlineWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ሽያጮች ለመላክ እየጠበቁ ነው',
+      one: '1 ሽያጭ ለመላክ እየጠበቀ ነው',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get offlineSyncing => 'ሽያጮች ወደ ሱቅዎ እየተላኩ ነው…';
+
+  @override
+  String offlineFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ከኢንተርኔት ውጪ የተደረጉ ሽያጮች ሊቀመጡ አልቻሉም',
+      one: '1 ከኢንተርኔት ውጪ የተደረገ ሽያጭ ሊቀመጥ አልቻለም',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get offlineFailedHint => 'እንደገና ለመሞከር ወይም ለማስወገድ ሽያጭን ይክፈቱ።';
+
+  @override
+  String get offlineOpenSales => 'ሽያጭን ክፈት';
+
+  @override
+  String get offlineTryAgain => 'እንደገና ሞክር';
+
+  @override
+  String get offlineStillOffline => 'አሁንም ኢንተርኔት የለም። Koo በራሱ መሞከሩን ይቀጥላል።';
+
+  @override
+  String get offlineBackOnline => 'ኢንተርኔት ተመልሷል። ሁሉም ነገር ተዘምኗል።';
+
+  @override
+  String get offlineStillWaiting => 'ገና ኢንተርኔት የለም። ኢንተርኔት ሲመለስ ሽያጩ ይላካል።';
+
+  @override
+  String get offlineSaleLabel => 'ከኢንተርኔት ውጪ የተቀመጠ';
+
+  @override
+  String get offlineSavedSale => 'ኢንተርኔት የለም። ሽያጩ በዚህ ስልክ ላይ ተቀምጧል፤ በራሱ ይላካል።';
+
+  @override
+  String get offlinePendingChip => 'ለመላክ በመጠበቅ ላይ';
+
+  @override
+  String offlineSyncError(String reason) {
+    return 'ሊቀመጥ አልቻለም፦ $reason';
+  }
+
+  @override
+  String get offlineRemoveTitle => 'ይህን ሽያጭ ያስወግዱ?';
+
+  @override
+  String get offlineRemoveMessage => 'ወደ ሱቅዎ ፈጽሞ አልተቀመጠም። ዕቃዎቹ ወደ ክምችት ይመለሳሉ።';
+
+  @override
+  String get offlineRemoved => 'ሽያጩ ተወግዷል';
+
+  @override
+  String get offlineSyncDone => 'ሽያጩ ወደ ሱቅዎ ተቀምጧል';
+
+  @override
+  String get offlineSignOutTitle => 'አንዳንድ ሽያጮች ገና አልተላኩም';
+
+  @override
+  String offlineSignOutMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ሽያጮች',
+      one: '1 ሽያጭ',
+    );
+    return '$_temp0 አሁንም በዚህ ስልክ ላይ ናቸው። በሚቀጥለው ጊዜ በኢንተርኔት ወደዚህ መለያ ሲገቡ ይላካሉ።';
+  }
+
+  @override
+  String get offlineSignOut => 'ውጣ';
+
+  @override
   String reportsOnlyYourSales(String range) {
     return 'እርስዎ የሸጡት ብቻ · $range';
   }

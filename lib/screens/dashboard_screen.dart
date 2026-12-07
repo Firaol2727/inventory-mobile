@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../core/app_state.dart';
 import '../l10n/l10n.dart';
 import '../widgets/common.dart';
+import '../widgets/offline_banner.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key, required this.state});
@@ -22,7 +23,7 @@ class DashboardScreen extends StatelessWidget {
               title: l10n.tabOverview,
               subtitle: l10n.dashboardSubtitle,
               action: IconButton.filledTonal(
-                onPressed: () => state.signOut(),
+                onPressed: () => signOutChecked(context, state),
                 icon: const Icon(Icons.logout_rounded),
                 tooltip: l10n.dashboardSignOut,
               ),

@@ -1,15 +1,35 @@
+import 'dart:async';
 import 'dart:convert';
+import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart' show Locale;
+import '../l10n/l10n.dart';
 import 'api_client.dart';
 import 'app_lock.dart';
+import 'offline_store.dart';
 import 'secure_store.dart';
 import 'token_store.dart';
 
 class AppState extends ChangeNotifier {
-  AppState(this.api, this.tokenStore, {this.appLock, this.settings});
+  AppState(
+    this.api,
+    this.tokenStore, {
+    this.appLock,
+    this.settings,
+    this.offline,
+    this.retryInterval,
+  }) {
+    api.onReachable = _onReachable;
+  }
   final ApiClient api;
   final TokenStore tokenStore;
+
+  /// Keeps the last loaded data and offline sales on this phone (null: memory only).
+  final OfflineStore? offline;
+
+  /// How often to try again while offline or while sales wait to sync
+  /// (null: only when asked, e.g. on pull-to-refresh or when the app reopens).
+  final Duration? retryInterval;
 
   /// Optional local PIN lock (null in tests).
   final AppLock? appLock;
@@ -37,11 +57,54 @@ class AppState extends ChangeNotifier {
   int selectedTab = 0;
   Map<String, dynamic> dashboard = {};
   Map<String, dynamic> subscription = {};
+
+  /// Products with stock already reduced by sales still waiting to sync.
   List<dynamic> products = [];
   List<dynamic> categories = [];
-  List<dynamic> sales = [];
   List<dynamic> purchases = [];
   List<dynamic> expenses = [];
+
+  /// The server's view of products and sales (offline sales not included).
+  List<dynamic> _serverProducts = [];
+  List<dynamic> _serverSales = [];
+
+  /// Sales from the server, newest first, after the sales still on this phone.
+  List<dynamic> get sales => [
+    for (final entry in pendingSales.reversed) _pendingSaleCard(entry),
+    ..._serverSales,
+  ];
+
+  /// Replaces the sales loaded from the server.
+  set sales(List<dynamic> value) => _serverSales = List<dynamic>.of(value);
+
+  /// True after a request failed because the server couldn't be reached.
+  bool isOffline = false;
+
+  /// When data was last loaded from the server (shown while offline).
+  DateTime? lastSyncedAt;
+
+  /// True while offline sales are being sent.
+  bool syncing = false;
+
+  /// Sales recorded without internet, for every shop of this account.
+  final List<Map<String, dynamic>> _queue = [];
+  Future<int>? _syncRun;
+  Timer? _retryTimer;
+
+  /// Offline sales of the current shop, oldest first. An entry with an
+  /// 'error' was refused by the server and waits for the user.
+  List<Map<String, dynamic>> get pendingSales => [
+    for (final entry in _queue)
+      if (entry['shopId'] == _shopId) entry,
+  ];
+
+  /// Offline sales that will be sent automatically.
+  int get waitingSaleCount =>
+      pendingSales.where((entry) => entry['error'] == null).length;
+
+  /// Offline sales the server refused (for example: not enough stock).
+  int get failedSaleCount =>
+      pendingSales.where((entry) => entry['error'] != null).length;
 
   /// Every shop this account belongs to (from GET /shops/mine). The token is
   /// scoped to one of them at a time; switching issues a new token.
@@ -76,20 +139,34 @@ class AppState extends ChangeNotifier {
         email = claims?['email'] as String?;
         phone = claims?['phone'] as String?;
         role = claims?['role'] as String? ?? 'OWNER';
-        try {
-          await refresh();
-        } on ApiException catch (exception) {
-          if (exception.statusCode == 401) {
-            await signOut();
-          } else {
-            error = exception.message;
-          }
-        } catch (exception) {
-          error = exception.toString();
+        await _loadQueue();
+        if (await _loadCache()) {
+          // Show what was saved on this phone at once; update it in the background.
+          ready = true;
+          notifyListeners();
+          unawaited(_refreshAtStart());
+          return;
         }
+        await _refreshAtStart();
       }
     } finally {
       ready = true;
+      notifyListeners();
+    }
+  }
+
+  Future<void> _refreshAtStart() async {
+    try {
+      await refresh();
+    } on ApiException catch (exception) {
+      if (exception.statusCode == 401) {
+        await signOut();
+      } else {
+        error = exception.message;
+        notifyListeners();
+      }
+    } catch (exception) {
+      error = exception.toString();
       notifyListeners();
     }
   }
@@ -120,6 +197,8 @@ class AppState extends ChangeNotifier {
   /// Switches the session to another shop the user belongs to.
   /// Call through [runAction] (e.g. performAction) so errors reach the UI.
   Future<void> switchShop(String shopId) async {
+    // Send this shop's offline sales first; any left over wait for its next visit.
+    await syncPendingSales();
     final response = await api.post('/shops/$shopId/switch') as Map;
     await _applySession(response);
   }
@@ -159,6 +238,7 @@ class AppState extends ChangeNotifier {
     role = user?['role'] as String? ?? 'OWNER';
     selectedTab = 0;
     await tokenStore.write(api.token!);
+    await _loadQueue();
     await refresh();
   }
 
@@ -220,6 +300,15 @@ class AppState extends ChangeNotifier {
   Future<void> signOut() async {
     // The PIN belongs to this sign-in; the next account starts without one.
     await appLock?.clear();
+    _retryTimer?.cancel();
+    _retryTimer = null;
+    // Saved data goes; offline sales stay on the phone and are sent the next
+    // time this account signs in.
+    final user = _userId;
+    if (user != null) await _storage((store) => store.delete(_cacheName(user)));
+    _queue.clear();
+    isOffline = false;
+    lastSyncedAt = null;
     api.token = null;
     email = null;
     phone = null;
@@ -228,8 +317,9 @@ class AppState extends ChangeNotifier {
     dashboard = {};
     subscription = {};
     products = [];
+    _serverProducts = [];
     categories = [];
-    sales = [];
+    _serverSales = [];
     purchases = [];
     expenses = [];
     shops = [];
@@ -239,18 +329,42 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Sends offline sales, then loads everything again from the server.
+  /// Without internet it keeps the saved data and marks the app offline.
   Future<void> refresh() async {
     if (role == 'SUPERADMIN') {
       dashboard = {};
       subscription = {};
       products = [];
+      _serverProducts = [];
       categories = [];
-      sales = [];
+      _serverSales = [];
       purchases = [];
       expenses = [];
       notifyListeners();
       return;
     }
+    try {
+      if (waitingSaleCount > 0) await syncPendingSales();
+      await _fetchAll();
+    } on ApiException catch (exception) {
+      if (exception.network && lastSyncedAt != null) {
+        isOffline = true;
+        _updateRetryTimer();
+        notifyListeners();
+        return;
+      }
+      rethrow;
+    }
+    isOffline = false;
+    lastSyncedAt = DateTime.now();
+    _applyPendingStock();
+    _updateRetryTimer();
+    notifyListeners();
+    await _saveCache();
+  }
+
+  Future<void> _fetchAll() async {
     if (role == 'SALES') {
       final results = await Future.wait([
         api.get('/products'),
@@ -260,8 +374,8 @@ class AppState extends ChangeNotifier {
         api.get('/shops/mine'),
         api.get('/sales/top-products'),
       ]);
-      products = List<dynamic>.from(results[0] as List);
-      sales = List<dynamic>.from(results[1] as List);
+      _serverProducts = List<dynamic>.from(results[0] as List);
+      _serverSales = List<dynamic>.from(results[1] as List);
       categories = List<dynamic>.from(results[2] as List);
       dashboard = {};
       subscription = Map<String, dynamic>.from(results[3] as Map);
@@ -269,7 +383,6 @@ class AppState extends ChangeNotifier {
       _applyTopProducts(results[5]);
       purchases = [];
       expenses = [];
-      notifyListeners();
       return;
     }
     final loadedCategories = await api.get('/categories');
@@ -285,14 +398,409 @@ class AppState extends ChangeNotifier {
     ]);
     categories = List<dynamic>.from(loadedCategories as List);
     dashboard = Map<String, dynamic>.from(results[0] as Map);
-    products = List<dynamic>.from(results[1] as List);
-    sales = List<dynamic>.from(results[2] as List);
+    _serverProducts = List<dynamic>.from(results[1] as List);
+    _serverSales = List<dynamic>.from(results[2] as List);
     purchases = List<dynamic>.from(results[3] as List);
     expenses = List<dynamic>.from(results[4] as List);
     subscription = Map<String, dynamic>.from(results[5] as Map);
     _applyShops(results[6]);
     _applyTopProducts(results[7]);
+  }
+
+  /// Tries the server now. Returns true when it was reached.
+  Future<bool> checkConnection() async {
+    try {
+      await refresh();
+    } catch (_) {
+      // Errors other than "offline" show up where the data is used.
+    }
+    return !isOffline;
+  }
+
+  // ------------------------------------------------------------------ Sales
+
+  /// Records a sale. [items] maps product id to quantity.
+  /// Returns true when the server saved it, false when there was no internet
+  /// and it was kept on this phone to send later.
+  Future<bool> recordSale({
+    required Map<String, int> items,
+    required double discount,
+    required String paymentMethod,
+  }) async {
+    final entry = _newPendingSale(items, discount, paymentMethod);
+    if (!isOffline) {
+      try {
+        await api.post('/sales', _salePayload(entry));
+        await refresh();
+        return true;
+      } on ApiException catch (exception) {
+        if (!exception.network) rethrow;
+        isOffline = true;
+      }
+    }
+    // Same clientRef as the try above: if that sale did reach the server,
+    // sending it again later returns the saved one instead of a copy.
+    _queue.add(entry);
+    _applyPendingStock();
+    _updateRetryTimer();
     notifyListeners();
+    await _saveQueue();
+    return false;
+  }
+
+  /// Sends the current shop's offline sales. Returns how many were saved.
+  Future<int> syncPendingSales() {
+    final running = _syncRun;
+    if (running != null) return running;
+    // Claim the run before starting: the first request can report "back
+    // online", which asks for a sync again while this one is starting.
+    final done = Completer<int>();
+    _syncRun = done.future;
+    _sync().then(
+      (saved) {
+        _syncRun = null;
+        done.complete(saved);
+      },
+      onError: (Object error, StackTrace stack) {
+        _syncRun = null;
+        done.completeError(error, stack);
+      },
+    );
+    return done.future;
+  }
+
+  Future<int> _sync() async {
+    final todo = [
+      for (final entry in pendingSales)
+        if (entry['error'] == null) entry,
+    ];
+    if (todo.isEmpty || !signedIn) return 0;
+    var saved = 0;
+    syncing = true;
+    notifyListeners();
+    try {
+      for (final entry in todo) {
+        try {
+          final sale = await api.post('/sales', _salePayload(entry));
+          _queue.remove(entry);
+          _addSyncedSale(entry, sale);
+          saved++;
+        } on ApiException catch (exception) {
+          final code = exception.statusCode;
+          if (exception.network) {
+            isOffline = true;
+            break;
+          }
+          // Signed out, rate limited or a server problem: try again later.
+          if (code == null || code == 401 || code == 429 || code >= 500) break;
+          // Refused (for example not enough stock left): the user decides.
+          entry['error'] = exception.message;
+        }
+        await _saveQueue();
+      }
+    } finally {
+      syncing = false;
+      _applyPendingStock();
+      _updateRetryTimer();
+      notifyListeners();
+    }
+    if (saved > 0) await _saveCache();
+    return saved;
+  }
+
+  /// Tries a refused offline sale again (e.g. after adding stock).
+  /// Returns null when it was saved, otherwise why it is still waiting.
+  Future<String?> retryPendingSale(String clientRef) async {
+    final entry = _findPending(clientRef);
+    if (entry == null) return null;
+    entry.remove('error');
+    await _saveQueue();
+    notifyListeners();
+    await syncPendingSales();
+    if (!_queue.contains(entry)) {
+      unawaited(checkConnection());
+      return null;
+    }
+    return entry['error'] as String? ??
+        KooLocalizations.current.offlineStillWaiting;
+  }
+
+  /// Deletes an offline sale that should not be sent.
+  Future<void> discardPendingSale(String clientRef) async {
+    final entry = _findPending(clientRef);
+    if (entry == null) return;
+    _queue.remove(entry);
+    _applyPendingStock();
+    _updateRetryTimer();
+    notifyListeners();
+    await _saveQueue();
+  }
+
+  Map<String, dynamic>? _findPending(String clientRef) {
+    for (final entry in _queue) {
+      if (entry['clientRef'] == clientRef) return entry;
+    }
+    return null;
+  }
+
+  Map<String, dynamic> _newPendingSale(
+    Map<String, int> items,
+    double discount,
+    String paymentMethod,
+  ) {
+    final lines = <Map<String, dynamic>>[];
+    var subtotal = 0.0;
+    for (final MapEntry(key: id, value: quantity) in items.entries) {
+      final product = _productById(products, id);
+      final unitPrice = _number(product?['sellingPrice']).toDouble();
+      final lineTotal = (unitPrice * quantity * 100).round() / 100;
+      subtotal += lineTotal;
+      lines.add({
+        'productId': id,
+        'quantity': quantity,
+        'name': '${product?['name'] ?? ''}',
+        'unitPrice': unitPrice,
+        'lineTotal': lineTotal,
+      });
+    }
+    return {
+      'clientRef': _uuid(),
+      'shopId': _shopId,
+      'soldAt': DateTime.now().toUtc().toIso8601String(),
+      'items': lines,
+      'discount': discount,
+      'paymentMethod': paymentMethod,
+      'subtotal': subtotal,
+      'total': max(0.0, subtotal - discount),
+      'seller': {'email': email, 'phone': phone},
+    };
+  }
+
+  Map<String, dynamic> _salePayload(Map<String, dynamic> entry) => {
+    'items': [
+      for (final line in entry['items'] as List)
+        {'productId': (line as Map)['productId'], 'quantity': line['quantity']},
+    ],
+    'discount': entry['discount'],
+    'paymentMethod': entry['paymentMethod'],
+    'clientRef': entry['clientRef'],
+    'soldAt': entry['soldAt'],
+  };
+
+  /// How an offline sale looks in sales lists (same shape as a server sale).
+  Map<String, dynamic> _pendingSaleCard(Map<String, dynamic> entry) => {
+    'id': 'offline-${entry['clientRef']}',
+    'clientRef': entry['clientRef'],
+    'pending': true,
+    'syncError': entry['error'],
+    'receiptNumber': KooLocalizations.current.offlineSaleLabel,
+    'createdAt': entry['soldAt'],
+    'status': 'COMPLETED',
+    'paymentMethod': entry['paymentMethod'],
+    'discount': entry['discount'],
+    'subtotal': entry['subtotal'],
+    'totalAmount': entry['total'],
+    'user': entry['seller'],
+    'items': [
+      for (final line in entry['items'] as List)
+        {
+          'productId': (line as Map)['productId'],
+          'product': {'name': line['name']},
+          'quantity': line['quantity'],
+          'unitPrice': line['unitPrice'],
+          'lineTotal': line['lineTotal'],
+        },
+    ],
+  };
+
+  /// A sale reached the server: show the server's copy and take its items out
+  /// of the saved stock, so the numbers stay right until the next refresh.
+  void _addSyncedSale(Map<String, dynamic> entry, dynamic sale) {
+    if (sale is Map) _serverSales.insert(0, sale);
+    _serverProducts = _withStockTaken(_serverProducts, [entry]);
+  }
+
+  void _applyPendingStock() {
+    products = _withStockTaken(_serverProducts, pendingSales);
+  }
+
+  static List<dynamic> _withStockTaken(
+    List<dynamic> list,
+    List<Map<String, dynamic>> entries,
+  ) {
+    final taken = <String, num>{};
+    for (final entry in entries) {
+      for (final line in entry['items'] as List) {
+        final id = '${(line as Map)['productId']}';
+        taken[id] = (taken[id] ?? 0) + _number(line['quantity']);
+      }
+    }
+    if (taken.isEmpty) return List<dynamic>.from(list);
+    return [
+      for (final raw in list)
+        if (raw is Map && taken.containsKey('${raw['id']}'))
+          {
+            ...raw,
+            'quantity': _number(raw['quantity']) - taken['${raw['id']}']!,
+          }
+        else
+          raw,
+    ];
+  }
+
+  static Map? _productById(List<dynamic> list, String id) {
+    for (final raw in list) {
+      if (raw is Map && '${raw['id']}' == id) return raw;
+    }
+    return null;
+  }
+
+  static num _number(dynamic value) =>
+      value is num ? value : num.tryParse('${value ?? ''}') ?? 0;
+
+  static String _uuid() {
+    final random = Random.secure();
+    final bytes = List<int>.generate(16, (_) => random.nextInt(256));
+    bytes[6] = (bytes[6] & 0x0f) | 0x40; // version 4
+    bytes[8] = (bytes[8] & 0x3f) | 0x80; // RFC 4122 variant
+    final hex = bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
+    return '${hex.substring(0, 8)}-${hex.substring(8, 12)}-'
+        '${hex.substring(12, 16)}-${hex.substring(16, 20)}-${hex.substring(20)}';
+  }
+
+  // ---------------------------------------------------------- Being offline
+
+  void _onReachable(bool reachable) {
+    if (reachable == !isOffline) return;
+    isOffline = !reachable;
+    _updateRetryTimer();
+    notifyListeners();
+    // Back online: send what waited.
+    if (reachable && waitingSaleCount > 0) unawaited(syncPendingSales());
+  }
+
+  /// Called when the app comes back to the screen.
+  void appResumed() {
+    if (signedIn && (isOffline || waitingSaleCount > 0)) {
+      unawaited(checkConnection());
+    }
+  }
+
+  void _updateRetryTimer() {
+    final interval = retryInterval;
+    final needed =
+        interval != null && signedIn && (isOffline || waitingSaleCount > 0);
+    if (!needed) {
+      _retryTimer?.cancel();
+      _retryTimer = null;
+      return;
+    }
+    _retryTimer ??= Timer.periodic(interval, (_) {
+      if (_syncRun == null) unawaited(checkConnection());
+    });
+  }
+
+  @override
+  void dispose() {
+    _retryTimer?.cancel();
+    super.dispose();
+  }
+
+  // ---------------------------------------------------- Saved on this phone
+
+  Map<String, dynamic>? get _claims =>
+      api.token == null ? null : _claimsFromToken(api.token!);
+  String? get _userId => _claims?['sub'] as String?;
+  String? get _shopId => _claims?['shopId'] as String?;
+
+  static String _safe(String id) =>
+      id.toLowerCase().replaceAll(RegExp(r'[^a-z0-9\-]'), '_');
+  static String _cacheName(String user) => 'cache_${_safe(user)}';
+  static String _queueName(String user) => 'queue_${_safe(user)}';
+
+  /// Runs a storage task; a storage problem never stops the app.
+  Future<T?> _storage<T>(Future<T> Function(OfflineStore store) task) async {
+    final store = offline;
+    if (store == null) return null;
+    try {
+      return await task(store);
+    } catch (exception) {
+      debugPrint('Koo offline storage: $exception');
+      return null;
+    }
+  }
+
+  Future<void> _saveCache() async {
+    final user = _userId;
+    if (user == null || role == 'SUPERADMIN') return;
+    await _storage(
+      (store) => store.write(_cacheName(user), {
+        'version': 1,
+        'shopId': _shopId,
+        'role': role,
+        'savedAt': lastSyncedAt?.toUtc().toIso8601String(),
+        'dashboard': dashboard,
+        'subscription': subscription,
+        'products': _serverProducts,
+        'categories': categories,
+        'sales': _serverSales,
+        'purchases': purchases,
+        'expenses': expenses,
+        'shops': shops,
+        'maxOwnedShops': maxOwnedShops,
+        'ownedCount': ownedShopCount,
+        'topProductIds': topProductIds,
+      }),
+    );
+  }
+
+  /// Loads the data saved for this account and shop. Returns false if none.
+  Future<bool> _loadCache() async {
+    final user = _userId;
+    if (user == null || role == 'SUPERADMIN') return false;
+    final data = await _storage((store) => store.read(_cacheName(user)));
+    if (data == null ||
+        data['version'] != 1 ||
+        data['shopId'] != _shopId ||
+        data['role'] != role) {
+      return false;
+    }
+    try {
+      dashboard = Map<String, dynamic>.from(data['dashboard'] as Map);
+      subscription = Map<String, dynamic>.from(data['subscription'] as Map);
+      _serverProducts = List<dynamic>.from(data['products'] as List);
+      categories = List<dynamic>.from(data['categories'] as List);
+      _serverSales = List<dynamic>.from(data['sales'] as List);
+      purchases = List<dynamic>.from(data['purchases'] as List);
+      expenses = List<dynamic>.from(data['expenses'] as List);
+      _applyShops(data);
+      topProductIds = [for (final id in data['topProductIds'] as List) '$id'];
+      lastSyncedAt =
+          DateTime.tryParse('${data['savedAt']}')?.toLocal() ?? DateTime.now();
+    } catch (_) {
+      return false;
+    }
+    _applyPendingStock();
+    return true;
+  }
+
+  Future<void> _saveQueue() async {
+    final user = _userId;
+    if (user == null) return;
+    await _storage((store) {
+      if (_queue.isEmpty) return store.delete(_queueName(user));
+      return store.write(_queueName(user), {'version': 1, 'sales': _queue});
+    });
+  }
+
+  Future<void> _loadQueue() async {
+    _queue.clear();
+    final user = _userId;
+    if (user == null) return;
+    final data = await _storage((store) => store.read(_queueName(user)));
+    for (final raw in data?['sales'] as List? ?? const []) {
+      if (raw is Map) _queue.add(Map<String, dynamic>.from(raw));
+    }
   }
 
   Future<void> _perform(Future<void> Function() task) async {

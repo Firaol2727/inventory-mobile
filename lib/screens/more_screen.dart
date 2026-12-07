@@ -4,6 +4,7 @@ import '../core/identity.dart';
 import '../l10n/l10n.dart';
 import '../widgets/common.dart';
 import '../widgets/language_picker.dart';
+import '../widgets/offline_banner.dart';
 import 'app_lock_screen.dart';
 import 'contact_screen.dart';
 import 'shops_screen.dart';
@@ -32,7 +33,7 @@ class MoreScreen extends StatelessWidget {
                 _AccountCard(
                   title: context.l10n.moreSalesStaff,
                   label: state.accountLabel ?? '',
-                  onSignOut: state.signOut,
+                  onSignOut: () => signOutChecked(context, state),
                 ),
                 const SizedBox(height: 12),
                 _ShopsTile(state: state),
@@ -65,7 +66,7 @@ class MoreScreen extends StatelessWidget {
               _AccountCard(
                 title: context.l10n.moreShopOwner,
                 label: state.accountLabel ?? '',
-                onSignOut: state.signOut,
+                onSignOut: () => signOutChecked(context, state),
               ),
               const SizedBox(height: 16),
               _SubscriptionCard(
