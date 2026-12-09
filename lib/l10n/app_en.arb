@@ -408,6 +408,19 @@
   "inventoryReason": "Reason",
   "inventorySaveAdjustment": "Save adjustment",
   "inventoryStockUpdated": "Stock updated",
+  "inventoryAllCategories": "All",
+  "@inventoryAllCategories": {
+    "description": "Category filter chip on the Stock tab that shows every product."
+  },
+  "inventoryProductCount": "{count, plural, =1{1 product} other{{count} products}}",
+  "@inventoryProductCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inventoryCategoryEmptyMessage": "No products in this category yet.",
   "lockLockedTitle": "Koo is locked",
   "lockEnterPin": "Enter your PIN",
   "lockEnterPinFor": "Enter your PIN for {account}",

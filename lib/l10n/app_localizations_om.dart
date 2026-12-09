@@ -704,6 +704,24 @@ class AppLocalizationsOm extends AppLocalizations {
   String get inventoryStockUpdated => 'Kuusaan haaromeera';
 
   @override
+  String get inventoryAllCategories => 'Hunda';
+
+  @override
+  String inventoryProductCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Meeshaalee $count',
+      one: 'Meeshaa 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inventoryCategoryEmptyMessage =>
+      'Gosa kana keessa ammaaf meeshaan hin jiru.';
+
+  @override
   String get lockLockedTitle => 'Koo cufameera';
 
   @override

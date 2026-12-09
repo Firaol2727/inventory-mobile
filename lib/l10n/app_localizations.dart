@@ -1330,6 +1330,24 @@ abstract class AppLocalizations {
   /// **'Stock updated'**
   String get inventoryStockUpdated;
 
+  /// Category filter chip on the Stock tab that shows every product.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get inventoryAllCategories;
+
+  /// No description provided for @inventoryProductCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 product} other{{count} products}}'**
+  String inventoryProductCount(int count);
+
+  /// No description provided for @inventoryCategoryEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No products in this category yet.'**
+  String get inventoryCategoryEmptyMessage;
+
   /// No description provided for @lockLockedTitle.
   ///
   /// In en, this message translates to:

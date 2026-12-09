@@ -61,5 +61,8 @@
   "inventoryQuantity": "Baay'ina",
   "inventoryReason": "Sababa",
   "inventorySaveAdjustment": "Sirreeffama olkaa'i",
-  "inventoryStockUpdated": "Kuusaan haaromeera"
+  "inventoryStockUpdated": "Kuusaan haaromeera",
+  "inventoryAllCategories": "Hunda",
+  "inventoryProductCount": "{count, plural, =1{Meeshaa 1} other{Meeshaalee {count}}}",
+  "inventoryCategoryEmptyMessage": "Gosa kana keessa ammaaf meeshaan hin jiru."
 }

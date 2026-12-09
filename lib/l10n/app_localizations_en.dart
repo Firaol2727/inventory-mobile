@@ -694,6 +694,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inventoryStockUpdated => 'Stock updated';
 
   @override
+  String get inventoryAllCategories => 'All';
+
+  @override
+  String inventoryProductCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count products',
+      one: '1 product',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inventoryCategoryEmptyMessage =>
+      'No products in this category yet.';
+
+  @override
   String get lockLockedTitle => 'Koo is locked';
 
   @override

@@ -17,6 +17,9 @@ class InventoryScreen extends StatefulWidget {
 class _InventoryScreenState extends State<InventoryScreen> {
   final _search = TextEditingController();
   bool _lowOnly = false;
+
+  /// The category chip picked: null for all, '' for products without one.
+  String? _categoryId;
   @override
   void dispose() {
     _search.dispose();
@@ -25,6 +28,20 @@ class _InventoryScreenState extends State<InventoryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final categories = widget.state.categories.whereType<Map>().toList();
+    // How many products each category has, whatever the search or low-stock filter.
+    final counts = <String, int>{};
+    for (final raw in widget.state.products) {
+      final id = productCategoryId(raw as Map);
+      counts[id] = (counts[id] ?? 0) + 1;
+    }
+    final uncategorised = counts[''] ?? 0;
+    // A category deleted since it was picked (or emptied, for "uncategorised") shows all again.
+    final selected = switch (_categoryId) {
+      '' when uncategorised > 0 => '',
+      final String id when categories.any((c) => '${c['id']}' == id) => id,
+      _ => null,
+    };
     final filtered = widget.state.products.where((raw) {
       final item = raw as Map;
       final query = _search.text.trim().toLowerCase();
@@ -32,7 +49,9 @@ class _InventoryScreenState extends State<InventoryScreen> {
           query.isEmpty ||
           '${item['name']} ${item['sku']}'.toLowerCase().contains(query);
       final low = asNum(item['quantity']) <= asNum(item['reorderLevel']);
-      return matches && (!_lowOnly || low);
+      final inCategory =
+          selected == null || productCategoryId(item) == selected;
+      return matches && inCategory && (!_lowOnly || low);
     }).toList();
     final lowCount = widget.state.products.where((raw) {
       final item = raw as Map;
@@ -73,16 +92,54 @@ class _InventoryScreenState extends State<InventoryScreen> {
                 ),
               ),
               const SizedBox(width: 9),
-              FilterChip(
-                selected: _lowOnly,
-                label: Text(l10n.inventoryLowStock),
-                onSelected: (value) => setState(() => _lowOnly = value),
-                selectedColor: const Color(0xffe5f2ef),
-                checkmarkColor: green,
+              // Flexible so a long translation shortens instead of overflowing small phones.
+              Flexible(
+                child: FilterChip(
+                  selected: _lowOnly,
+                  label: Text(
+                    l10n.inventoryLowStock,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  onSelected: (value) => setState(() => _lowOnly = value),
+                  selectedColor: const Color(0xffe5f2ef),
+                  checkmarkColor: green,
+                ),
               ),
             ],
           ),
         ),
+        if (categories.isNotEmpty || uncategorised > 0)
+          SingleChildScrollView(
+            key: const ValueKey('category-filter'),
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+            child: Row(
+              children: [
+                _CategoryChip(
+                  label: l10n.inventoryAllCategories,
+                  count: widget.state.products.length,
+                  selected: selected == null,
+                  onTap: () => setState(() => _categoryId = null),
+                ),
+                for (final category in categories)
+                  _CategoryChip(
+                    label: '${category['name']}',
+                    count: counts['${category['id']}'] ?? 0,
+                    selected: selected == '${category['id']}',
+                    onTap: () =>
+                        setState(() => _categoryId = '${category['id']}'),
+                  ),
+                if (uncategorised > 0)
+                  _CategoryChip(
+                    label: l10n.inventoryUncategorised,
+                    count: uncategorised,
+                    selected: selected == '',
+                    onTap: () => setState(() => _categoryId = ''),
+                  ),
+              ],
+            ),
+          ),
         Expanded(
           child: RefreshIndicator(
             onRefresh: widget.state.refresh,
@@ -91,11 +148,13 @@ class _InventoryScreenState extends State<InventoryScreen> {
                     children: [
                       const SizedBox(height: 70),
                       EmptyState(
-                        title: _search.text.isEmpty
+                        title: _search.text.isEmpty && selected == null
                             ? l10n.inventoryEmptyTitle
                             : l10n.inventoryNothingFound,
                         message: _search.text.isNotEmpty
                             ? l10n.inventoryNothingFoundMessage
+                            : selected != null
+                            ? l10n.inventoryCategoryEmptyMessage
                             : isOwner
                             ? l10n.inventoryEmptyOwnerMessage
                             : l10n.inventoryEmptyStaffMessage,
@@ -366,6 +425,78 @@ class _InventoryScreenState extends State<InventoryScreen> {
                   );
                 }).toList(),
               ),
+      ),
+    );
+  }
+}
+
+/// The id of a product's category, or '' when it has none.
+@visibleForTesting
+String productCategoryId(Map product) =>
+    '${product['categoryId'] ?? (product['category'] as Map?)?['id'] ?? ''}';
+
+/// A category filter chip with its number of products.
+class _CategoryChip extends StatelessWidget {
+  const _CategoryChip({
+    required this.label,
+    required this.count,
+    required this.selected,
+    required this.onTap,
+  });
+  final String label;
+  final int count;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: Semantics(
+        label: '$label, ${context.l10n.inventoryProductCount(count)}',
+        excludeSemantics: true,
+        selected: selected,
+        button: true,
+        child: ChoiceChip(
+          selected: selected,
+          showCheckmark: false,
+          onSelected: (_) => onTap(),
+          selectedColor: const Color(0xffe5f2ef),
+          side: BorderSide(color: selected ? green : const Color(0xffdfe5e3)),
+          label: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 160),
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: selected ? green : ink,
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 6),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
+                decoration: BoxDecoration(
+                  color: selected ? green : const Color(0xffeef1f0),
+                  borderRadius: BorderRadius.circular(99),
+                ),
+                child: Text(
+                  '$count',
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: selected ? Colors.white : muted,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

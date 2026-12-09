@@ -61,5 +61,8 @@
   "inventoryQuantity": "ብዛት",
   "inventoryReason": "ምክንያት",
   "inventorySaveAdjustment": "ማስተካከያውን አስቀምጥ",
-  "inventoryStockUpdated": "ክምችቱ ተስተካክሏል"
+  "inventoryStockUpdated": "ክምችቱ ተስተካክሏል",
+  "inventoryAllCategories": "ሁሉም",
+  "inventoryProductCount": "{count, plural, =1{1 እቃ} other{{count} እቃዎች}}",
+  "inventoryCategoryEmptyMessage": "በዚህ ምድብ ውስጥ እስካሁን እቃ የለም።"
 }

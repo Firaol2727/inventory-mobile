@@ -686,6 +686,23 @@ class AppLocalizationsAm extends AppLocalizations {
   String get inventoryStockUpdated => 'ክምችቱ ተስተካክሏል';
 
   @override
+  String get inventoryAllCategories => 'ሁሉም';
+
+  @override
+  String inventoryProductCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count እቃዎች',
+      one: '1 እቃ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inventoryCategoryEmptyMessage => 'በዚህ ምድብ ውስጥ እስካሁን እቃ የለም።';
+
+  @override
   String get lockLockedTitle => 'Koo ተቆልፏል';
 
   @override
