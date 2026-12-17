@@ -1,0 +1,16 @@
+{
+  "exportTile": "Gurgurtaa fi bittaa buufadhu",
+  "exportTileSubtitle": "Faayilii Excel hanga ji'a tokkoo",
+  "exportTitle": "Gara Excel tti buufadhu",
+  "exportIntro": "Yeroo hanga ji'a tokkoo (guyyaa 31) filadhaa. Faayiliin cuunfaa, gurgurtaa hunda gurguraa isaa waliin, meeshaa gurgurame hunda fi bittaa hunda qaba.",
+  "exportFrom": "Irraa",
+  "exportTo": "Hanga",
+  "exportThisMonth": "Ji'a kana",
+  "exportLastMonth": "Ji'a darbe",
+  "exportLast7Days": "Guyyoota 7 darban",
+  "exportDays": "{count, plural, =1{Guyyaa 1} other{Guyyoota {count}}}",
+  "exportTooLong": "Yeroo ji'a tokko (guyyaa 31) ykn isaa gadi filadhaa.",
+  "exportButton": "Excel buufadhu",
+  "exportShareText": "Gurgurtaa fi bittaa Koo, {from} – {to}",
+  "exportOfflineNote": "Interneetii barbaachisa. Gurgurtaan interneetii malee galmaa'e erga ergamee booda mul'ata."
+}

@@ -16,5 +16,11 @@
   "authSignInButton": "Seeni",
   "authSwitchToSignIn": "Herrega qabduu? Seeni",
   "authSwitchToRegister": "Yeroo jalqabaatii? Herrega suuqii uumi",
-  "authFreeTrialNote": "Suuqiin keessan yeroo yaalii bilisaatiin jalqaba."
+  "authFreeTrialNote": "Suuqiin keessan yeroo yaalii bilisaatiin jalqaba.",
+  "signupTelegramTitle": "Galmee Telegram keessatti xumuri",
+  "signupTelegramBody": "Botii Koo banaa Start tuqi. Akkasumaan herregni kee ammuma uumama. Linkiin daqiiqaa 30 hojjeta.",
+  "signupOpenTelegram": "Telegram bani",
+  "signupCheckButton": "Start tuqe",
+  "signupWaiting": "Herregni kee hanga ammaatti hin qophaane. Botii Koo keessatti Start tuqi, booda kanaan deebi'ii tuqi.",
+  "signupBackToForm": "Gara foormii deebi'i"
 }

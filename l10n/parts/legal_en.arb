@@ -1,0 +1,17 @@
+{
+  "legalTitle": "Terms and privacy",
+  "@legalTitle": {
+    "description": "Title of the screen with the Terms of Use and the Privacy Policy, and of its tile on the More screen."
+  },
+  "legalTermsTab": "Terms of Use",
+  "legalPrivacyTab": "Privacy Policy",
+  "legalTileSubtitle": "How Koo works and how we protect your data",
+  "authLegalNotice": "By creating an account, you agree to Koo's Terms of Use and Privacy Policy.",
+  "@authLegalNotice": {
+    "description": "Shown under the sign-up form."
+  },
+  "authLegalRead": "Read them",
+  "@authLegalRead": {
+    "description": "Button under authLegalNotice that opens the Terms of Use and Privacy Policy."
+  }
+}

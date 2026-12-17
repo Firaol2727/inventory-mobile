@@ -16,5 +16,11 @@
   "authSignInButton": "ግባ",
   "authSwitchToSignIn": "መለያ አለዎት? ግባ",
   "authSwitchToRegister": "አዲስ ነዎት? የሱቅ መለያ ፍጠር",
-  "authFreeTrialNote": "ሱቅዎ በነጻ ሙከራ ጊዜ ይጀምራል።"
+  "authFreeTrialNote": "ሱቅዎ በነጻ ሙከራ ጊዜ ይጀምራል።",
+  "signupTelegramTitle": "መመዝገብዎን በቴሌግራም ይጨርሱ",
+  "signupTelegramBody": "የKoo ቦቱን ከፍተው Start ይጫኑ። መለያዎ ያኔ ይፈጠራል። ማገናኛው ለ30 ደቂቃ ይሰራል።",
+  "signupOpenTelegram": "ቴሌግራምን ክፈት",
+  "signupCheckButton": "Start ተጫንኩ",
+  "signupWaiting": "መለያዎ ገና ዝግጁ አይደለም። በKoo ቦቱ Start ይጫኑ፣ ከዚያ ይህን ቁልፍ እንደገና ይጫኑ።",
+  "signupBackToForm": "ወደ ቅጹ ተመለስ"
 }

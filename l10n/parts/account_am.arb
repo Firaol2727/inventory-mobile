@@ -1,0 +1,20 @@
+{
+  "deleteAccountTile": "መለያ አጥፋ",
+  "deleteAccountTileSubtitle": "መለያዎንና ሱቆችዎን ይዝጉ",
+  "deleteAccountIntro": "መለያዎን ማጥፋት መለያውንና ያሉዎትን ሱቆች ሁሉ ይዘጋል።",
+  "deleteAccountPointSignOut": "እርስዎም ሆኑ ሻጭ ሰራተኞችዎ በሙሉ ይወጣሉ፤ እነዚህን ሱቆች ከዚያ በኋላ መክፈት አይችሉም።",
+  "deleteAccountPointKept": "መዝገቦችዎ ተዘግተው ይቀመጣሉ እንጂ አይሰረዙም፤ Koo-ን ካገኙ መለያውን መልሰን መክፈት እንችላለን።",
+  "deleteAccountPointRefund": "ለደንበኝነት ክፍያ ቀደም ብለው የከፈሉት ገንዘብ አይመለስም።",
+  "deleteAccountPointContact": "ስልክ ቁጥርዎና ኢሜይልዎ ለአዲስ መለያ ነፃ ይሆናሉ።",
+  "deleteAccountShops": "የሚዘጉ ሱቆች",
+  "deleteAccountDownloadHint": "መጀመሪያ ቅጂ ይፈልጋሉ? ሽያጮችዎንና ግዢዎችዎን በExcel ፋይል ያውርዱ።",
+  "deleteAccountUnsent": "{count, plural, =1{ከመስመር ውጭ የተመዘገበ 1 ሽያጭ ገና አልተላከም።} other{ከመስመር ውጭ የተመዘገቡ {count} ሽያጮች ገና አልተላኩም።}} መለያዎን ከማጥፋትዎ በፊት ኢንተርኔት ያገናኙና እንዲላኩ ይጠብቁ።",
+  "deleteAccountConfirm": "መለያዬና ሱቆቼ እንደሚዘጉ ተረድቻለሁ።",
+  "deleteAccountConfirmNeeded": "ለማረጋገጥ ሳጥኑን ይምረጡ",
+  "deleteAccountPasswordHelper": "መለያዎን ለማጥፋት ያስፈልጋል",
+  "deleteAccountButton": "መለያዬን አጥፋ",
+  "deleteAccountDialogTitle": "መለያዎን ያጠፋሉ?",
+  "deleteAccountDialogMessage": "አሁን ይወጣሉ። ይህን ለመመለስ Koo-ን ያግኙ።",
+  "deleteAccountDialogConfirm": "አጥፋ",
+  "deleteAccountDone": "መለያዎ ጠፍቷል።"
+}

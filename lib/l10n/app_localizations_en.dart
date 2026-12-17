@@ -9,6 +9,76 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get deleteAccountTile => 'Delete account';
+
+  @override
+  String get deleteAccountTileSubtitle => 'Close your account and your shops';
+
+  @override
+  String get deleteAccountIntro =>
+      'Deleting your account closes it and every shop you own.';
+
+  @override
+  String get deleteAccountPointSignOut =>
+      'You and all your sales staff are signed out and can no longer open these shops.';
+
+  @override
+  String get deleteAccountPointKept =>
+      'Your records are kept closed, not erased, so Koo can restore the account if you contact us.';
+
+  @override
+  String get deleteAccountPointRefund =>
+      'Money already paid for a subscription is not refunded.';
+
+  @override
+  String get deleteAccountPointContact =>
+      'Your phone number and email become free to use for a new account.';
+
+  @override
+  String get deleteAccountShops => 'Shops that will be closed';
+
+  @override
+  String get deleteAccountDownloadHint =>
+      'Want a copy first? Download your sales and purchases as an Excel file.';
+
+  @override
+  String deleteAccountUnsent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sales recorded offline haven\'t been sent yet.',
+      one: '1 sale recorded offline hasn\'t been sent yet.',
+    );
+    return '$_temp0 Connect to the internet and let them send before you delete your account.';
+  }
+
+  @override
+  String get deleteAccountConfirm =>
+      'I understand that my account and shops will be closed.';
+
+  @override
+  String get deleteAccountConfirmNeeded => 'Tick the box to confirm';
+
+  @override
+  String get deleteAccountPasswordHelper => 'Needed to delete your account';
+
+  @override
+  String get deleteAccountButton => 'Delete my account';
+
+  @override
+  String get deleteAccountDialogTitle => 'Delete your account?';
+
+  @override
+  String get deleteAccountDialogMessage =>
+      'You will be signed out now. To undo this, contact Koo.';
+
+  @override
+  String get deleteAccountDialogConfirm => 'Delete';
+
+  @override
+  String get deleteAccountDone => 'Your account was deleted.';
+
+  @override
   String get adminTitle => 'Subscription review';
 
   @override
@@ -181,6 +251,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authFreeTrialNote => 'Your shop starts with a free trial.';
+
+  @override
+  String get signupTelegramTitle => 'Finish sign-up in Telegram';
+
+  @override
+  String get signupTelegramBody =>
+      'Open the Koo bot and press Start. Your account is created then. The link works for 30 minutes.';
+
+  @override
+  String get signupOpenTelegram => 'Open Telegram';
+
+  @override
+  String get signupCheckButton => 'I pressed Start';
+
+  @override
+  String get signupWaiting =>
+      'Your account is not ready yet. Press Start in the Koo bot, then tap this button again.';
+
+  @override
+  String get signupBackToForm => 'Back to the form';
 
   @override
   String get appTitle => 'Koo';
@@ -406,6 +496,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashboardVoided => 'Voided';
+
+  @override
+  String get exportTile => 'Download sales and purchases';
+
+  @override
+  String get exportTileSubtitle => 'Excel file for up to one month';
+
+  @override
+  String get exportTitle => 'Download to Excel';
+
+  @override
+  String get exportIntro =>
+      'Choose a period of up to one month (31 days). The file has a summary, every sale with its seller, every item sold, and every purchase.';
+
+  @override
+  String get exportFrom => 'From';
+
+  @override
+  String get exportTo => 'To';
+
+  @override
+  String get exportThisMonth => 'This month';
+
+  @override
+  String get exportLastMonth => 'Last month';
+
+  @override
+  String get exportLast7Days => 'Last 7 days';
+
+  @override
+  String exportDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get exportTooLong => 'Choose a period of one month (31 days) or less.';
+
+  @override
+  String get exportButton => 'Download Excel';
+
+  @override
+  String exportShareText(String from, String to) {
+    return 'Koo sales and purchases, $from – $to';
+  }
+
+  @override
+  String get exportOfflineNote =>
+      'Needs internet. Sales recorded offline appear once they are sent.';
 
   @override
   String get forgotTitle => 'Reset password';
@@ -712,6 +856,25 @@ class AppLocalizationsEn extends AppLocalizations {
       'No products in this category yet.';
 
   @override
+  String get legalTitle => 'Terms and privacy';
+
+  @override
+  String get legalTermsTab => 'Terms of Use';
+
+  @override
+  String get legalPrivacyTab => 'Privacy Policy';
+
+  @override
+  String get legalTileSubtitle => 'How Koo works and how we protect your data';
+
+  @override
+  String get authLegalNotice =>
+      'By creating an account, you agree to Koo\'s Terms of Use and Privacy Policy.';
+
+  @override
+  String get authLegalRead => 'Read them';
+
+  @override
   String get lockLockedTitle => 'Koo is locked';
 
   @override
@@ -864,30 +1027,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sales and profit by person, today to this month';
 
   @override
-  String get moreRecentPurchases => 'Recent purchases';
-
-  @override
-  String get moreNoPurchases => 'No purchases yet';
-
-  @override
   String get moreNoPurchasesMessage => 'Received stock will appear here.';
-
-  @override
-  String morePurchaseLine(int count, String date) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count products',
-      one: '1 product',
-    );
-    return '$_temp0 · $date';
-  }
-
-  @override
-  String get moreRecentExpenses => 'Recent expenses';
-
-  @override
-  String get moreNoExpenses => 'No expenses yet';
 
   @override
   String get moreNoExpensesMessage =>
@@ -1304,6 +1444,131 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminAccountSaved => 'Account saved';
+
+  @override
+  String get moreViewPurchases => 'View purchases';
+
+  @override
+  String get moreViewPurchasesSubtitle => 'Every delivery received, by date';
+
+  @override
+  String get moreViewExpenses => 'View expenses';
+
+  @override
+  String get moreViewExpensesSubtitle => 'Every cost recorded, by date';
+
+  @override
+  String get recordsToday => 'Today';
+
+  @override
+  String get recordsLast7Days => 'Last 7 days';
+
+  @override
+  String get recordsThisMonth => 'This month';
+
+  @override
+  String get recordsLastMonth => 'Last month';
+
+  @override
+  String get recordsPickDates => 'Pick dates';
+
+  @override
+  String get purchasesTitle => 'Purchases';
+
+  @override
+  String get expensesTitle => 'Expenses';
+
+  @override
+  String get purchasesTotal => 'Total received';
+
+  @override
+  String get expensesTotal => 'Total spent';
+
+  @override
+  String purchasesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count purchases',
+      one: '1 purchase',
+      zero: 'No purchases',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String expensesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expenses',
+      one: '1 expense',
+      zero: 'No expenses',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get purchasesEmpty => 'No purchases in this period';
+
+  @override
+  String get expensesEmpty => 'No expenses in this period';
+
+  @override
+  String get purchasesNoSupplier => 'No supplier';
+
+  @override
+  String purchaseProducts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count products',
+      one: '1 product',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordsBy(String name) {
+    return 'by $name';
+  }
+
+  @override
+  String get recordsVoided => 'Voided';
+
+  @override
+  String get recordsVoidedNote =>
+      'Voided purchases are not counted in the total.';
+
+  @override
+  String recordsLimitNote(int count) {
+    return 'Showing the latest $count. Choose a shorter period to see them all.';
+  }
+
+  @override
+  String get expensesByCategory => 'By category';
+
+  @override
+  String inventoryInShop(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'In shop $count days',
+      one: 'In shop 1 day',
+      zero: 'Received today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inventoryLastReceived(String date) {
+    return 'Last received $date';
+  }
+
+  @override
+  String inventoryAddedOn(String date) {
+    return 'Added $date, never received since';
+  }
 
   @override
   String reportsOnlyYourSales(String range) {

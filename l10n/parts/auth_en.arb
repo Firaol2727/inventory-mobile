@@ -25,5 +25,11 @@
   "authSignInButton": "Sign in",
   "authSwitchToSignIn": "Already set up? Sign in",
   "authSwitchToRegister": "First time here? Create a shop account",
-  "authFreeTrialNote": "Your shop starts with a free trial."
+  "authFreeTrialNote": "Your shop starts with a free trial.",
+  "signupTelegramTitle": "Finish sign-up in Telegram",
+  "signupTelegramBody": "Open the Koo bot and press Start. Your account is created then. The link works for 30 minutes.",
+  "signupOpenTelegram": "Open Telegram",
+  "signupCheckButton": "I pressed Start",
+  "signupWaiting": "Your account is not ready yet. Press Start in the Koo bot, then tap this button again.",
+  "signupBackToForm": "Back to the form"
 }

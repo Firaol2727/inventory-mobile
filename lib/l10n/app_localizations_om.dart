@@ -9,6 +9,78 @@ class AppLocalizationsOm extends AppLocalizations {
   AppLocalizationsOm([String locale = 'om']) : super(locale);
 
   @override
+  String get deleteAccountTile => 'Herrega haqi';
+
+  @override
+  String get deleteAccountTileSubtitle => 'Herregaa fi suuqota keessan cufaa';
+
+  @override
+  String get deleteAccountIntro =>
+      'Herrega keessan haquun herrega sanaa fi suuqota isin qabdan hunda cufa.';
+
+  @override
+  String get deleteAccountPointSignOut =>
+      'Isinii fi hojjettoonni gurgurtaa keessan hundi ni ba\'u; suuqota kana sana booda banuu hin dandeessan.';
+
+  @override
+  String get deleteAccountPointKept =>
+      'Galmeewwan keessan cufamanii olkaa\'amu malee hin haqaman; yoo nu quunnamtan Koon herrega deebisee banuu danda\'a.';
+
+  @override
+  String get deleteAccountPointRefund =>
+      'Maallaqni duraan kaffaltii tajaajilaatiif kaffaltan hin deebi\'u.';
+
+  @override
+  String get deleteAccountPointContact =>
+      'Lakkoofsi bilbilaa fi imeeliin keessan herrega haaraaf bilisa ta\'u.';
+
+  @override
+  String get deleteAccountShops => 'Suuqota cufaman';
+
+  @override
+  String get deleteAccountDownloadHint =>
+      'Jalqaba garagalcha barbaadduu? Gurgurtaa fi bittaa keessan faayilii Excel tiin buufadhaa.';
+
+  @override
+  String deleteAccountUnsent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Gurgurtaan interneetii malee galmaa\'an $count ammallee hin ergamne.',
+      one: 'Gurgurtaan interneetii malee galmaa\'e 1 ammallee hin ergamne.',
+    );
+    return '$_temp0 Osoo herrega keessan hin haqin dura interneetii walqunnamsiisaatii akka ergaman eegaa.';
+  }
+
+  @override
+  String get deleteAccountConfirm =>
+      'Herregni fi suuqonni koo akka cufaman hubadheera.';
+
+  @override
+  String get deleteAccountConfirmNeeded => 'Mirkaneessuuf saanduqa filadhaa';
+
+  @override
+  String get deleteAccountPasswordHelper =>
+      'Herrega keessan haquuf barbaachisa';
+
+  @override
+  String get deleteAccountButton => 'Herrega koo haqi';
+
+  @override
+  String get deleteAccountDialogTitle => 'Herrega keessan haqxuu?';
+
+  @override
+  String get deleteAccountDialogMessage =>
+      'Amma ni baatu. Kana deebisuuf Koo quunnamaa.';
+
+  @override
+  String get deleteAccountDialogConfirm => 'Haqi';
+
+  @override
+  String get deleteAccountDone => 'Herregni keessan haqameera.';
+
+  @override
   String get adminTitle => 'Ilaalcha kaffaltii tajaajilaa';
 
   @override
@@ -183,6 +255,26 @@ class AppLocalizationsOm extends AppLocalizations {
   @override
   String get authFreeTrialNote =>
       'Suuqiin keessan yeroo yaalii bilisaatiin jalqaba.';
+
+  @override
+  String get signupTelegramTitle => 'Galmee Telegram keessatti xumuri';
+
+  @override
+  String get signupTelegramBody =>
+      'Botii Koo banaa Start tuqi. Akkasumaan herregni kee ammuma uumama. Linkiin daqiiqaa 30 hojjeta.';
+
+  @override
+  String get signupOpenTelegram => 'Telegram bani';
+
+  @override
+  String get signupCheckButton => 'Start tuqe';
+
+  @override
+  String get signupWaiting =>
+      'Herregni kee hanga ammaatti hin qophaane. Botii Koo keessatti Start tuqi, booda kanaan deebi\'ii tuqi.';
+
+  @override
+  String get signupBackToForm => 'Gara foormii deebi\'i';
 
   @override
   String get appTitle => 'Koo';
@@ -415,6 +507,61 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get dashboardVoided => 'Haqameera';
+
+  @override
+  String get exportTile => 'Gurgurtaa fi bittaa buufadhu';
+
+  @override
+  String get exportTileSubtitle => 'Faayilii Excel hanga ji\'a tokkoo';
+
+  @override
+  String get exportTitle => 'Gara Excel tti buufadhu';
+
+  @override
+  String get exportIntro =>
+      'Yeroo hanga ji\'a tokkoo (guyyaa 31) filadhaa. Faayiliin cuunfaa, gurgurtaa hunda gurguraa isaa waliin, meeshaa gurgurame hunda fi bittaa hunda qaba.';
+
+  @override
+  String get exportFrom => 'Irraa';
+
+  @override
+  String get exportTo => 'Hanga';
+
+  @override
+  String get exportThisMonth => 'Ji\'a kana';
+
+  @override
+  String get exportLastMonth => 'Ji\'a darbe';
+
+  @override
+  String get exportLast7Days => 'Guyyoota 7 darban';
+
+  @override
+  String exportDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Guyyoota $count',
+      one: 'Guyyaa 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get exportTooLong =>
+      'Yeroo ji\'a tokko (guyyaa 31) ykn isaa gadi filadhaa.';
+
+  @override
+  String get exportButton => 'Excel buufadhu';
+
+  @override
+  String exportShareText(String from, String to) {
+    return 'Gurgurtaa fi bittaa Koo, $from – $to';
+  }
+
+  @override
+  String get exportOfflineNote =>
+      'Interneetii barbaachisa. Gurgurtaan interneetii malee galmaa\'e erga ergamee booda mul\'ata.';
 
   @override
   String get forgotTitle => 'Jecha icciitii haaromsi';
@@ -722,6 +869,26 @@ class AppLocalizationsOm extends AppLocalizations {
       'Gosa kana keessa ammaaf meeshaan hin jiru.';
 
   @override
+  String get legalTitle => 'Haala fi iccitii';
+
+  @override
+  String get legalTermsTab => 'Haala itti fayyadamaa';
+
+  @override
+  String get legalPrivacyTab => 'Imaammata iccitii';
+
+  @override
+  String get legalTileSubtitle =>
+      'Koon akkamitti akka hojjetu fi odeeffannoo keessan akkamitti akka eegnu';
+
+  @override
+  String get authLegalNotice =>
+      'Herrega uumuun, Haala Itti Fayyadamaa fi Imaammata Iccitii Koo irratti walii galtu.';
+
+  @override
+  String get authLegalRead => 'Dubbisaa';
+
+  @override
   String get lockLockedTitle => 'Koo cufameera';
 
   @override
@@ -877,30 +1044,7 @@ class AppLocalizationsOm extends AppLocalizations {
       'Gurgurtaa fi bu\'aa nama namaan, har\'aa hanga ji\'a kanaatti';
 
   @override
-  String get moreRecentPurchases => 'Bittaa dhiyoo';
-
-  @override
-  String get moreNoPurchases => 'Ammaaf bittaan hin jiru';
-
-  @override
   String get moreNoPurchasesMessage => 'Kuusaan fudhatame asitti mul\'ata.';
-
-  @override
-  String morePurchaseLine(int count, String date) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Meeshaa $count',
-      one: 'Meeshaa 1',
-    );
-    return '$_temp0 · $date';
-  }
-
-  @override
-  String get moreRecentExpenses => 'Baasii dhiyoo';
-
-  @override
-  String get moreNoExpenses => 'Ammaaf baasiin hin jiru';
 
   @override
   String get moreNoExpensesMessage =>
@@ -1322,6 +1466,131 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get adminAccountSaved => 'Herregni olkaa\'ameera';
+
+  @override
+  String get moreViewPurchases => 'Bittaa ilaali';
+
+  @override
+  String get moreViewPurchasesSubtitle => 'Bittaa fudhatame hunda, guyyaan';
+
+  @override
+  String get moreViewExpenses => 'Baasii ilaali';
+
+  @override
+  String get moreViewExpensesSubtitle => 'Baasii galmaa\'e hunda, guyyaan';
+
+  @override
+  String get recordsToday => 'Har\'a';
+
+  @override
+  String get recordsLast7Days => 'Guyyoota 7 darban';
+
+  @override
+  String get recordsThisMonth => 'Ji\'a kana';
+
+  @override
+  String get recordsLastMonth => 'Ji\'a darbe';
+
+  @override
+  String get recordsPickDates => 'Guyyaa filadhu';
+
+  @override
+  String get purchasesTitle => 'Bittaa';
+
+  @override
+  String get expensesTitle => 'Baasiiwwan';
+
+  @override
+  String get purchasesTotal => 'Bittaa waliigalaa';
+
+  @override
+  String get expensesTotal => 'Baasii waliigalaa';
+
+  @override
+  String purchasesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bittaa $count',
+      one: 'Bittaa 1',
+      zero: 'Bittaan hin jiru',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String expensesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Baasii $count',
+      one: 'Baasii 1',
+      zero: 'Baasiin hin jiru',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get purchasesEmpty => 'Yeroo kana keessa bittaan hin jiru';
+
+  @override
+  String get expensesEmpty => 'Yeroo kana keessa baasiin hin jiru';
+
+  @override
+  String get purchasesNoSupplier => 'Dhiyeessaan hin ibsamne';
+
+  @override
+  String purchaseProducts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Oomishaalee $count',
+      one: 'Oomisha 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordsBy(String name) {
+    return 'Kan galmeesse: $name';
+  }
+
+  @override
+  String get recordsVoided => 'Haqameera';
+
+  @override
+  String get recordsVoidedNote =>
+      'Bittaan haqame ida\'ama keessatti hin lakkaa\'amne.';
+
+  @override
+  String recordsLimitNote(int count) {
+    return 'Kan dhiyoo $count qofatu mul\'ata. Hunda arguuf yeroo gabaabaa filadhu.';
+  }
+
+  @override
+  String get expensesByCategory => 'Akaakuun';
+
+  @override
+  String inventoryInShop(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Suuqii keessa guyyaa $count',
+      one: 'Suuqii keessa guyyaa 1',
+      zero: 'Har\'a gale',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inventoryLastReceived(String date) {
+    return 'Yeroo dhumaaf kan gale $date';
+  }
+
+  @override
+  String inventoryAddedOn(String date) {
+    return 'Kan dabalame $date, sana booda hin galle';
+  }
 
   @override
   String reportsOnlyYourSales(String range) {

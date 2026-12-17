@@ -182,13 +182,17 @@ class AppState extends ChangeNotifier {
   }
 
   /// Signs in or signs up. [identifier] is a phone number or an email.
-  Future<void> authenticate({
+  /// Signs in, or starts a sign-up. A sign-up creates nothing until the person presses Start in the
+  /// Koo Telegram bot, so it returns the link to open instead of signing in. Returns that link for a
+  /// sign-up, or null once signed in.
+  Future<Uri?> authenticate({
     required String identifier,
     required String password,
     required bool register,
     String? fullName,
     String? shopName,
   }) async {
+    Uri? signupLink;
     await _perform(() async {
       final response =
           await api.post(register ? '/auth/register' : '/auth/login', {
@@ -198,10 +202,19 @@ class AppState extends ChangeNotifier {
                   'fullName': fullName!.trim(),
                 if (register && (shopName ?? '').trim().isNotEmpty)
                   'shopName': shopName!.trim(),
+                // The sign-up form says that creating an account accepts
+                // the Terms of Use and Privacy Policy.
+                if (register) 'acceptTerms': true,
               })
               as Map;
+      if (response['status'] == 'telegram_required') {
+        final link = response['telegramLink'] as Map;
+        signupLink = Uri.parse(link['url'] as String);
+        return;
+      }
       await _applySession(response);
     });
+    return signupLink;
   }
 
   /// Switches the session to another shop the user belongs to.
@@ -236,6 +249,64 @@ class AppState extends ChangeNotifier {
     this.email = user['email'] as String?;
     this.phone = user['phone'] as String?;
     notifyListeners();
+  }
+
+  /// Deletes the owner's account and closes their shops on the server, then
+  /// signs out here. Throws [ApiException] (e.g. wrong password) and keeps the
+  /// session when the server refuses.
+  Future<void> deleteAccount(String currentPassword) async {
+    await api.post('/auth/me/delete', {'currentPassword': currentPassword});
+    await signOut();
+  }
+
+  /// Excel file of the shop's sales and purchases from [from] to [to]
+  /// (calendar days on this phone, at most 31 days). Owners only.
+  /// Most rows one list screen asks for; the server allows up to 500.
+  static const recordListLimit = 500;
+
+  /// Purchases received from [from] to [to] (whole days, phone's time zone), newest first.
+  Future<List<Map<String, dynamic>>> loadPurchases(
+    DateTime from,
+    DateTime to,
+  ) => _loadRecords('/purchases', from, to);
+
+  /// Expenses recorded from [from] to [to] (whole days, phone's time zone), newest first.
+  Future<List<Map<String, dynamic>>> loadExpenses(DateTime from, DateTime to) =>
+      _loadRecords('/expenses', from, to);
+
+  Future<List<Map<String, dynamic>>> _loadRecords(
+    String path,
+    DateTime from,
+    DateTime to,
+  ) async {
+    String day(DateTime d) =>
+        '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+    final rows = await api.get(
+      path,
+      query: {
+        'from': day(from),
+        'to': day(to),
+        'offsetMinutes': '${DateTime.now().timeZoneOffset.inMinutes}',
+        'limit': '$recordListLimit',
+      },
+    );
+    return [
+      for (final row in rows as List) Map<String, dynamic>.from(row as Map),
+    ];
+  }
+
+  Future<List<int>> downloadSalesWorkbook(DateTime from, DateTime to) {
+    String day(DateTime d) =>
+        '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+    return api.download(
+      '/reports/export',
+      query: {
+        'from': day(from),
+        'to': day(to),
+        'offsetMinutes': '${DateTime.now().timeZoneOffset.inMinutes}',
+        'lang': _notificationLanguage,
+      },
+    );
   }
 
   Future<void> _applySession(Map response) async {

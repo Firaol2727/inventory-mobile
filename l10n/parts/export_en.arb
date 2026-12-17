@@ -1,0 +1,26 @@
+{
+  "exportTile": "Download sales and purchases",
+  "@exportTile": {
+    "description": "Tile on the More screen (owners only) that opens the Excel export."
+  },
+  "exportTileSubtitle": "Excel file for up to one month",
+  "exportTitle": "Download to Excel",
+  "exportIntro": "Choose a period of up to one month (31 days). The file has a summary, every sale with its seller, every item sold, and every purchase.",
+  "exportFrom": "From",
+  "exportTo": "To",
+  "exportThisMonth": "This month",
+  "exportLastMonth": "Last month",
+  "exportLast7Days": "Last 7 days",
+  "exportDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "@exportDays": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "exportTooLong": "Choose a period of one month (31 days) or less.",
+  "exportButton": "Download Excel",
+  "exportShareText": "Koo sales and purchases, {from} – {to}",
+  "@exportShareText": {
+    "description": "Text sent with the Excel file when sharing it.",
+    "placeholders": { "from": { "type": "String" }, "to": { "type": "String" } }
+  },
+  "exportOfflineNote": "Needs internet. Sales recorded offline appear once they are sent."
+}

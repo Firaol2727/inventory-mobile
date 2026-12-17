@@ -7,6 +7,10 @@ import '../widgets/language_picker.dart';
 import '../widgets/offline_banner.dart';
 import 'app_lock_screen.dart';
 import 'contact_screen.dart';
+import 'delete_account_screen.dart';
+import 'export_screen.dart';
+import 'legal_screen.dart';
+import 'records_screen.dart';
 import 'shops_screen.dart';
 import 'staff_performance_screen.dart';
 import 'subscription_screen.dart';
@@ -45,6 +49,8 @@ class MoreScreen extends StatelessWidget {
                 _LanguageTile(state: state),
                 const SizedBox(height: 8),
                 _AboutTile(state: state),
+                const SizedBox(height: 8),
+                const _LegalTile(),
               ]),
             ),
           ),
@@ -88,6 +94,21 @@ class MoreScreen extends StatelessWidget {
               _LanguageTile(state: state),
               const SizedBox(height: 8),
               _AboutTile(state: state),
+              const SizedBox(height: 8),
+              const _LegalTile(),
+              const SizedBox(height: 8),
+              _OperationTile(
+                icon: Icons.person_remove_outlined,
+                title: context.l10n.deleteAccountTile,
+                subtitle: context.l10n.deleteAccountTileSubtitle,
+                tint: const Color(0xffffefed),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => DeleteAccountScreen(state: state),
+                  ),
+                ),
+              ),
               const SizedBox(height: 18),
               SectionTitle(context.l10n.moreShopOperations),
               const SizedBox(height: 11),
@@ -100,11 +121,37 @@ class MoreScreen extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               _OperationTile(
+                icon: Icons.fact_check_outlined,
+                title: context.l10n.moreViewPurchases,
+                subtitle: context.l10n.moreViewPurchasesSubtitle,
+                tint: const Color(0xfffff0dc),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => PurchasesScreen(state: state),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              _OperationTile(
                 icon: Icons.receipt_outlined,
                 title: context.l10n.moreRecordExpense,
                 subtitle: context.l10n.moreRecordExpenseSubtitle,
                 tint: const Color(0xfff2eafa),
                 onTap: () => _showExpense(context),
+              ),
+              const SizedBox(height: 8),
+              _OperationTile(
+                icon: Icons.request_quote_outlined,
+                title: context.l10n.moreViewExpenses,
+                subtitle: context.l10n.moreViewExpensesSubtitle,
+                tint: const Color(0xfff2eafa),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => ExpensesScreen(state: state),
+                  ),
+                ),
               ),
               const SizedBox(height: 8),
               _OperationTile(
@@ -147,146 +194,17 @@ class MoreScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 23),
-              SectionTitle(context.l10n.moreRecentPurchases),
-              const SizedBox(height: 10),
-              if (state.purchases.isEmpty)
-                SurfaceCard(
-                  padding: const EdgeInsets.all(4),
-                  child: EmptyState(
-                    title: context.l10n.moreNoPurchases,
-                    message: context.l10n.moreNoPurchasesMessage,
-                    icon: Icons.local_shipping_outlined,
-                  ),
-                )
-              else
-                ...state.purchases.take(4).map((raw) {
-                  final p = raw as Map;
-                  final items = p['items'] as List? ?? [];
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: SurfaceCard(
-                      padding: const EdgeInsets.all(14),
-                      child: Row(
-                        children: [
-                          const CircleAvatar(
-                            backgroundColor: Color(0xfffff1df),
-                            child: Icon(
-                              Icons.inventory_2_outlined,
-                              color: Color(0xffac6a1b),
-                              size: 19,
-                            ),
-                          ),
-                          const SizedBox(width: 11),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  '${p['supplier'] ?? p['referenceNumber']}',
-                                  style: const TextStyle(
-                                    color: ink,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                                Text(
-                                  context.l10n.morePurchaseLine(
-                                    items.length,
-                                    dateLabel(p['createdAt']),
-                                  ),
-                                  style: const TextStyle(
-                                    color: muted,
-                                    fontSize: 11,
-                                  ),
-                                ),
-                                if ('${p['notes'] ?? ''}'.trim().isNotEmpty)
-                                  Text(
-                                    '${p['notes']}',
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                      color: muted,
-                                      fontSize: 11,
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          ),
-                          Text(
-                            money(p['totalAmount']),
-                            style: const TextStyle(
-                              color: ink,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
-                }),
-              const SizedBox(height: 19),
-              SectionTitle(context.l10n.moreRecentExpenses),
-              const SizedBox(height: 10),
-              if (state.expenses.isEmpty)
-                SurfaceCard(
-                  padding: const EdgeInsets.all(4),
-                  child: EmptyState(
-                    title: context.l10n.moreNoExpenses,
-                    message: context.l10n.moreNoExpensesMessage,
-                    icon: Icons.payments_outlined,
-                  ),
-                )
-              else
-                ...state.expenses.take(4).map((raw) {
-                  final item = raw as Map;
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: SurfaceCard(
-                      padding: const EdgeInsets.all(14),
-                      child: Row(
-                        children: [
-                          const CircleAvatar(
-                            backgroundColor: Color(0xfff2eafa),
-                            child: Icon(
-                              Icons.receipt_outlined,
-                              color: Color(0xff7655a3),
-                              size: 19,
-                            ),
-                          ),
-                          const SizedBox(width: 11),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  '${item['description']}',
-                                  style: const TextStyle(
-                                    color: ink,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                                Text(
-                                  '${item['category'] ?? context.l10n.moreExpenseGeneral} · ${dateLabel(item['createdAt'])}',
-                                  style: const TextStyle(
-                                    color: muted,
-                                    fontSize: 11,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Text(
-                            '− ${money(item['amount'])}',
-                            style: const TextStyle(
-                              color: Color(0xffad574c),
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
-                }),
+              const SizedBox(height: 8),
+              _OperationTile(
+                icon: Icons.table_view_rounded,
+                title: context.l10n.exportTile,
+                subtitle: context.l10n.exportTileSubtitle,
+                tint: const Color(0xffe7f3eb),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => ExportScreen(state: state)),
+                ),
+              ),
             ]),
           ),
         ),
@@ -1054,6 +972,22 @@ class _AboutTile extends StatelessWidget {
           onDone: () => Navigator.pop(tourContext),
         ),
       ),
+    ),
+  );
+}
+
+/// Opens the Terms of Use and the Privacy Policy.
+class _LegalTile extends StatelessWidget {
+  const _LegalTile();
+  @override
+  Widget build(BuildContext context) => _OperationTile(
+    icon: Icons.gavel_rounded,
+    title: context.l10n.legalTitle,
+    subtitle: context.l10n.legalTileSubtitle,
+    tint: const Color(0xfff2eafa),
+    onTap: () => Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const LegalScreen()),
     ),
   );
 }

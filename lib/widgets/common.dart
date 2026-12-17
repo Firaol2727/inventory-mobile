@@ -40,6 +40,25 @@ String compactMoney(dynamic value) {
   return amount.toStringAsFixed(0);
 }
 
+/// When a product's current stock arrived: its last received purchase, or, if
+/// it was never received, when it was added. Null when neither is known.
+DateTime? stockSince(Map product) => DateTime.tryParse(
+  '${product['lastPurchasedAt'] ?? product['createdAt']}',
+)?.toLocal();
+
+/// Whole calendar days from [since] to [now] (0 on the same day).
+int daysInShop(DateTime since, [DateTime? now]) {
+  final today = DateUtils.dateOnly(now ?? DateTime.now());
+  final days = today.difference(DateUtils.dateOnly(since)).inDays;
+  return days < 0 ? 0 : days;
+}
+
+/// A date as "12 Nov 2026" in the app's language.
+String dayLabel(DateTime date) {
+  final months = KooLocalizations.current.monthsShort.split(' ');
+  return '${date.day} ${months[date.month - 1]} ${date.year}';
+}
+
 String dateLabel(dynamic value) {
   final date = DateTime.tryParse('$value')?.toLocal();
   if (date == null) return '';

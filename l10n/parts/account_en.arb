@@ -1,0 +1,26 @@
+{
+  "deleteAccountTile": "Delete account",
+  "@deleteAccountTile": {
+    "description": "Tile on the More screen (owners only) and title of the delete-account screen. The Terms of Use refer to it as More → Delete account."
+  },
+  "deleteAccountTileSubtitle": "Close your account and your shops",
+  "deleteAccountIntro": "Deleting your account closes it and every shop you own.",
+  "deleteAccountPointSignOut": "You and all your sales staff are signed out and can no longer open these shops.",
+  "deleteAccountPointKept": "Your records are kept closed, not erased, so Koo can restore the account if you contact us.",
+  "deleteAccountPointRefund": "Money already paid for a subscription is not refunded.",
+  "deleteAccountPointContact": "Your phone number and email become free to use for a new account.",
+  "deleteAccountShops": "Shops that will be closed",
+  "deleteAccountDownloadHint": "Want a copy first? Download your sales and purchases as an Excel file.",
+  "deleteAccountUnsent": "{count, plural, =1{1 sale recorded offline hasn't been sent yet.} other{{count} sales recorded offline haven't been sent yet.}} Connect to the internet and let them send before you delete your account.",
+  "@deleteAccountUnsent": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "deleteAccountConfirm": "I understand that my account and shops will be closed.",
+  "deleteAccountConfirmNeeded": "Tick the box to confirm",
+  "deleteAccountPasswordHelper": "Needed to delete your account",
+  "deleteAccountButton": "Delete my account",
+  "deleteAccountDialogTitle": "Delete your account?",
+  "deleteAccountDialogMessage": "You will be signed out now. To undo this, contact Koo.",
+  "deleteAccountDialogConfirm": "Delete",
+  "deleteAccountDone": "Your account was deleted."
+}

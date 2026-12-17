@@ -1,0 +1,16 @@
+{
+  "exportTile": "ሽያጭና ግዢ አውርድ",
+  "exportTileSubtitle": "እስከ አንድ ወር የሚሆን የExcel ፋይል",
+  "exportTitle": "ወደ Excel አውርድ",
+  "exportIntro": "እስከ አንድ ወር (31 ቀን) የሚሆን ጊዜ ይምረጡ። ፋይሉ ማጠቃለያ፣ እያንዳንዱን ሽያጭ ከሻጩ ጋር፣ የተሸጠውን እያንዳንዱን እቃ እና እያንዳንዱን ግዢ ይይዛል።",
+  "exportFrom": "ከ",
+  "exportTo": "እስከ",
+  "exportThisMonth": "በዚህ ወር",
+  "exportLastMonth": "ያለፈው ወር",
+  "exportLast7Days": "ያለፉት 7 ቀናት",
+  "exportDays": "{count, plural, =1{1 ቀን} other{{count} ቀናት}}",
+  "exportTooLong": "አንድ ወር (31 ቀን) ወይም ከዚያ ያነሰ ጊዜ ይምረጡ።",
+  "exportButton": "Excel አውርድ",
+  "exportShareText": "የKoo ሽያጭና ግዢ፣ {from} – {to}",
+  "exportOfflineNote": "ኢንተርኔት ያስፈልጋል። ከመስመር ውጭ የተመዘገቡ ሽያጮች ከተላኩ በኋላ ይታያሉ።"
+}

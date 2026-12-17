@@ -1,0 +1,91 @@
+{
+  "moreViewPurchases": "View purchases",
+  "@moreViewPurchases": {
+    "description": "Tile on More (owners) that opens the list of purchases with a date filter."
+  },
+  "moreViewPurchasesSubtitle": "Every delivery received, by date",
+  "moreViewExpenses": "View expenses",
+  "moreViewExpensesSubtitle": "Every cost recorded, by date",
+  "recordsToday": "Today",
+  "recordsLast7Days": "Last 7 days",
+  "recordsThisMonth": "This month",
+  "recordsLastMonth": "Last month",
+  "recordsPickDates": "Pick dates",
+  "purchasesTitle": "Purchases",
+  "expensesTitle": "Expenses",
+  "purchasesTotal": "Total received",
+  "expensesTotal": "Total spent",
+  "purchasesCount": "{count, plural, =0{No purchases} =1{1 purchase} other{{count} purchases}}",
+  "@purchasesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expensesCount": "{count, plural, =0{No expenses} =1{1 expense} other{{count} expenses}}",
+  "@expensesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "purchasesEmpty": "No purchases in this period",
+  "expensesEmpty": "No expenses in this period",
+  "purchasesNoSupplier": "No supplier",
+  "purchaseProducts": "{count, plural, =1{1 product} other{{count} products}}",
+  "@purchaseProducts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsBy": "by {name}",
+  "@recordsBy": {
+    "description": "Who received a purchase or recorded an expense.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsVoided": "Voided",
+  "recordsVoidedNote": "Voided purchases are not counted in the total.",
+  "recordsLimitNote": "Showing the latest {count}. Choose a shorter period to see them all.",
+  "@recordsLimitNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expensesByCategory": "By category",
+  "inventoryInShop": "{count, plural, =0{Received today} =1{In shop 1 day} other{In shop {count} days}}",
+  "@inventoryInShop": {
+    "description": "How long the current stock has been in the shop: days since it was last received (or added).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inventoryLastReceived": "Last received {date}",
+  "@inventoryLastReceived": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryAddedOn": "Added {date}, never received since",
+  "@inventoryAddedOn": {
+    "description": "Product with no purchase recorded: when it was added.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
+}

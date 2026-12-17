@@ -100,6 +100,114 @@ abstract class AppLocalizations {
     Locale('om'),
   ];
 
+  /// Tile on the More screen (owners only) and title of the delete-account screen. The Terms of Use refer to it as More → Delete account.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccountTile;
+
+  /// No description provided for @deleteAccountTileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Close your account and your shops'**
+  String get deleteAccountTileSubtitle;
+
+  /// No description provided for @deleteAccountIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting your account closes it and every shop you own.'**
+  String get deleteAccountIntro;
+
+  /// No description provided for @deleteAccountPointSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'You and all your sales staff are signed out and can no longer open these shops.'**
+  String get deleteAccountPointSignOut;
+
+  /// No description provided for @deleteAccountPointKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Your records are kept closed, not erased, so Koo can restore the account if you contact us.'**
+  String get deleteAccountPointKept;
+
+  /// No description provided for @deleteAccountPointRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Money already paid for a subscription is not refunded.'**
+  String get deleteAccountPointRefund;
+
+  /// No description provided for @deleteAccountPointContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone number and email become free to use for a new account.'**
+  String get deleteAccountPointContact;
+
+  /// No description provided for @deleteAccountShops.
+  ///
+  /// In en, this message translates to:
+  /// **'Shops that will be closed'**
+  String get deleteAccountShops;
+
+  /// No description provided for @deleteAccountDownloadHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Want a copy first? Download your sales and purchases as an Excel file.'**
+  String get deleteAccountDownloadHint;
+
+  /// No description provided for @deleteAccountUnsent.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 sale recorded offline hasn\'t been sent yet.} other{{count} sales recorded offline haven\'t been sent yet.}} Connect to the internet and let them send before you delete your account.'**
+  String deleteAccountUnsent(int count);
+
+  /// No description provided for @deleteAccountConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand that my account and shops will be closed.'**
+  String get deleteAccountConfirm;
+
+  /// No description provided for @deleteAccountConfirmNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the box to confirm'**
+  String get deleteAccountConfirmNeeded;
+
+  /// No description provided for @deleteAccountPasswordHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Needed to delete your account'**
+  String get deleteAccountPasswordHelper;
+
+  /// No description provided for @deleteAccountButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get deleteAccountButton;
+
+  /// No description provided for @deleteAccountDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get deleteAccountDialogTitle;
+
+  /// No description provided for @deleteAccountDialogMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You will be signed out now. To undo this, contact Koo.'**
+  String get deleteAccountDialogMessage;
+
+  /// No description provided for @deleteAccountDialogConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteAccountDialogConfirm;
+
+  /// No description provided for @deleteAccountDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was deleted.'**
+  String get deleteAccountDone;
+
   /// No description provided for @adminTitle.
   ///
   /// In en, this message translates to:
@@ -399,6 +507,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your shop starts with a free trial.'**
   String get authFreeTrialNote;
+
+  /// No description provided for @signupTelegramTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish sign-up in Telegram'**
+  String get signupTelegramTitle;
+
+  /// No description provided for @signupTelegramBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the Koo bot and press Start. Your account is created then. The link works for 30 minutes.'**
+  String get signupTelegramBody;
+
+  /// No description provided for @signupOpenTelegram.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Telegram'**
+  String get signupOpenTelegram;
+
+  /// No description provided for @signupCheckButton.
+  ///
+  /// In en, this message translates to:
+  /// **'I pressed Start'**
+  String get signupCheckButton;
+
+  /// No description provided for @signupWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is not ready yet. Press Start in the Koo bot, then tap this button again.'**
+  String get signupWaiting;
+
+  /// No description provided for @signupBackToForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the form'**
+  String get signupBackToForm;
 
   /// No description provided for @appTitle.
   ///
@@ -837,6 +981,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Voided'**
   String get dashboardVoided;
+
+  /// Tile on the More screen (owners only) that opens the Excel export.
+  ///
+  /// In en, this message translates to:
+  /// **'Download sales and purchases'**
+  String get exportTile;
+
+  /// No description provided for @exportTileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Excel file for up to one month'**
+  String get exportTileSubtitle;
+
+  /// No description provided for @exportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download to Excel'**
+  String get exportTitle;
+
+  /// No description provided for @exportIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a period of up to one month (31 days). The file has a summary, every sale with its seller, every item sold, and every purchase.'**
+  String get exportIntro;
+
+  /// No description provided for @exportFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get exportFrom;
+
+  /// No description provided for @exportTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get exportTo;
+
+  /// No description provided for @exportThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get exportThisMonth;
+
+  /// No description provided for @exportLastMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Last month'**
+  String get exportLastMonth;
+
+  /// No description provided for @exportLast7Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get exportLast7Days;
+
+  /// No description provided for @exportDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String exportDays(int count);
+
+  /// No description provided for @exportTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a period of one month (31 days) or less.'**
+  String get exportTooLong;
+
+  /// No description provided for @exportButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Download Excel'**
+  String get exportButton;
+
+  /// Text sent with the Excel file when sharing it.
+  ///
+  /// In en, this message translates to:
+  /// **'Koo sales and purchases, {from} – {to}'**
+  String exportShareText(String from, String to);
+
+  /// No description provided for @exportOfflineNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs internet. Sales recorded offline appear once they are sent.'**
+  String get exportOfflineNote;
 
   /// No description provided for @forgotTitle.
   ///
@@ -1348,6 +1576,42 @@ abstract class AppLocalizations {
   /// **'No products in this category yet.'**
   String get inventoryCategoryEmptyMessage;
 
+  /// Title of the screen with the Terms of Use and the Privacy Policy, and of its tile on the More screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms and privacy'**
+  String get legalTitle;
+
+  /// No description provided for @legalTermsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Use'**
+  String get legalTermsTab;
+
+  /// No description provided for @legalPrivacyTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get legalPrivacyTab;
+
+  /// No description provided for @legalTileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How Koo works and how we protect your data'**
+  String get legalTileSubtitle;
+
+  /// Shown under the sign-up form.
+  ///
+  /// In en, this message translates to:
+  /// **'By creating an account, you agree to Koo\'s Terms of Use and Privacy Policy.'**
+  String get authLegalNotice;
+
+  /// Button under authLegalNotice that opens the Terms of Use and Privacy Policy.
+  ///
+  /// In en, this message translates to:
+  /// **'Read them'**
+  String get authLegalRead;
+
   /// No description provided for @lockLockedTitle.
   ///
   /// In en, this message translates to:
@@ -1594,41 +1858,11 @@ abstract class AppLocalizations {
   /// **'Sales and profit by person, today to this month'**
   String get moreStaffPerformanceSubtitle;
 
-  /// No description provided for @moreRecentPurchases.
-  ///
-  /// In en, this message translates to:
-  /// **'Recent purchases'**
-  String get moreRecentPurchases;
-
-  /// No description provided for @moreNoPurchases.
-  ///
-  /// In en, this message translates to:
-  /// **'No purchases yet'**
-  String get moreNoPurchases;
-
   /// No description provided for @moreNoPurchasesMessage.
   ///
   /// In en, this message translates to:
   /// **'Received stock will appear here.'**
   String get moreNoPurchasesMessage;
-
-  /// Under a recent purchase: number of products in it and its date.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 product} other{{count} products}} · {date}'**
-  String morePurchaseLine(int count, String date);
-
-  /// No description provided for @moreRecentExpenses.
-  ///
-  /// In en, this message translates to:
-  /// **'Recent expenses'**
-  String get moreRecentExpenses;
-
-  /// No description provided for @moreNoExpenses.
-  ///
-  /// In en, this message translates to:
-  /// **'No expenses yet'**
-  String get moreNoExpenses;
 
   /// No description provided for @moreNoExpensesMessage.
   ///
@@ -2313,6 +2547,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Account saved'**
   String get adminAccountSaved;
+
+  /// Tile on More (owners) that opens the list of purchases with a date filter.
+  ///
+  /// In en, this message translates to:
+  /// **'View purchases'**
+  String get moreViewPurchases;
+
+  /// No description provided for @moreViewPurchasesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Every delivery received, by date'**
+  String get moreViewPurchasesSubtitle;
+
+  /// No description provided for @moreViewExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'View expenses'**
+  String get moreViewExpenses;
+
+  /// No description provided for @moreViewExpensesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Every cost recorded, by date'**
+  String get moreViewExpensesSubtitle;
+
+  /// No description provided for @recordsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get recordsToday;
+
+  /// No description provided for @recordsLast7Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get recordsLast7Days;
+
+  /// No description provided for @recordsThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get recordsThisMonth;
+
+  /// No description provided for @recordsLastMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Last month'**
+  String get recordsLastMonth;
+
+  /// No description provided for @recordsPickDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick dates'**
+  String get recordsPickDates;
+
+  /// No description provided for @purchasesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases'**
+  String get purchasesTitle;
+
+  /// No description provided for @expensesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get expensesTitle;
+
+  /// No description provided for @purchasesTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total received'**
+  String get purchasesTotal;
+
+  /// No description provided for @expensesTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total spent'**
+  String get expensesTotal;
+
+  /// No description provided for @purchasesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No purchases} =1{1 purchase} other{{count} purchases}}'**
+  String purchasesCount(int count);
+
+  /// No description provided for @expensesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No expenses} =1{1 expense} other{{count} expenses}}'**
+  String expensesCount(int count);
+
+  /// No description provided for @purchasesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No purchases in this period'**
+  String get purchasesEmpty;
+
+  /// No description provided for @expensesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No expenses in this period'**
+  String get expensesEmpty;
+
+  /// No description provided for @purchasesNoSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'No supplier'**
+  String get purchasesNoSupplier;
+
+  /// No description provided for @purchaseProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 product} other{{count} products}}'**
+  String purchaseProducts(int count);
+
+  /// Who received a purchase or recorded an expense.
+  ///
+  /// In en, this message translates to:
+  /// **'by {name}'**
+  String recordsBy(String name);
+
+  /// No description provided for @recordsVoided.
+  ///
+  /// In en, this message translates to:
+  /// **'Voided'**
+  String get recordsVoided;
+
+  /// No description provided for @recordsVoidedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Voided purchases are not counted in the total.'**
+  String get recordsVoidedNote;
+
+  /// No description provided for @recordsLimitNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing the latest {count}. Choose a shorter period to see them all.'**
+  String recordsLimitNote(int count);
+
+  /// No description provided for @expensesByCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'By category'**
+  String get expensesByCategory;
+
+  /// How long the current stock has been in the shop: days since it was last received (or added).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Received today} =1{In shop 1 day} other{In shop {count} days}}'**
+  String inventoryInShop(int count);
+
+  /// No description provided for @inventoryLastReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Last received {date}'**
+  String inventoryLastReceived(String date);
+
+  /// Product with no purchase recorded: when it was added.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {date}, never received since'**
+  String inventoryAddedOn(String date);
 
   /// Subtitle on My sales for staff; range is the period, e.g. Dec 2026.
   ///

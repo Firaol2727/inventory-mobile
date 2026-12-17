@@ -260,6 +260,23 @@ class _InventoryScreenState extends State<InventoryScreen> {
                 ],
               ),
             ),
+            if (stockSince(product) case final since?) ...[
+              const SizedBox(height: 12),
+              Row(
+                key: const ValueKey('product-in-shop'),
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Icon(Icons.schedule_rounded, size: 18, color: green),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      '${product['lastPurchasedAt'] != null ? l10n.inventoryLastReceived(dayLabel(since)) : l10n.inventoryAddedOn(dayLabel(since))} · ${l10n.inventoryInShop(daysInShop(since))}',
+                      style: const TextStyle(color: ink, fontSize: 13.5),
+                    ),
+                  ),
+                ],
+              ),
+            ],
             const SizedBox(height: 14),
             Text(
               l10n.inventoryCategoryLine(
@@ -537,6 +554,7 @@ class _ProductTile extends StatelessWidget {
     final quantity = asNum(product['quantity']);
     final reorder = asNum(product['reorderLevel']);
     final low = quantity <= reorder;
+    final since = stockSince(product);
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(19),
@@ -576,6 +594,27 @@ class _ProductTile extends StatelessWidget {
                       fontSize: 13,
                     ),
                   ),
+                  if (since != null && quantity > 0) ...[
+                    const SizedBox(height: 3),
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.schedule_rounded,
+                          size: 12,
+                          color: muted,
+                        ),
+                        const SizedBox(width: 4),
+                        Flexible(
+                          child: Text(
+                            context.l10n.inventoryInShop(daysInShop(since)),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(color: muted, fontSize: 11),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ],
               ),
             ),

@@ -9,6 +9,72 @@ class AppLocalizationsAm extends AppLocalizations {
   AppLocalizationsAm([String locale = 'am']) : super(locale);
 
   @override
+  String get deleteAccountTile => 'መለያ አጥፋ';
+
+  @override
+  String get deleteAccountTileSubtitle => 'መለያዎንና ሱቆችዎን ይዝጉ';
+
+  @override
+  String get deleteAccountIntro => 'መለያዎን ማጥፋት መለያውንና ያሉዎትን ሱቆች ሁሉ ይዘጋል።';
+
+  @override
+  String get deleteAccountPointSignOut =>
+      'እርስዎም ሆኑ ሻጭ ሰራተኞችዎ በሙሉ ይወጣሉ፤ እነዚህን ሱቆች ከዚያ በኋላ መክፈት አይችሉም።';
+
+  @override
+  String get deleteAccountPointKept =>
+      'መዝገቦችዎ ተዘግተው ይቀመጣሉ እንጂ አይሰረዙም፤ Koo-ን ካገኙ መለያውን መልሰን መክፈት እንችላለን።';
+
+  @override
+  String get deleteAccountPointRefund =>
+      'ለደንበኝነት ክፍያ ቀደም ብለው የከፈሉት ገንዘብ አይመለስም።';
+
+  @override
+  String get deleteAccountPointContact => 'ስልክ ቁጥርዎና ኢሜይልዎ ለአዲስ መለያ ነፃ ይሆናሉ።';
+
+  @override
+  String get deleteAccountShops => 'የሚዘጉ ሱቆች';
+
+  @override
+  String get deleteAccountDownloadHint =>
+      'መጀመሪያ ቅጂ ይፈልጋሉ? ሽያጮችዎንና ግዢዎችዎን በExcel ፋይል ያውርዱ።';
+
+  @override
+  String deleteAccountUnsent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ከመስመር ውጭ የተመዘገቡ $count ሽያጮች ገና አልተላኩም።',
+      one: 'ከመስመር ውጭ የተመዘገበ 1 ሽያጭ ገና አልተላከም።',
+    );
+    return '$_temp0 መለያዎን ከማጥፋትዎ በፊት ኢንተርኔት ያገናኙና እንዲላኩ ይጠብቁ።';
+  }
+
+  @override
+  String get deleteAccountConfirm => 'መለያዬና ሱቆቼ እንደሚዘጉ ተረድቻለሁ።';
+
+  @override
+  String get deleteAccountConfirmNeeded => 'ለማረጋገጥ ሳጥኑን ይምረጡ';
+
+  @override
+  String get deleteAccountPasswordHelper => 'መለያዎን ለማጥፋት ያስፈልጋል';
+
+  @override
+  String get deleteAccountButton => 'መለያዬን አጥፋ';
+
+  @override
+  String get deleteAccountDialogTitle => 'መለያዎን ያጠፋሉ?';
+
+  @override
+  String get deleteAccountDialogMessage => 'አሁን ይወጣሉ። ይህን ለመመለስ Koo-ን ያግኙ።';
+
+  @override
+  String get deleteAccountDialogConfirm => 'አጥፋ';
+
+  @override
+  String get deleteAccountDone => 'መለያዎ ጠፍቷል።';
+
+  @override
   String get adminTitle => 'የደንበኝነት ክፍያ ግምገማ';
 
   @override
@@ -179,6 +245,26 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get authFreeTrialNote => 'ሱቅዎ በነጻ ሙከራ ጊዜ ይጀምራል።';
+
+  @override
+  String get signupTelegramTitle => 'መመዝገብዎን በቴሌግራም ይጨርሱ';
+
+  @override
+  String get signupTelegramBody =>
+      'የKoo ቦቱን ከፍተው Start ይጫኑ። መለያዎ ያኔ ይፈጠራል። ማገናኛው ለ30 ደቂቃ ይሰራል።';
+
+  @override
+  String get signupOpenTelegram => 'ቴሌግራምን ክፈት';
+
+  @override
+  String get signupCheckButton => 'Start ተጫንኩ';
+
+  @override
+  String get signupWaiting =>
+      'መለያዎ ገና ዝግጁ አይደለም። በKoo ቦቱ Start ይጫኑ፣ ከዚያ ይህን ቁልፍ እንደገና ይጫኑ።';
+
+  @override
+  String get signupBackToForm => 'ወደ ቅጹ ተመለስ';
 
   @override
   String get appTitle => 'Koo';
@@ -402,6 +488,60 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get dashboardVoided => 'ተሰርዟል';
+
+  @override
+  String get exportTile => 'ሽያጭና ግዢ አውርድ';
+
+  @override
+  String get exportTileSubtitle => 'እስከ አንድ ወር የሚሆን የExcel ፋይል';
+
+  @override
+  String get exportTitle => 'ወደ Excel አውርድ';
+
+  @override
+  String get exportIntro =>
+      'እስከ አንድ ወር (31 ቀን) የሚሆን ጊዜ ይምረጡ። ፋይሉ ማጠቃለያ፣ እያንዳንዱን ሽያጭ ከሻጩ ጋር፣ የተሸጠውን እያንዳንዱን እቃ እና እያንዳንዱን ግዢ ይይዛል።';
+
+  @override
+  String get exportFrom => 'ከ';
+
+  @override
+  String get exportTo => 'እስከ';
+
+  @override
+  String get exportThisMonth => 'በዚህ ወር';
+
+  @override
+  String get exportLastMonth => 'ያለፈው ወር';
+
+  @override
+  String get exportLast7Days => 'ያለፉት 7 ቀናት';
+
+  @override
+  String exportDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ቀናት',
+      one: '1 ቀን',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get exportTooLong => 'አንድ ወር (31 ቀን) ወይም ከዚያ ያነሰ ጊዜ ይምረጡ።';
+
+  @override
+  String get exportButton => 'Excel አውርድ';
+
+  @override
+  String exportShareText(String from, String to) {
+    return 'የKoo ሽያጭና ግዢ፣ $from – $to';
+  }
+
+  @override
+  String get exportOfflineNote =>
+      'ኢንተርኔት ያስፈልጋል። ከመስመር ውጭ የተመዘገቡ ሽያጮች ከተላኩ በኋላ ይታያሉ።';
 
   @override
   String get forgotTitle => 'የይለፍ ቃል ቀይር';
@@ -703,6 +843,25 @@ class AppLocalizationsAm extends AppLocalizations {
   String get inventoryCategoryEmptyMessage => 'በዚህ ምድብ ውስጥ እስካሁን እቃ የለም።';
 
   @override
+  String get legalTitle => 'ውልና ግላዊነት';
+
+  @override
+  String get legalTermsTab => 'የአጠቃቀም ውል';
+
+  @override
+  String get legalPrivacyTab => 'የግላዊነት ፖሊሲ';
+
+  @override
+  String get legalTileSubtitle => 'Koo እንዴት እንደሚሠራ እና መረጃዎን እንዴት እንደምንጠብቅ';
+
+  @override
+  String get authLegalNotice =>
+      'መለያ በመፍጠር በKoo የአጠቃቀም ውል እና የግላዊነት ፖሊሲ ተስማምተዋል።';
+
+  @override
+  String get authLegalRead => 'ያንብቡ';
+
+  @override
   String get lockLockedTitle => 'Koo ተቆልፏል';
 
   @override
@@ -852,30 +1011,7 @@ class AppLocalizationsAm extends AppLocalizations {
       'ሽያጭና ትርፍ በየሰው፣ ዛሬ፣ በዚህ ሳምንት እና በዚህ ወር';
 
   @override
-  String get moreRecentPurchases => 'የቅርብ ጊዜ ግዢዎች';
-
-  @override
-  String get moreNoPurchases => 'እስካሁን ግዢ የለም';
-
-  @override
   String get moreNoPurchasesMessage => 'የተቀበሉት ክምችት እዚህ ይታያል።';
-
-  @override
-  String morePurchaseLine(int count, String date) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count እቃዎች',
-      one: '1 እቃ',
-    );
-    return '$_temp0 · $date';
-  }
-
-  @override
-  String get moreRecentExpenses => 'የቅርብ ጊዜ ወጪዎች';
-
-  @override
-  String get moreNoExpenses => 'እስካሁን ወጪ የለም';
 
   @override
   String get moreNoExpensesMessage => 'የተጣራ ትርፍን ለማወቅ የሱቁን የስራ ወጪዎች ይመዝግቡ።';
@@ -1275,6 +1411,130 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get adminAccountSaved => 'ሂሳቡ ተቀምጧል';
+
+  @override
+  String get moreViewPurchases => 'ግዢዎችን እይ';
+
+  @override
+  String get moreViewPurchasesSubtitle => 'የተቀበሉት እያንዳንዱ ግዢ በቀን';
+
+  @override
+  String get moreViewExpenses => 'ወጪዎችን እይ';
+
+  @override
+  String get moreViewExpensesSubtitle => 'የተመዘገበ እያንዳንዱ ወጪ በቀን';
+
+  @override
+  String get recordsToday => 'ዛሬ';
+
+  @override
+  String get recordsLast7Days => 'ያለፉት 7 ቀናት';
+
+  @override
+  String get recordsThisMonth => 'በዚህ ወር';
+
+  @override
+  String get recordsLastMonth => 'ያለፈው ወር';
+
+  @override
+  String get recordsPickDates => 'ቀን ምረጥ';
+
+  @override
+  String get purchasesTitle => 'ግዢዎች';
+
+  @override
+  String get expensesTitle => 'ወጪዎች';
+
+  @override
+  String get purchasesTotal => 'ጠቅላላ ግዢ';
+
+  @override
+  String get expensesTotal => 'ጠቅላላ ወጪ';
+
+  @override
+  String purchasesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ግዢዎች',
+      one: '1 ግዢ',
+      zero: 'ግዢ የለም',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String expensesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ወጪዎች',
+      one: '1 ወጪ',
+      zero: 'ወጪ የለም',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get purchasesEmpty => 'በዚህ ጊዜ ውስጥ ግዢ የለም';
+
+  @override
+  String get expensesEmpty => 'በዚህ ጊዜ ውስጥ ወጪ የለም';
+
+  @override
+  String get purchasesNoSupplier => 'አቅራቢ አልተጠቀሰም';
+
+  @override
+  String purchaseProducts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count እቃዎች',
+      one: '1 እቃ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordsBy(String name) {
+    return 'የመዘገበው፦ $name';
+  }
+
+  @override
+  String get recordsVoided => 'ተሰርዟል';
+
+  @override
+  String get recordsVoidedNote => 'የተሰረዙ ግዢዎች በድምሩ አልተቆጠሩም።';
+
+  @override
+  String recordsLimitNote(int count) {
+    return 'የቅርብ $count ብቻ ይታያሉ። ሁሉንም ለማየት አጠር ያለ ጊዜ ይምረጡ።';
+  }
+
+  @override
+  String get expensesByCategory => 'በምድብ';
+
+  @override
+  String inventoryInShop(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ሱቅ ውስጥ $count ቀን',
+      one: 'ሱቅ ውስጥ 1 ቀን',
+      zero: 'ዛሬ ገብቷል',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inventoryLastReceived(String date) {
+    return 'ለመጨረሻ ጊዜ የገባው $date';
+  }
+
+  @override
+  String inventoryAddedOn(String date) {
+    return 'የተጨመረው $date፤ ከዚያ ወዲህ አልገባም';
+  }
 
   @override
   String reportsOnlyYourSales(String range) {

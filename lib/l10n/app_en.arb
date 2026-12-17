@@ -1,5 +1,33 @@
 {
   "@@locale": "en",
+  "deleteAccountTile": "Delete account",
+  "@deleteAccountTile": {
+    "description": "Tile on the More screen (owners only) and title of the delete-account screen. The Terms of Use refer to it as More → Delete account."
+  },
+  "deleteAccountTileSubtitle": "Close your account and your shops",
+  "deleteAccountIntro": "Deleting your account closes it and every shop you own.",
+  "deleteAccountPointSignOut": "You and all your sales staff are signed out and can no longer open these shops.",
+  "deleteAccountPointKept": "Your records are kept closed, not erased, so Koo can restore the account if you contact us.",
+  "deleteAccountPointRefund": "Money already paid for a subscription is not refunded.",
+  "deleteAccountPointContact": "Your phone number and email become free to use for a new account.",
+  "deleteAccountShops": "Shops that will be closed",
+  "deleteAccountDownloadHint": "Want a copy first? Download your sales and purchases as an Excel file.",
+  "deleteAccountUnsent": "{count, plural, =1{1 sale recorded offline hasn't been sent yet.} other{{count} sales recorded offline haven't been sent yet.}} Connect to the internet and let them send before you delete your account.",
+  "@deleteAccountUnsent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteAccountConfirm": "I understand that my account and shops will be closed.",
+  "deleteAccountConfirmNeeded": "Tick the box to confirm",
+  "deleteAccountPasswordHelper": "Needed to delete your account",
+  "deleteAccountButton": "Delete my account",
+  "deleteAccountDialogTitle": "Delete your account?",
+  "deleteAccountDialogMessage": "You will be signed out now. To undo this, contact Koo.",
+  "deleteAccountDialogConfirm": "Delete",
+  "deleteAccountDone": "Your account was deleted.",
   "adminTitle": "Subscription review",
   "adminSubtitle": "Plans and manual payment approvals",
   "adminSignOut": "Sign out",
@@ -105,6 +133,12 @@
   "authSwitchToSignIn": "Already set up? Sign in",
   "authSwitchToRegister": "First time here? Create a shop account",
   "authFreeTrialNote": "Your shop starts with a free trial.",
+  "signupTelegramTitle": "Finish sign-up in Telegram",
+  "signupTelegramBody": "Open the Koo bot and press Start. Your account is created then. The link works for 30 minutes.",
+  "signupOpenTelegram": "Open Telegram",
+  "signupCheckButton": "I pressed Start",
+  "signupWaiting": "Your account is not ready yet. Press Start in the Koo bot, then tap this button again.",
+  "signupBackToForm": "Back to the form",
   "appTitle": "Koo",
   "save": "Save",
   "cancel": "Cancel",
@@ -206,6 +240,41 @@
   "@dashboardVoided": {
     "description": "Shown after a sale's date when the sale was voided (cancelled)."
   },
+  "exportTile": "Download sales and purchases",
+  "@exportTile": {
+    "description": "Tile on the More screen (owners only) that opens the Excel export."
+  },
+  "exportTileSubtitle": "Excel file for up to one month",
+  "exportTitle": "Download to Excel",
+  "exportIntro": "Choose a period of up to one month (31 days). The file has a summary, every sale with its seller, every item sold, and every purchase.",
+  "exportFrom": "From",
+  "exportTo": "To",
+  "exportThisMonth": "This month",
+  "exportLastMonth": "Last month",
+  "exportLast7Days": "Last 7 days",
+  "exportDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "@exportDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportTooLong": "Choose a period of one month (31 days) or less.",
+  "exportButton": "Download Excel",
+  "exportShareText": "Koo sales and purchases, {from} – {to}",
+  "@exportShareText": {
+    "description": "Text sent with the Excel file when sharing it.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "exportOfflineNote": "Needs internet. Sales recorded offline appear once they are sent.",
   "forgotTitle": "Reset password",
   "forgotHeading": "Forgot your password?",
   "forgotIntro": "Enter the phone number or email you sign in with. We’ll send you a 6-digit code by SMS or email.",
@@ -421,6 +490,21 @@
     }
   },
   "inventoryCategoryEmptyMessage": "No products in this category yet.",
+  "legalTitle": "Terms and privacy",
+  "@legalTitle": {
+    "description": "Title of the screen with the Terms of Use and the Privacy Policy, and of its tile on the More screen."
+  },
+  "legalTermsTab": "Terms of Use",
+  "legalPrivacyTab": "Privacy Policy",
+  "legalTileSubtitle": "How Koo works and how we protect your data",
+  "authLegalNotice": "By creating an account, you agree to Koo's Terms of Use and Privacy Policy.",
+  "@authLegalNotice": {
+    "description": "Shown under the sign-up form."
+  },
+  "authLegalRead": "Read them",
+  "@authLegalRead": {
+    "description": "Button under authLegalNotice that opens the Terms of Use and Privacy Policy."
+  },
   "lockLockedTitle": "Koo is locked",
   "lockEnterPin": "Enter your PIN",
   "lockEnterPinFor": "Enter your PIN for {account}",
@@ -512,23 +596,7 @@
   "moreStaffAccessSubtitle": "Add staff who can record sales and view reports",
   "moreStaffPerformance": "Staff performance",
   "moreStaffPerformanceSubtitle": "Sales and profit by person, today to this month",
-  "moreRecentPurchases": "Recent purchases",
-  "moreNoPurchases": "No purchases yet",
   "moreNoPurchasesMessage": "Received stock will appear here.",
-  "morePurchaseLine": "{count, plural, =1{1 product} other{{count} products}} · {date}",
-  "@morePurchaseLine": {
-    "description": "Under a recent purchase: number of products in it and its date.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "moreRecentExpenses": "Recent expenses",
-  "moreNoExpenses": "No expenses yet",
   "moreNoExpensesMessage": "Record shop running costs to track net profit.",
   "moreExpenseGeneral": "General",
   "@moreExpenseGeneral": {
@@ -754,6 +822,95 @@
   "adminAccountNeedsDetails": "Enter the account name and number first.",
   "adminSaveAccount": "Save account",
   "adminAccountSaved": "Account saved",
+  "moreViewPurchases": "View purchases",
+  "@moreViewPurchases": {
+    "description": "Tile on More (owners) that opens the list of purchases with a date filter."
+  },
+  "moreViewPurchasesSubtitle": "Every delivery received, by date",
+  "moreViewExpenses": "View expenses",
+  "moreViewExpensesSubtitle": "Every cost recorded, by date",
+  "recordsToday": "Today",
+  "recordsLast7Days": "Last 7 days",
+  "recordsThisMonth": "This month",
+  "recordsLastMonth": "Last month",
+  "recordsPickDates": "Pick dates",
+  "purchasesTitle": "Purchases",
+  "expensesTitle": "Expenses",
+  "purchasesTotal": "Total received",
+  "expensesTotal": "Total spent",
+  "purchasesCount": "{count, plural, =0{No purchases} =1{1 purchase} other{{count} purchases}}",
+  "@purchasesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expensesCount": "{count, plural, =0{No expenses} =1{1 expense} other{{count} expenses}}",
+  "@expensesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "purchasesEmpty": "No purchases in this period",
+  "expensesEmpty": "No expenses in this period",
+  "purchasesNoSupplier": "No supplier",
+  "purchaseProducts": "{count, plural, =1{1 product} other{{count} products}}",
+  "@purchaseProducts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsBy": "by {name}",
+  "@recordsBy": {
+    "description": "Who received a purchase or recorded an expense.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsVoided": "Voided",
+  "recordsVoidedNote": "Voided purchases are not counted in the total.",
+  "recordsLimitNote": "Showing the latest {count}. Choose a shorter period to see them all.",
+  "@recordsLimitNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expensesByCategory": "By category",
+  "inventoryInShop": "{count, plural, =0{Received today} =1{In shop 1 day} other{In shop {count} days}}",
+  "@inventoryInShop": {
+    "description": "How long the current stock has been in the shop: days since it was last received (or added).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inventoryLastReceived": "Last received {date}",
+  "@inventoryLastReceived": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryAddedOn": "Added {date}, never received since",
+  "@inventoryAddedOn": {
+    "description": "Product with no purchase recorded: when it was added.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "reportsOnlyYourSales": "Only sales you made · {range}",
   "@reportsOnlyYourSales": {
     "description": "Subtitle on My sales for staff; range is the period, e.g. Dec 2026.",

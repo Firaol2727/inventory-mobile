@@ -17,19 +17,7 @@
   "moreStaffAccessSubtitle": "Add staff who can record sales and view reports",
   "moreStaffPerformance": "Staff performance",
   "moreStaffPerformanceSubtitle": "Sales and profit by person, today to this month",
-  "moreRecentPurchases": "Recent purchases",
-  "moreNoPurchases": "No purchases yet",
   "moreNoPurchasesMessage": "Received stock will appear here.",
-  "morePurchaseLine": "{count, plural, =1{1 product} other{{count} products}} · {date}",
-  "@morePurchaseLine": {
-    "description": "Under a recent purchase: number of products in it and its date.",
-    "placeholders": {
-      "count": { "type": "int" },
-      "date": { "type": "String" }
-    }
-  },
-  "moreRecentExpenses": "Recent expenses",
-  "moreNoExpenses": "No expenses yet",
   "moreNoExpensesMessage": "Record shop running costs to track net profit.",
   "moreExpenseGeneral": "General",
   "@moreExpenseGeneral": {

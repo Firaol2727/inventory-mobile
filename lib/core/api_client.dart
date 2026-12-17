@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
+import 'dart:io' hide BytesBuilder;
+import 'dart:typed_data';
 import '../l10n/l10n.dart';
 
 class ApiException implements Exception {
@@ -41,6 +42,11 @@ class ApiClient {
   Future<dynamic> put(String path, [Object? body]) =>
       _send('PUT', path, body: body);
   Future<dynamic> delete(String path) => _send('DELETE', path);
+
+  /// GETs a file (e.g. an Excel export) and returns its bytes. Errors are
+  /// reported like any other request.
+  Future<List<int>> download(String path, {Map<String, String>? query}) async =>
+      await _send('GET', path, query: query, binary: true) as List<int>;
 
   /// Uploads one file as multipart/form-data (field [field]).
   Future<dynamic> uploadFile(
@@ -93,6 +99,7 @@ class ApiClient {
     Map<String, String>? query,
     List<int>? rawBody,
     String? rawContentType,
+    bool binary = false,
   }) async {
     final uri = Uri.parse('$baseUrl$path').replace(queryParameters: query);
     try {
@@ -112,10 +119,15 @@ class ApiClient {
         request.write(jsonEncode(body));
       }
       final response = await request.close().timeout(
-        const Duration(seconds: 25),
+        Duration(seconds: binary ? 60 : 25),
       );
-      final text = await utf8.decoder.bind(response).join();
+      final bytes = await response
+          .fold<BytesBuilder>(BytesBuilder(copy: false), (b, d) => b..add(d))
+          .timeout(Duration(seconds: binary ? 60 : 25));
       onReachable?.call(true);
+      final ok = response.statusCode >= 200 && response.statusCode < 300;
+      if (binary && ok) return bytes.takeBytes();
+      final text = utf8.decode(bytes.takeBytes(), allowMalformed: true);
       dynamic data;
       if (text.isNotEmpty) {
         try {

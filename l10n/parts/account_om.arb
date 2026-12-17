@@ -1,0 +1,20 @@
+{
+  "deleteAccountTile": "Herrega haqi",
+  "deleteAccountTileSubtitle": "Herregaa fi suuqota keessan cufaa",
+  "deleteAccountIntro": "Herrega keessan haquun herrega sanaa fi suuqota isin qabdan hunda cufa.",
+  "deleteAccountPointSignOut": "Isinii fi hojjettoonni gurgurtaa keessan hundi ni ba'u; suuqota kana sana booda banuu hin dandeessan.",
+  "deleteAccountPointKept": "Galmeewwan keessan cufamanii olkaa'amu malee hin haqaman; yoo nu quunnamtan Koon herrega deebisee banuu danda'a.",
+  "deleteAccountPointRefund": "Maallaqni duraan kaffaltii tajaajilaatiif kaffaltan hin deebi'u.",
+  "deleteAccountPointContact": "Lakkoofsi bilbilaa fi imeeliin keessan herrega haaraaf bilisa ta'u.",
+  "deleteAccountShops": "Suuqota cufaman",
+  "deleteAccountDownloadHint": "Jalqaba garagalcha barbaadduu? Gurgurtaa fi bittaa keessan faayilii Excel tiin buufadhaa.",
+  "deleteAccountUnsent": "{count, plural, =1{Gurgurtaan interneetii malee galmaa'e 1 ammallee hin ergamne.} other{Gurgurtaan interneetii malee galmaa'an {count} ammallee hin ergamne.}} Osoo herrega keessan hin haqin dura interneetii walqunnamsiisaatii akka ergaman eegaa.",
+  "deleteAccountConfirm": "Herregni fi suuqonni koo akka cufaman hubadheera.",
+  "deleteAccountConfirmNeeded": "Mirkaneessuuf saanduqa filadhaa",
+  "deleteAccountPasswordHelper": "Herrega keessan haquuf barbaachisa",
+  "deleteAccountButton": "Herrega koo haqi",
+  "deleteAccountDialogTitle": "Herrega keessan haqxuu?",
+  "deleteAccountDialogMessage": "Amma ni baatu. Kana deebisuuf Koo quunnamaa.",
+  "deleteAccountDialogConfirm": "Haqi",
+  "deleteAccountDone": "Herregni keessan haqameera."
+}
