@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import '../widgets/product_photo.dart';
 import '../core/api_client.dart';
 import '../core/app_state.dart';
+import '../core/scan_lookup.dart';
 import '../l10n/l10n.dart';
 import '../widgets/common.dart';
+import 'barcode_scanner_screen.dart';
 
 /// Label shown for a payment method code sent by the server.
 String _paymentLabel(AppLocalizations l10n, String code) => switch (code) {
@@ -242,6 +244,15 @@ class _SaleCard extends StatelessWidget {
     final items = sale['items'] as List? ?? [];
     final seller = saleSellerLabel(sale);
     final discount = asDouble(sale['discount']);
+    final largeText = MediaQuery.textScalerOf(context).scale(10) > 13;
+    final amount = Text(
+      money(sale['totalAmount']),
+      style: const TextStyle(
+        color: ink,
+        fontSize: 15,
+        fontWeight: FontWeight.w800,
+      ),
+    );
     return SurfaceCard(
       padding: const EdgeInsets.all(15),
       child: Column(
@@ -271,14 +282,8 @@ class _SaleCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      '${sale['receiptNumber']}',
-                      style: const TextStyle(
-                        color: ink,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 3),
+                    // The date and seller are what a shopkeeper recognises;
+                    // the long receipt code is secondary.
                     Text(
                       seller != null
                           ? l10n.salesDateSoldBy(
@@ -286,23 +291,36 @@ class _SaleCard extends StatelessWidget {
                               seller,
                             )
                           : dateLabel(sale['createdAt']),
-                      maxLines: 1,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: ink,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      '${sale['receiptNumber']}',
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(color: muted, fontSize: 11),
                     ),
                   ],
                 ),
               ),
-              Text(
-                money(sale['totalAmount']),
-                style: const TextStyle(
-                  color: ink,
-                  fontSize: 15,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
+              if (!largeText) amount,
             ],
           ),
+          // With large text the amount would take half the row and squeeze
+          // the date, so it moves to its own line.
+          if (largeText)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: amount,
+              ),
+            ),
           if (items.isNotEmpty) ...[
             const Divider(height: 20, color: line),
             ...items.map((raw) {
@@ -603,6 +621,42 @@ class _CheckoutFormSheetState extends State<_CheckoutFormSheet> {
     super.dispose();
   }
 
+  /// Opens the camera. Each barcode read adds one unit of the product with that SKU to the sale.
+  void _openScanner() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        fullscreenDialog: true,
+        builder: (_) => BarcodeScannerScreen(onCode: _onScanned),
+      ),
+    );
+  }
+
+  ScanFeedback _onScanned(String code) {
+    final l10n = context.l10n;
+    late ScanResult result;
+    setState(
+      () => result = addScannedProduct(_cart, widget.state.products, code),
+    );
+    final name = '${result.product?['name']}';
+    return switch (result.outcome) {
+      ScanOutcome.added => ScanFeedback(
+        l10n.salesScanAdded(name, result.count),
+      ),
+      ScanOutcome.notFound => ScanFeedback(
+        l10n.salesScanNotFound(code.trim()),
+        error: true,
+      ),
+      ScanOutcome.outOfStock => ScanFeedback(
+        l10n.salesScanOutOfStock(name),
+        error: true,
+      ),
+      ScanOutcome.maxInSale => ScanFeedback(
+        l10n.salesScanMaxInSale(name, result.count),
+        error: true,
+      ),
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -664,24 +718,37 @@ class _CheckoutFormSheetState extends State<_CheckoutFormSheet> {
               message: l10n.salesReceiveStockFirst,
             ),
           if (available.isNotEmpty) ...[
-            TextField(
-              controller: _productSearch,
-              decoration: InputDecoration(
-                labelText: l10n.salesSearchProducts,
-                hintText: l10n.salesSearchHint,
-                prefixIcon: const Icon(Icons.search_rounded),
-                suffixIcon: _productSearch.text.isEmpty
-                    ? null
-                    : IconButton(
-                        tooltip: l10n.salesClearSearch,
-                        onPressed: () {
-                          _productSearch.clear();
-                          setState(() {});
-                        },
-                        icon: const Icon(Icons.close_rounded),
-                      ),
-              ),
-              onChanged: (_) => setState(() {}),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _productSearch,
+                    decoration: InputDecoration(
+                      labelText: l10n.salesSearchProducts,
+                      hintText: l10n.salesSearchHint,
+                      prefixIcon: const Icon(Icons.search_rounded),
+                      suffixIcon: _productSearch.text.isEmpty
+                          ? null
+                          : IconButton(
+                              tooltip: l10n.salesClearSearch,
+                              onPressed: () {
+                                _productSearch.clear();
+                                setState(() {});
+                              },
+                              icon: const Icon(Icons.close_rounded),
+                            ),
+                    ),
+                    onChanged: (_) => setState(() {}),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                IconButton.filledTonal(
+                  onPressed: _openScanner,
+                  tooltip: l10n.salesScanTooltip,
+                  icon: const Icon(Icons.qr_code_scanner_rounded),
+                ),
+              ],
             ),
             const SizedBox(height: 8),
             if (query.isEmpty && matchingProducts.isNotEmpty)
@@ -764,6 +831,7 @@ class _CheckoutFormSheetState extends State<_CheckoutFormSheet> {
                                 _cart[id] = count - 1;
                               }
                             }),
+                      tooltip: l10n.remove,
                       icon: const Icon(Icons.remove_circle_outline_rounded),
                     ),
                     Text(
@@ -774,6 +842,7 @@ class _CheckoutFormSheetState extends State<_CheckoutFormSheet> {
                       onPressed: count >= stock
                           ? null
                           : () => setState(() => _cart[id] = count + 1),
+                      tooltip: l10n.add,
                       icon: const Icon(Icons.add_circle_rounded, color: green),
                     ),
                   ],

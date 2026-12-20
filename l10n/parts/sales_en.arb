@@ -52,5 +52,28 @@
   "salesSubtotal": "Subtotal",
   "salesTotalDue": "Total due",
   "salesCompleteSale": "Complete sale",
-  "salesCompleted": "Sale completed"
+  "salesCompleted": "Sale completed",
+  "salesScanTooltip": "Scan barcode",
+  "@salesScanTooltip": { "description": "Button next to the product search that opens the camera to scan product barcodes." },
+  "salesScanTitle": "Scan products",
+  "salesScanHint": "Point the camera at a product's barcode. Each scan adds one to the sale.",
+  "salesScanDone": "Done",
+  "salesScanAdded": "{name} added · {count} in this sale",
+  "@salesScanAdded": {
+    "description": "Shown after a scan: the product was added. count = units of it now in the sale.",
+    "placeholders": { "name": { "type": "String" }, "count": { "type": "int" } }
+  },
+  "salesScanNotFound": "No product with code {code}",
+  "@salesScanNotFound": {
+    "description": "Shown after a scan when no product has the scanned code as its item code (SKU).",
+    "placeholders": { "code": { "type": "String" } }
+  },
+  "salesScanOutOfStock": "{name} is out of stock",
+  "@salesScanOutOfStock": { "placeholders": { "name": { "type": "String" } } },
+  "salesScanMaxInSale": "Only {count} of {name} in stock",
+  "@salesScanMaxInSale": {
+    "description": "Shown when a scan would add more of a product than the shop has in stock.",
+    "placeholders": { "name": { "type": "String" }, "count": { "type": "int" } }
+  },
+  "salesScanCameraError": "The camera could not be opened. Allow camera access for Koo in the phone's settings."
 }

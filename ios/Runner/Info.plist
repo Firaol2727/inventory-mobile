@@ -8,7 +8,7 @@
 		<true/>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>Koo uses the camera to take product photos.</string>
+	<string>Koo uses the camera to take product photos and to scan product barcodes.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Koo lets you choose product photos from your library.</string>
 	<key>CFBundleDevelopmentRegion</key>

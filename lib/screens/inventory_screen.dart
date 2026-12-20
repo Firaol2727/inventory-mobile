@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 import '../core/api_client.dart';
 import '../l10n/l10n.dart';
 import '../widgets/product_photo.dart';
@@ -20,10 +22,47 @@ class _InventoryScreenState extends State<InventoryScreen> {
 
   /// The category chip picked: null for all, '' for products without one.
   String? _categoryId;
+
+  /// True while the labels PDF is being made, so a second tap does nothing.
+  bool _printing = false;
+
   @override
   void dispose() {
     _search.dispose();
     super.dispose();
+  }
+
+  /// Makes a PDF of shelf labels for the products on screen and shares it (print, save or send).
+  Future<void> _printLabels(
+    BuildContext context,
+    List<String> productIds,
+  ) async {
+    final l10n = context.l10n;
+    final box = context.findRenderObject() as RenderBox?;
+    setState(() => _printing = true);
+    try {
+      final bytes = await widget.state.downloadProductLabels(productIds);
+      final directory = await getTemporaryDirectory();
+      final stamp = DateTime.now().toIso8601String().substring(0, 10);
+      final file = File('${directory.path}/Koo-product-labels-$stamp.pdf');
+      await file.writeAsBytes(bytes, flush: true);
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile(file.path, mimeType: 'application/pdf')],
+          subject: l10n.inventoryLabelsShareText,
+          text: l10n.inventoryLabelsShareText,
+          sharePositionOrigin: box == null
+              ? null
+              : box.localToGlobal(Offset.zero) & box.size,
+        ),
+      );
+    } on ApiException catch (e) {
+      if (context.mounted) showMessage(context, e.message, error: true);
+    } catch (e) {
+      if (context.mounted) showMessage(context, e.toString(), error: true);
+    } finally {
+      if (mounted) setState(() => _printing = false);
+    }
   }
 
   @override
@@ -67,14 +106,36 @@ class _InventoryScreenState extends State<InventoryScreen> {
             widget.state.products.length,
             lowCount,
           ),
-          // Sales staff can look up stock but only the owner changes it.
-          action: isOwner
-              ? IconButton.filledTonal(
+          // Everyone can print labels for the products they see; only the owner adds products.
+          action: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              IconButton.outlined(
+                onPressed: _printing || filtered.isEmpty
+                    ? null
+                    : () => _printLabels(context, [
+                        for (final raw in filtered) '${(raw as Map)['id']}',
+                      ]),
+                icon: _printing
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.print_outlined),
+                tooltip: l10n.inventoryPrintLabels,
+              ),
+              // Sales staff can look up stock but only the owner changes it.
+              if (isOwner) ...[
+                const SizedBox(width: 8),
+                IconButton.filledTonal(
                   onPressed: () => _showProductForm(context),
                   icon: const Icon(Icons.add_rounded),
                   tooltip: l10n.inventoryAddProduct,
-                )
-              : null,
+                ),
+              ],
+            ],
+          ),
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 14),

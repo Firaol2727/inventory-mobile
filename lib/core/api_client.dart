@@ -48,6 +48,11 @@ class ApiClient {
   Future<List<int>> download(String path, {Map<String, String>? query}) async =>
       await _send('GET', path, query: query, binary: true) as List<int>;
 
+  /// POSTs a JSON body and returns the file it answers with (e.g. product labels).
+  /// Used when the request carries a long list that does not fit in a URL.
+  Future<List<int>> postForDownload(String path, Object body) async =>
+      await _send('POST', path, body: body, binary: true) as List<int>;
+
   /// Uploads one file as multipart/form-data (field [field]).
   Future<dynamic> uploadFile(
     String path, {

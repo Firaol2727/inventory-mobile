@@ -9,6 +9,7 @@ import 'app_lock.dart';
 import 'offline_store.dart';
 import 'push.dart';
 import 'secure_store.dart';
+import 'tax_settings.dart';
 import 'token_store.dart';
 
 class AppState extends ChangeNotifier {
@@ -55,6 +56,7 @@ class AppState extends ChangeNotifier {
   /// settings store (tests) it counts as seen.
   bool introSeen = true;
   static const _introKey = 'intro_seen';
+  static const _taxKey = 'tax_settings';
   bool ready = false;
   bool busy = false;
   String? error;
@@ -228,6 +230,9 @@ class AppState extends ChangeNotifier {
 
   /// Creates a new shop owned by this user and switches to it.
   Future<void> createShop(String name) async {
+    // The offline queue belongs to the user, not the shop. Send this shop's
+    // sales first, so they aren't tried against the new shop (which has no plan).
+    await syncPendingSales();
     final response = await api.post('/shops', {'name': name.trim()}) as Map;
     await _applySession(response);
   }
@@ -309,6 +314,10 @@ class AppState extends ChangeNotifier {
     );
   }
 
+  /// PDF of barcode labels (SKU barcode, name and selling price) for these products.
+  Future<List<int>> downloadProductLabels(List<String> productIds) =>
+      api.postForDownload('/products/labels', {'ids': productIds});
+
   Future<void> _applySession(Map response) async {
     api.token = response['accessToken'] as String;
     final user = response['user'] as Map?;
@@ -352,6 +361,48 @@ class AppState extends ChangeNotifier {
     try {
       await settings?.write(_introKey, 'yes');
     } catch (_) {}
+  }
+
+  final Map<String, TaxSettings> _taxByShop = {};
+  bool _taxLoaded = false;
+
+  /// Tax settings are kept per shop, because an owner may have several.
+  String get _taxShopKey => '${currentShop?['id'] ?? 'shop'}';
+
+  /// The current shop's "tax on sales" setting; off until an owner sets it up.
+  /// Kept on this phone, like the language.
+  Future<TaxSettings> loadTaxSettings() async {
+    if (!_taxLoaded) {
+      _taxLoaded = true;
+      try {
+        final raw = await settings?.read(_taxKey);
+        if (raw != null && raw.isNotEmpty) {
+          for (final entry in (jsonDecode(raw) as Map).entries) {
+            _taxByShop['${entry.key}'] = TaxSettings.fromJson(
+              Map<String, dynamic>.from(entry.value as Map),
+            );
+          }
+        }
+      } catch (_) {
+        // Treat a damaged value as "not set up".
+      }
+    }
+    return _taxByShop[_taxShopKey] ?? TaxSettings.none;
+  }
+
+  Future<void> saveTaxSettings(TaxSettings value) async {
+    _taxByShop[_taxShopKey] = value;
+    try {
+      await settings?.write(
+        _taxKey,
+        jsonEncode({
+          for (final entry in _taxByShop.entries)
+            entry.key: entry.value.toJson(),
+        }),
+      );
+    } catch (_) {
+      // Still applies for this session.
+    }
   }
 
   Future<void> _loadLanguage() async {

@@ -2,6 +2,8 @@
   "inventoryTitleOwner": "የእቃ ክምችት",
   "inventorySummary": "{products, plural, =1{1 እቃ} other{{products} እቃዎች}} · {low} ትኩረት ይፈልጋሉ",
   "inventoryAddProduct": "እቃ ጨምር",
+  "inventoryPrintLabels": "መለያዎችን አትም",
+  "inventoryLabelsShareText": "የKoo የእቃ መለያዎች",
   "inventorySearchHint": "በስም ወይም በእቃ ኮድ ይፈልጉ",
   "inventoryLowStock": "ዝቅተኛ ክምችት",
   "inventoryEmptyTitle": "እስካሁን እቃ የለም",

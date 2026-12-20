@@ -35,5 +35,14 @@
   "salesSubtotal": "ንዑስ ድምር",
   "salesTotalDue": "የሚከፈል ጠቅላላ",
   "salesCompleteSale": "ሽያጩን ጨርስ",
-  "salesCompleted": "ሽያጩ ተጠናቋል"
+  "salesCompleted": "ሽያጩ ተጠናቋል",
+  "salesScanTooltip": "ባርኮድ ቃኝ",
+  "salesScanTitle": "እቃዎችን ቃኝ",
+  "salesScanHint": "ካሜራውን ወደ እቃው ባርኮድ ያዙሩ። እያንዳንዱ ቅኝት አንድ ወደ ሽያጩ ይጨምራል።",
+  "salesScanDone": "ጨርሻለሁ",
+  "salesScanAdded": "{name} ተጨምሯል · በዚህ ሽያጭ {count}",
+  "salesScanNotFound": "{code} ኮድ ያለው እቃ አልተገኘም",
+  "salesScanOutOfStock": "{name} አልቋል",
+  "salesScanMaxInSale": "ከ{name} {count} ብቻ ነው ያለው",
+  "salesScanCameraError": "ካሜራውን መክፈት አልተቻለም። በስልኩ ቅንብር ውስጥ ለKoo የካሜራ ፈቃድ ይስጡ።"
 }

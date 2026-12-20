@@ -7,6 +7,10 @@
     "placeholders": { "products": { "type": "int" }, "low": { "type": "int" } }
   },
   "inventoryAddProduct": "Add product",
+  "inventoryPrintLabels": "Print labels",
+  "@inventoryPrintLabels": { "description": "Tooltip of the button that makes a printable PDF of barcode labels for the products on screen." },
+  "inventoryLabelsShareText": "Koo product labels",
+  "@inventoryLabelsShareText": { "description": "Subject and text used when the product labels PDF is shared." },
   "inventorySearchHint": "Search name or SKU",
   "inventoryLowStock": "Low stock",
   "@inventoryLowStock": { "description": "Filter chip that shows only products running low." },

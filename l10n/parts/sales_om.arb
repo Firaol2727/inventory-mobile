@@ -35,5 +35,14 @@
   "salesSubtotal": "Ida'ama xiqqaa",
   "salesTotalDue": "Waliigala kaffalamu",
   "salesCompleteSale": "Gurgurtaa xumuri",
-  "salesCompleted": "Gurgurtaan xumurameera"
+  "salesCompleted": "Gurgurtaan xumurameera",
+  "salesScanTooltip": "Baarkoodii iskaan godhi",
+  "salesScanTitle": "Meeshaalee iskaan godhi",
+  "salesScanHint": "Kaameraa baarkoodii meeshaa irratti qabi. Iskaanii hundi gurgurtaatti tokko dabala.",
+  "salesScanDone": "Xumureera",
+  "salesScanAdded": "{name} dabalameera · gurgurtaa kana keessatti {count}",
+  "salesScanNotFound": "Meeshaan koodii {code} qabu hin argamne",
+  "salesScanOutOfStock": "{name} dhumeera",
+  "salesScanMaxInSale": "{name} irraa {count} qofa jira",
+  "salesScanCameraError": "Kaameraan banamuu hin dandeenye. Qindaa'ina bilbilaa keessatti Koo'f eeyyama kaameraa kenni."
 }

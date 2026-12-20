@@ -2,6 +2,8 @@
   "inventoryTitleOwner": "Kuusaa meeshaa",
   "inventorySummary": "{products, plural, =1{Meeshaa 1} other{Meeshaalee {products}}} · {low} xiyyeeffannaa barbaadu",
   "inventoryAddProduct": "Meeshaa dabali",
+  "inventoryPrintLabels": "Mallattoo meeshaa maxxansi",
+  "inventoryLabelsShareText": "Mallattoo meeshaa Koo",
   "inventorySearchHint": "Maqaa ykn koodii meeshaatiin barbaadaa",
   "inventoryLowStock": "Kuusaan gadi bu'e",
   "inventoryEmptyTitle": "Ammaaf meeshaan hin jiru",
