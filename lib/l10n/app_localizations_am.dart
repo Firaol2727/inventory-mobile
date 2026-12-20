@@ -623,6 +623,12 @@ class AppLocalizationsAm extends AppLocalizations {
   String get inventoryAddProduct => 'እቃ ጨምር';
 
   @override
+  String get inventoryPrintLabels => 'መለያዎችን አትም';
+
+  @override
+  String get inventoryLabelsShareText => 'የKoo የእቃ መለያዎች';
+
+  @override
   String get inventorySearchHint => 'በስም ወይም በእቃ ኮድ ይፈልጉ';
 
   @override
@@ -1790,6 +1796,43 @@ class AppLocalizationsAm extends AppLocalizations {
   String get salesCompleted => 'ሽያጩ ተጠናቋል';
 
   @override
+  String get salesScanTooltip => 'ባርኮድ ቃኝ';
+
+  @override
+  String get salesScanTitle => 'እቃዎችን ቃኝ';
+
+  @override
+  String get salesScanHint =>
+      'ካሜራውን ወደ እቃው ባርኮድ ያዙሩ። እያንዳንዱ ቅኝት አንድ ወደ ሽያጩ ይጨምራል።';
+
+  @override
+  String get salesScanDone => 'ጨርሻለሁ';
+
+  @override
+  String salesScanAdded(String name, int count) {
+    return '$name ተጨምሯል · በዚህ ሽያጭ $count';
+  }
+
+  @override
+  String salesScanNotFound(String code) {
+    return '$code ኮድ ያለው እቃ አልተገኘም';
+  }
+
+  @override
+  String salesScanOutOfStock(String name) {
+    return '$name አልቋል';
+  }
+
+  @override
+  String salesScanMaxInSale(String name, int count) {
+    return 'ከ$name $count ብቻ ነው ያለው';
+  }
+
+  @override
+  String get salesScanCameraError =>
+      'ካሜራውን መክፈት አልተቻለም። በስልኩ ቅንብር ውስጥ ለKoo የካሜራ ፈቃድ ይስጡ።';
+
+  @override
   String get shopsTitle => 'ሱቆችዎ';
 
   @override
@@ -2108,6 +2151,94 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get subscriptionRequired => 'ያስፈልጋል';
+
+  @override
+  String get summaryTile => 'የንግድ ማጠቃለያ';
+
+  @override
+  String get summaryTileSubtitle => 'የወር ወይም የዓመት ሽያጭ፣ ወጪና ትርፍ';
+
+  @override
+  String get summarySales => 'ሽያጭ';
+
+  @override
+  String summarySalesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ሽያጮች',
+      one: '1 ሽያጭ',
+      zero: 'ሽያጭ የለም',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get summaryCostOfGoods => 'የሸጧቸው እቃዎች የግዢ ዋጋ';
+
+  @override
+  String get summaryProfit => 'ትርፍ';
+
+  @override
+  String get summaryStockBought => 'የገዙት ክምችት';
+
+  @override
+  String get summaryStockBoughtNote =>
+      'ለአዲስ ክምችት የወጣ ገንዘብ። ክምችቱ እስኪሸጥ ድረስ ከትርፍ አይቀነስም።';
+
+  @override
+  String get summaryStockBoughtTooMany =>
+      'ከ500 በላይ ግዢዎች። ትክክለኛ ድምር ለማግኘት አንድ ወር ይምረጡ።';
+
+  @override
+  String get summaryEstimateNote => 'ለራስዎ መዝገብ የሚሆን ግምት ነው። የታክስ ሪፖርት አይደለም።';
+
+  @override
+  String get summaryShare => 'ማጠቃለያውን አጋራ';
+
+  @override
+  String summaryShareTitle(String period) {
+    return 'የKoo ማጠቃለያ፣ $period';
+  }
+
+  @override
+  String summaryTaxLine(String rate) {
+    return 'በሽያጭ ላይ ታክስ ($rate%)';
+  }
+
+  @override
+  String get summaryTaxTitle => 'ታክስ';
+
+  @override
+  String get summaryTaxSetup => 'ታክስ ያዘጋጁ';
+
+  @override
+  String get summaryTaxChange => 'ታክስ ይለውጡ';
+
+  @override
+  String get summaryTaxSwitch => 'የታክሴን ግምት አሳይ';
+
+  @override
+  String get summaryTaxRate => 'የታክስ መጠን (%)';
+
+  @override
+  String get summaryTaxHelp =>
+      'መጠኑን ከታክስ ቢሮዎ ይጠይቁ። Koo ከሽያጭ ድምርዎ ላይ በመቶኛ ያሰላዋል።';
+
+  @override
+  String get summaryTaxInvalid => 'ከ0 በላይ እስከ 100 ያለ መጠን ያስገቡ።';
+
+  @override
+  String summaryTaxLineProfit(String rate) {
+    return 'በትርፍ ላይ ታክስ ($rate%)';
+  }
+
+  @override
+  String get summaryTaxBaseQuestion => 'ታክሴ በመቶኛ የሚሰላው ከ';
+
+  @override
+  String get summaryTaxHelpProfit =>
+      'መጠኑን ከታክስ ቢሮዎ ይጠይቁ። Koo ከትርፍዎ ላይ በመቶኛ ያሰላዋል፤ ኪሳራ እንደ ዜሮ ይቆጠራል። የትርፍ ታክስ ብዙውን ጊዜ ለአንድ ዓመት ሙሉ ይሰላል፣ ስለዚህ የዓመቱን እይታ ይመልከቱ።';
 
   @override
   String get welcomeSkip => 'ዝለል';

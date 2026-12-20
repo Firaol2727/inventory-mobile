@@ -5,6 +5,7 @@ import 'package:share_plus/share_plus.dart';
 import '../core/api_client.dart';
 import '../core/app_state.dart';
 import '../l10n/l10n.dart';
+import '../widgets/app_date_picker.dart';
 import '../widgets/common.dart';
 
 /// Longest period one export may cover, counting the first and the last day.
@@ -53,14 +54,16 @@ class _ExportScreenState extends State<ExportScreen> {
     _thisMonth();
   }
 
+  // "This month" and "last month" follow the calendar on screen: Ethiopian
+  // months in Amharic and Afaan Oromo, Gregorian months in English.
   void _thisMonth() {
-    _from = DateTime(_today.year, _today.month);
+    _from = monthStartOf(_today);
     _to = _today;
   }
 
   void _lastMonth() {
-    _from = DateTime(_today.year, _today.month - 1);
-    _to = DateTime(_today.year, _today.month, 0);
+    _from = previousMonthStartOf(_today);
+    _to = DateUtils.addDaysToDate(monthStartOf(_today), -1);
   }
 
   void _last7Days() {
@@ -71,17 +74,14 @@ class _ExportScreenState extends State<ExportScreen> {
   bool get _valid =>
       !_to.isBefore(_from) && exportDayCount(_from, _to) <= exportMaxDays;
 
-  String _day(DateTime date) {
-    final months = context.l10n.monthsShort.split(' ');
-    return '${date.day} ${months[date.month - 1]} ${date.year}';
-  }
+  String _day(DateTime date) => formatDay(date);
 
   Future<void> _pickFrom() async {
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: _from,
-      firstDate: DateTime(_today.year - 5),
-      lastDate: _today,
+    final picked = await pickDate(
+      context,
+      initial: _from,
+      first: DateTime(_today.year - 5),
+      last: _today,
     );
     if (picked == null || !mounted) return;
     setState(() {
@@ -95,11 +95,11 @@ class _ExportScreenState extends State<ExportScreen> {
 
   Future<void> _pickTo() async {
     final last = exportLastDay(_from, _today);
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: _to.isAfter(last) ? last : _to,
-      firstDate: _from,
-      lastDate: last,
+    final picked = await pickDate(
+      context,
+      initial: _to.isAfter(last) ? last : _to,
+      first: _from,
+      last: last,
     );
     if (picked == null || !mounted) return;
     setState(() {

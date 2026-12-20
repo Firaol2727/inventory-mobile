@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import '../core/api_client.dart';
 import '../core/app_state.dart';
+import '../core/ethiopian_calendar.dart';
 import '../l10n/l10n.dart';
 
 const ink = Color(0xff182523);
-const muted = Color(0xff75817e);
+// 5.2:1 on the page background (the earlier 75817e was 3.8:1, below the 4.5:1
+// minimum for small text).
+const muted = Color(0xff5f6b68);
 const green = Color(0xff177e73);
 const line = Color(0xffe8ecea);
 const currencyCode = String.fromEnvironment(
@@ -24,9 +27,31 @@ num asNum(dynamic value, [num fallback = 0]) {
   return num.tryParse('$value') ?? fallback;
 }
 
+/// Groups the digits of a whole-number string in threes: "22059" -> "22,059".
+String groupThousands(String digits) => digits.replaceAllMapped(
+  RegExp(r'\B(?=(\d{3})+(?!\d))'),
+  (_) => ',',
+);
+
+/// What the currency is called in the language on screen: birr is "ብር" in
+/// Amharic and "Birr" in Afaan Oromo. Other currencies keep their code.
+String currencyLabel([String code = currencyCode]) {
+  if (code != 'ETB') return code;
+  return switch (KooLocalizations.current.localeName) {
+    'am' => 'ብር',
+    'om' => 'Birr',
+    _ => code,
+  };
+}
+
 String money(dynamic value) {
   final amount = asDouble(value);
-  return '$currencyCode ${amount.toStringAsFixed(2)}';
+  final fixed = amount.abs().toStringAsFixed(2);
+  final dot = fixed.indexOf('.');
+  final grouped = groupThousands(fixed.substring(0, dot)) + fixed.substring(dot);
+  // A value that rounds to zero is shown without a minus sign.
+  final negative = amount < 0 && fixed != '0.00';
+  return '${currencyLabel()} ${negative ? '-' : ''}$grouped';
 }
 
 String compactMoney(dynamic value) {
@@ -53,17 +78,85 @@ int daysInShop(DateTime since, [DateTime? now]) {
   return days < 0 ? 0 : days;
 }
 
-/// A date as "12 Nov 2026" in the app's language.
-String dayLabel(DateTime date) {
-  final months = KooLocalizations.current.monthsShort.split(' ');
-  return '${date.day} ${months[date.month - 1]} ${date.year}';
+/// Whether the language on screen shows Ethiopian dates (Amharic, Afaan
+/// Oromo). Only display and the date pickers change; stored and sent dates are
+/// always Gregorian.
+bool get showsEthiopianDates =>
+    usesEthiopianCalendar(KooLocalizations.current.localeName);
+
+/// A month's short name in the calendar on screen. [month] is that
+/// calendar's own month number (1-12, or 1-13 in the Ethiopian calendar).
+String monthShortName(int month) {
+  final names = showsEthiopianDates
+      ? ethiopianMonthShortNames[KooLocalizations.current.localeName]!
+      : KooLocalizations.current.monthsShort.split(' ');
+  return names[month - 1];
 }
+
+/// A month's full name in the Ethiopian calendar, or the short Gregorian name.
+String monthName(int month) => showsEthiopianDates
+    ? ethiopianMonthNames[KooLocalizations.current.localeName]![month - 1]
+    : KooLocalizations.current.monthsShort.split(' ')[month - 1];
+
+/// The day, month and year of a Gregorian [date] as the calendar on screen
+/// shows them, e.g. "12 Nov 2026" or, in Amharic, "3 ኅዳር 2019".
+({int day, int month, int year}) calendarParts(DateTime date) {
+  if (!showsEthiopianDates) {
+    return (day: date.day, month: date.month, year: date.year);
+  }
+  final e = EthiopianDate.fromGregorian(date);
+  return (day: e.day, month: e.month, year: e.year);
+}
+
+/// A day as "12 Nov 2026" in the language and calendar on screen.
+String formatDay(DateTime date, {bool year = true}) {
+  final p = calendarParts(date);
+  return '${p.day} ${monthName(p.month)}${year ? ' ${p.year}' : ''}';
+}
+
+/// How many months the calendar on screen has in a year (13 in Ethiopian).
+int get monthsInYear => showsEthiopianDates ? 13 : 12;
+
+/// The Gregorian day on which [month] of [year] starts, where both are in the
+/// calendar on screen.
+DateTime calendarMonthStart(int year, int month) => showsEthiopianDates
+    ? EthiopianDate(year, month, 1).toGregorian()
+    : DateTime(year, month);
+
+/// First day of the month containing [date], in the calendar on screen.
+DateTime monthStartOf(DateTime date) =>
+    showsEthiopianDates ? ethiopianMonthStart(date) : DateTime(date.year, date.month);
+
+/// First day of the month after the one containing [date].
+DateTime nextMonthStartOf(DateTime date) => showsEthiopianDates
+    ? ethiopianNextMonthStart(date)
+    : DateTime(date.year, date.month + 1);
+
+/// First day of the month before the one containing [date].
+DateTime previousMonthStartOf(DateTime date) => showsEthiopianDates
+    ? ethiopianPreviousMonthStart(date)
+    : DateTime(date.year, date.month - 1);
+
+/// First day of the year containing [date] (1 Meskerem, or 1 January).
+DateTime yearStartOf(DateTime date) =>
+    showsEthiopianDates ? ethiopianYearStart(date) : DateTime(date.year);
+
+/// First day of the year after the one containing [date].
+DateTime nextYearStartOf(DateTime date) => showsEthiopianDates
+    ? EthiopianDate(
+        EthiopianDate.fromGregorian(date).year + 1,
+        1,
+        1,
+      ).toGregorian()
+    : DateTime(date.year + 1);
+
+/// A date as "12 Nov 2026" in the app's language.
+String dayLabel(DateTime date) => formatDay(date);
 
 String dateLabel(dynamic value) {
   final date = DateTime.tryParse('$value')?.toLocal();
   if (date == null) return '';
-  final months = KooLocalizations.current.monthsShort.split(' ');
-  return '${date.day} ${months[date.month - 1]} · ${date.hour.toString().padLeft(2, '0')}:${date.minute.toString().padLeft(2, '0')}';
+  return '${formatDay(date, year: false)} · ${date.hour.toString().padLeft(2, '0')}:${date.minute.toString().padLeft(2, '0')}';
 }
 
 String? saleSellerLabel(Map sale) {

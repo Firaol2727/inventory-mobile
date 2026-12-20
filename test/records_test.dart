@@ -129,7 +129,7 @@ void main() {
     await _pump(tester, PurchasesScreen(state: state, today: today));
 
     expect(state.asked.single, (DateTime(2026, 12, 1), DateTime(2026, 12, 10)));
-    expect(find.text('ETB 2850.00'), findsNWidgets(2)); // total and the row
+    expect(find.text('ETB 2,850.00'), findsNWidgets(2)); // total and the row
     expect(find.text('1 purchase'), findsOneWidget);
     expect(find.text('Voided'), findsOneWidget);
     expect(find.text('No supplier'), findsOneWidget);
@@ -169,7 +169,7 @@ void main() {
 
     expect(
       tester.widget<Text>(find.byKey(const ValueKey('records-total'))).data,
-      'ETB 3250.50',
+      'ETB 3,250.50',
     );
     expect(find.text('2 expenses'), findsOneWidget);
     expect(find.text('By category'), findsOneWidget);

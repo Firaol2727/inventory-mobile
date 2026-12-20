@@ -84,8 +84,8 @@ void main() {
     await _tapDay(tester, 2);
 
     expect(find.text('Tap a bar to see its numbers'), findsNothing);
-    expect(_inPanel('Total sales ETB 12480.00'), findsOneWidget);
-    expect(_inPanel('Net profit ETB 3920.00'), findsOneWidget);
+    expect(_inPanel('Total sales ETB 12,480.00'), findsOneWidget);
+    expect(_inPanel('Net profit ETB 3,920.00'), findsOneWidget);
 
     // Tapping the same bar again hides the numbers.
     await _tapDay(tester, 2);
@@ -95,7 +95,7 @@ void main() {
   testWidgets('sales staff see their sales but no profit', (tester) async {
     await _pump(tester, role: 'SALES');
     await _tapDay(tester, 2);
-    expect(_inPanel('Total sales ETB 12480.00'), findsOneWidget);
+    expect(_inPanel('Total sales ETB 12,480.00'), findsOneWidget);
     expect(_inPanel('Net profit'), findsNothing);
   });
 
@@ -104,7 +104,7 @@ void main() {
       await _pump(tester, role: 'OWNER', lang: lang);
       await _tapDay(tester, 2);
       expect(tester.takeException(), isNull);
-      expect(_inPanel('12480.00'), findsOneWidget);
+      expect(_inPanel('12,480.00'), findsOneWidget);
     });
   }
 }

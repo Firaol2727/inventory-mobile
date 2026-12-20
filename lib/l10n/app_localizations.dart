@@ -1198,6 +1198,18 @@ abstract class AppLocalizations {
   /// **'Add product'**
   String get inventoryAddProduct;
 
+  /// Tooltip of the button that makes a printable PDF of barcode labels for the products on screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Print labels'**
+  String get inventoryPrintLabels;
+
+  /// Subject and text used when the product labels PDF is shared.
+  ///
+  /// In en, this message translates to:
+  /// **'Koo product labels'**
+  String get inventoryLabelsShareText;
+
   /// No description provided for @inventorySearchHint.
   ///
   /// In en, this message translates to:
@@ -3160,6 +3172,60 @@ abstract class AppLocalizations {
   /// **'Sale completed'**
   String get salesCompleted;
 
+  /// Button next to the product search that opens the camera to scan product barcodes.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan barcode'**
+  String get salesScanTooltip;
+
+  /// No description provided for @salesScanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan products'**
+  String get salesScanTitle;
+
+  /// No description provided for @salesScanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at a product\'s barcode. Each scan adds one to the sale.'**
+  String get salesScanHint;
+
+  /// No description provided for @salesScanDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get salesScanDone;
+
+  /// Shown after a scan: the product was added. count = units of it now in the sale.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} added · {count} in this sale'**
+  String salesScanAdded(String name, int count);
+
+  /// Shown after a scan when no product has the scanned code as its item code (SKU).
+  ///
+  /// In en, this message translates to:
+  /// **'No product with code {code}'**
+  String salesScanNotFound(String code);
+
+  /// No description provided for @salesScanOutOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is out of stock'**
+  String salesScanOutOfStock(String name);
+
+  /// Shown when a scan would add more of a product than the shop has in stock.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {count} of {name} in stock'**
+  String salesScanMaxInSale(String name, int count);
+
+  /// No description provided for @salesScanCameraError.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera could not be opened. Allow camera access for Koo in the phone\'s settings.'**
+  String get salesScanCameraError;
+
   /// No description provided for @shopsTitle.
   ///
   /// In en, this message translates to:
@@ -3675,6 +3741,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Required'**
   String get subscriptionRequired;
+
+  /// Tile on the More screen (owners only) and title of the screen showing sales, costs and profit for a month or year.
+  ///
+  /// In en, this message translates to:
+  /// **'Business summary'**
+  String get summaryTile;
+
+  /// No description provided for @summaryTileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales, costs and profit for a month or year'**
+  String get summaryTileSubtitle;
+
+  /// No description provided for @summarySales.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales'**
+  String get summarySales;
+
+  /// No description provided for @summarySalesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No sales} =1{1 sale} other{{count} sales}}'**
+  String summarySalesCount(int count);
+
+  /// What the items that were sold cost the shop to buy. Taken off sales to get profit.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost of what you sold'**
+  String get summaryCostOfGoods;
+
+  /// No description provided for @summaryProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit'**
+  String get summaryProfit;
+
+  /// No description provided for @summaryStockBought.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock you bought'**
+  String get summaryStockBought;
+
+  /// No description provided for @summaryStockBoughtNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Money spent on new stock. It is not taken off your profit until the stock is sold.'**
+  String get summaryStockBoughtNote;
+
+  /// No description provided for @summaryStockBoughtTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'More than 500 purchases. Choose a single month for an exact total.'**
+  String get summaryStockBoughtTooMany;
+
+  /// No description provided for @summaryEstimateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'An estimate for your own records. It is not a tax return.'**
+  String get summaryEstimateNote;
+
+  /// No description provided for @summaryShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share summary'**
+  String get summaryShare;
+
+  /// First line of the text shared from the business summary. period is a month and year, or a year.
+  ///
+  /// In en, this message translates to:
+  /// **'Koo summary, {period}'**
+  String summaryShareTitle(String period);
+
+  /// Line on the business summary: the tax worked out from the sales total. rate is a percentage such as 2 or 2.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax on sales ({rate}%)'**
+  String summaryTaxLine(String rate);
+
+  /// No description provided for @summaryTaxTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax'**
+  String get summaryTaxTitle;
+
+  /// No description provided for @summaryTaxSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up tax'**
+  String get summaryTaxSetup;
+
+  /// No description provided for @summaryTaxChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change tax'**
+  String get summaryTaxChange;
+
+  /// No description provided for @summaryTaxSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Show an estimate of my tax'**
+  String get summaryTaxSwitch;
+
+  /// No description provided for @summaryTaxRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax rate (%)'**
+  String get summaryTaxRate;
+
+  /// No description provided for @summaryTaxHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your tax office for your rate. Koo works it out as a share of your sales total.'**
+  String get summaryTaxHelp;
+
+  /// No description provided for @summaryTaxInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a rate above 0 and up to 100.'**
+  String get summaryTaxInvalid;
+
+  /// Line on the business summary: the tax worked out from the profit. rate is a percentage such as 30 or 2.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax on profit ({rate}%)'**
+  String summaryTaxLineProfit(String rate);
+
+  /// No description provided for @summaryTaxBaseQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'My tax is a percentage of'**
+  String get summaryTaxBaseQuestion;
+
+  /// No description provided for @summaryTaxHelpProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your tax office for your rate. Koo works it out as a share of your profit, and a loss counts as zero. Profit tax is usually worked out for the whole year, so check the Year view.'**
+  String get summaryTaxHelpProfit;
 
   /// No description provided for @welcomeSkip.
   ///

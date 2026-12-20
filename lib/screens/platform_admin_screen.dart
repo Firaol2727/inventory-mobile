@@ -310,31 +310,12 @@ class _PlatformAdminScreenState extends State<PlatformAdminScreen> {
 
   Future<void> _review(Map request, {required bool approve}) async {
     final l10n = context.l10n;
-    final noteController = TextEditingController();
+    // The dialog owns its text field, so nothing is disposed while it is still
+    // sliding away.
     final note = await showDialog<String?>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(approve ? l10n.adminApproveTitle : l10n.adminRejectTitle),
-        content: TextField(
-          controller: noteController,
-          maxLines: 2,
-          decoration: InputDecoration(labelText: l10n.adminReviewNote),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, noteController.text.trim()),
-            child: Text(
-              approve ? l10n.adminApprovePlan : l10n.adminRejectRequest,
-            ),
-          ),
-        ],
-      ),
+      builder: (_) => _ReviewNoteDialog(approve: approve),
     );
-    noteController.dispose();
     if (note == null || !mounted) return;
     try {
       final action = approve ? 'approve' : 'reject';
@@ -595,5 +576,50 @@ class _AccountEditorState extends State<_AccountEditor> {
     } finally {
       if (mounted) setState(() => _saving = false);
     }
+  }
+}
+
+/// Asks for an optional note when approving or rejecting a payment request.
+class _ReviewNoteDialog extends StatefulWidget {
+  const _ReviewNoteDialog({required this.approve});
+  final bool approve;
+
+  @override
+  State<_ReviewNoteDialog> createState() => _ReviewNoteDialogState();
+}
+
+class _ReviewNoteDialogState extends State<_ReviewNoteDialog> {
+  final _note = TextEditingController();
+
+  @override
+  void dispose() {
+    _note.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final approve = widget.approve;
+    return AlertDialog(
+      title: Text(approve ? l10n.adminApproveTitle : l10n.adminRejectTitle),
+      content: TextField(
+        controller: _note,
+        maxLines: 2,
+        decoration: InputDecoration(labelText: l10n.adminReviewNote),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l10n.cancel),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(context, _note.text.trim()),
+          child: Text(
+            approve ? l10n.adminApprovePlan : l10n.adminRejectRequest,
+          ),
+        ),
+      ],
+    );
   }
 }

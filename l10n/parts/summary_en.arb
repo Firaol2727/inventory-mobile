@@ -1,0 +1,62 @@
+{
+  "summaryTile": "Business summary",
+  "@summaryTile": {
+    "description": "Tile on the More screen (owners only) and title of the screen showing sales, costs and profit for a month or year."
+  },
+  "summaryTileSubtitle": "Sales, costs and profit for a month or year",
+  "summarySales": "Sales",
+  "summarySalesCount": "{count, plural, =0{No sales} =1{1 sale} other{{count} sales}}",
+  "@summarySalesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryCostOfGoods": "Cost of what you sold",
+  "@summaryCostOfGoods": {
+    "description": "What the items that were sold cost the shop to buy. Taken off sales to get profit."
+  },
+  "summaryProfit": "Profit",
+  "summaryStockBought": "Stock you bought",
+  "summaryStockBoughtNote": "Money spent on new stock. It is not taken off your profit until the stock is sold.",
+  "summaryStockBoughtTooMany": "More than 500 purchases. Choose a single month for an exact total.",
+  "summaryEstimateNote": "An estimate for your own records. It is not a tax return.",
+  "summaryShare": "Share summary",
+  "summaryShareTitle": "Koo summary, {period}",
+  "@summaryShareTitle": {
+    "description": "First line of the text shared from the business summary. period is a month and year, or a year.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryTaxLine": "Tax on sales ({rate}%)",
+  "@summaryTaxLine": {
+    "description": "Line on the business summary: the tax worked out from the sales total. rate is a percentage such as 2 or 2.5.",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryTaxTitle": "Tax",
+  "summaryTaxSetup": "Set up tax",
+  "summaryTaxChange": "Change tax",
+  "summaryTaxSwitch": "Show an estimate of my tax",
+  "summaryTaxRate": "Tax rate (%)",
+  "summaryTaxHelp": "Ask your tax office for your rate. Koo works it out as a share of your sales total.",
+  "summaryTaxInvalid": "Enter a rate above 0 and up to 100.",
+  "summaryTaxLineProfit": "Tax on profit ({rate}%)",
+  "@summaryTaxLineProfit": {
+    "description": "Line on the business summary: the tax worked out from the profit. rate is a percentage such as 30 or 2.5.",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryTaxBaseQuestion": "My tax is a percentage of",
+  "summaryTaxHelpProfit": "Ask your tax office for your rate. Koo works it out as a share of your profit, and a loss counts as zero. Profit tax is usually worked out for the whole year, so check the Year view."
+}

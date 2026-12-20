@@ -13,6 +13,7 @@ import 'legal_screen.dart';
 import 'records_screen.dart';
 import 'shops_screen.dart';
 import 'staff_performance_screen.dart';
+import 'summary_screen.dart';
 import 'subscription_screen.dart';
 import 'welcome_screen.dart';
 
@@ -196,6 +197,17 @@ class MoreScreen extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               _OperationTile(
+                icon: Icons.summarize_outlined,
+                title: context.l10n.summaryTile,
+                subtitle: context.l10n.summaryTileSubtitle,
+                tint: const Color(0xfff0ebf9),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => SummaryScreen(state: state)),
+                ),
+              ),
+              const SizedBox(height: 8),
+              _OperationTile(
                 icon: Icons.table_view_rounded,
                 title: context.l10n.exportTile,
                 subtitle: context.l10n.exportTileSubtitle,
@@ -335,12 +347,14 @@ class _PurchaseFormState extends State<_PurchaseForm> {
                         onPressed: count == 0
                             ? null
                             : () => setState(() => _counts[id] = count - 1),
+                        tooltip: context.l10n.remove,
                         icon: const Icon(Icons.remove_circle_outline_rounded),
                       ),
                       Text('$count'),
                       IconButton(
                         onPressed: () =>
                             setState(() => _counts[id] = count + 1),
+                        tooltip: context.l10n.add,
                         icon: const Icon(
                           Icons.add_circle_rounded,
                           color: green,
@@ -457,6 +471,7 @@ class CategoryManager extends StatelessWidget {
       actions: [
         IconButton(
           onPressed: () => _add(context),
+          tooltip: context.l10n.moreNewCategory,
           icon: const Icon(Icons.add_rounded),
         ),
       ],
@@ -513,10 +528,12 @@ class CategoryManager extends StatelessWidget {
                     children: [
                       IconButton(
                         onPressed: () => _edit(context, item),
+                        tooltip: context.l10n.edit,
                         icon: const Icon(Icons.edit_outlined, size: 19),
                       ),
                       IconButton(
                         onPressed: () => _delete(context, item),
+                        tooltip: context.l10n.delete,
                         icon: const Icon(
                           Icons.delete_outline_rounded,
                           size: 20,
@@ -669,6 +686,7 @@ class _SalesStaffManagerState extends State<SalesStaffManager> {
                     ),
                     trailing: IconButton(
                       onPressed: () => _delete(context, user),
+                      tooltip: context.l10n.delete,
                       icon: const Icon(
                         Icons.delete_outline_rounded,
                         size: 20,
@@ -683,74 +701,12 @@ class _SalesStaffManagerState extends State<SalesStaffManager> {
   );
 
   Future<void> _add(BuildContext context) async {
-    final name = TextEditingController();
-    final identifier = TextEditingController();
-    final password = TextEditingController();
-    final form = GlobalKey<FormState>();
+    // The dialog owns its text fields, so nothing is disposed while it is
+    // still sliding away.
     final details = await showDialog<Map<String, String>>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(context.l10n.moreAddSalesStaff),
-        content: Form(
-          key: form,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextFormField(
-                controller: name,
-                textCapitalization: TextCapitalization.words,
-                decoration: InputDecoration(
-                  labelText: context.l10n.moreFullNameOptional,
-                ),
-              ),
-              const SizedBox(height: 10),
-              TextFormField(
-                controller: identifier,
-                keyboardType: TextInputType.emailAddress,
-                autocorrect: false,
-                decoration: InputDecoration(
-                  labelText: context.l10n.morePhoneOrEmail,
-                  hintText: context.l10n.morePhoneOrEmailHint,
-                  helperText: context.l10n.moreStaffSignInHelper,
-                ),
-                validator: validateIdentifier,
-              ),
-              const SizedBox(height: 10),
-              TextFormField(
-                controller: password,
-                obscureText: true,
-                decoration: InputDecoration(
-                  labelText: context.l10n.moreStaffPassword,
-                ),
-                validator: (value) => (value?.length ?? 0) >= 10
-                    ? null
-                    : context.l10n.morePasswordTooShort,
-              ),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: Text(context.l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () {
-              if (!form.currentState!.validate()) return;
-              Navigator.pop(dialogContext, {
-                'identifier': identifier.text.trim(),
-                'password': password.text,
-                'fullName': name.text.trim(),
-              });
-            },
-            child: Text(context.l10n.moreCreateLogin),
-          ),
-        ],
-      ),
+      builder: (_) => const _AddStaffDialog(),
     );
-    name.dispose();
-    identifier.dispose();
-    password.dispose();
     if (details == null || !context.mounted) return;
     await performAction(context, widget.state, () async {
       await widget.state.api.post('/auth/sales-users', details);
@@ -1326,6 +1282,88 @@ class _CategoryFormSheetState extends State<_CategoryFormSheet> {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Asks for a new sales staff member's name, sign-in and password.
+class _AddStaffDialog extends StatefulWidget {
+  const _AddStaffDialog();
+
+  @override
+  State<_AddStaffDialog> createState() => _AddStaffDialogState();
+}
+
+class _AddStaffDialogState extends State<_AddStaffDialog> {
+  final _name = TextEditingController();
+  final _identifier = TextEditingController();
+  final _password = TextEditingController();
+  final _form = GlobalKey<FormState>();
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _identifier.dispose();
+    _password.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(l10n.moreAddSalesStaff),
+      content: Form(
+        key: _form,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextFormField(
+              controller: _name,
+              textCapitalization: TextCapitalization.words,
+              decoration: InputDecoration(labelText: l10n.moreFullNameOptional),
+            ),
+            const SizedBox(height: 10),
+            TextFormField(
+              controller: _identifier,
+              keyboardType: TextInputType.emailAddress,
+              autocorrect: false,
+              decoration: InputDecoration(
+                labelText: l10n.morePhoneOrEmail,
+                hintText: l10n.morePhoneOrEmailHint,
+                helperText: l10n.moreStaffSignInHelper,
+              ),
+              validator: validateIdentifier,
+            ),
+            const SizedBox(height: 10),
+            TextFormField(
+              controller: _password,
+              obscureText: true,
+              decoration: InputDecoration(labelText: l10n.moreStaffPassword),
+              validator: (value) => (value?.length ?? 0) >= 10
+                  ? null
+                  : l10n.morePasswordTooShort,
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l10n.cancel),
+        ),
+        FilledButton(
+          onPressed: () {
+            if (!_form.currentState!.validate()) return;
+            Navigator.pop(context, {
+              'identifier': _identifier.text.trim(),
+              'password': _password.text,
+              'fullName': _name.text.trim(),
+            });
+          },
+          child: Text(l10n.moreCreateLogin),
+        ),
+      ],
     );
   }
 }

@@ -79,54 +79,12 @@ class ShopsScreen extends StatelessWidget {
       );
       return;
     }
-    final name = TextEditingController();
-    final form = GlobalKey<FormState>();
+    // The dialog owns its text field, so nothing is disposed while it is still
+    // sliding away.
     final shopName = await showDialog<String>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(l10n.shopsAddDialogTitle),
-        content: Form(
-          key: form,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              TextFormField(
-                controller: name,
-                autofocus: true,
-                textCapitalization: TextCapitalization.words,
-                decoration: InputDecoration(labelText: l10n.shopsNameLabel),
-                validator: (value) {
-                  final text = value?.trim() ?? '';
-                  if (text.isEmpty) return l10n.shopsNameEmpty;
-                  if (text.length > 180) return l10n.shopsNameTooLong(180);
-                  return null;
-                },
-              ),
-              const SizedBox(height: 12),
-              Text(
-                l10n.shopsNewShopNote,
-                style: const TextStyle(color: muted, fontSize: 12),
-              ),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: Text(l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () {
-              if (!form.currentState!.validate()) return;
-              Navigator.pop(dialogContext, name.text.trim());
-            },
-            child: Text(l10n.shopsCreate),
-          ),
-        ],
-      ),
+      builder: (_) => const _AddShopDialog(),
     );
-    name.dispose();
     if (shopName == null || !context.mounted) return;
     final before = state.currentShop?['id'];
     await performAction(
@@ -193,6 +151,72 @@ class _ShopTile extends StatelessWidget {
               : const Icon(Icons.chevron_right_rounded, color: muted),
         ),
       ),
+    );
+  }
+}
+
+/// Asks for the name of a new shop. Returns the trimmed name, or null.
+class _AddShopDialog extends StatefulWidget {
+  const _AddShopDialog();
+
+  @override
+  State<_AddShopDialog> createState() => _AddShopDialogState();
+}
+
+class _AddShopDialogState extends State<_AddShopDialog> {
+  final _name = TextEditingController();
+  final _form = GlobalKey<FormState>();
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(l10n.shopsAddDialogTitle),
+      content: Form(
+        key: _form,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TextFormField(
+              controller: _name,
+              autofocus: true,
+              textCapitalization: TextCapitalization.words,
+              decoration: InputDecoration(labelText: l10n.shopsNameLabel),
+              validator: (value) {
+                final text = value?.trim() ?? '';
+                if (text.isEmpty) return l10n.shopsNameEmpty;
+                if (text.length > 180) return l10n.shopsNameTooLong(180);
+                return null;
+              },
+            ),
+            const SizedBox(height: 12),
+            Text(
+              l10n.shopsNewShopNote,
+              style: const TextStyle(color: muted, fontSize: 12),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l10n.cancel),
+        ),
+        FilledButton(
+          onPressed: () {
+            if (!_form.currentState!.validate()) return;
+            Navigator.pop(context, _name.text.trim());
+          },
+          child: Text(l10n.shopsCreate),
+        ),
+      ],
     );
   }
 }

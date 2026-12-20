@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../core/api_client.dart';
 import '../core/app_state.dart';
 import '../l10n/l10n.dart';
+import '../widgets/app_date_picker.dart';
 import '../widgets/common.dart';
 
 /// Quick periods offered above the purchase and expense lists.
@@ -16,12 +17,14 @@ DateTimeRange recordsRange(RecordsPeriod period, DateTime today) {
       start: DateUtils.addDaysToDate(day, -6),
       end: day,
     ),
+    // Months follow the calendar on screen: Ethiopian months in Amharic and
+    // Afaan Oromo, Gregorian months in English.
     RecordsPeriod.lastMonth => DateTimeRange(
-      start: DateTime(day.year, day.month - 1),
-      end: DateTime(day.year, day.month, 0),
+      start: previousMonthStartOf(day),
+      end: DateUtils.addDaysToDate(monthStartOf(day), -1),
     ),
     RecordsPeriod.thisMonth || RecordsPeriod.custom => DateTimeRange(
-      start: DateTime(day.year, day.month),
+      start: monthStartOf(day),
       end: day,
     ),
   };
@@ -153,11 +156,11 @@ class _RecordsPageState extends State<_RecordsPage> {
   }
 
   Future<void> _pickDates() async {
-    final picked = await showDateRangePicker(
-      context: context,
-      initialDateRange: _range,
-      firstDate: DateTime(_today.year - 5),
-      lastDate: _today,
+    final picked = await pickDateRange(
+      context,
+      initial: _range,
+      first: DateTime(_today.year - 5),
+      last: _today,
     );
     if (picked == null || !mounted) return;
     setState(() {
@@ -171,12 +174,12 @@ class _RecordsPageState extends State<_RecordsPage> {
   }
 
   String _rangeLabel() {
-    final months = context.l10n.monthsShort.split(' ');
-    String day(DateTime d, {bool year = true}) =>
-        '${d.day} ${months[d.month - 1]}${year ? ' ${d.year}' : ''}';
     final start = _range.start, end = _range.end;
-    if (DateUtils.isSameDay(start, end)) return day(start);
-    return '${day(start, year: start.year != end.year)} – ${day(end)}';
+    if (DateUtils.isSameDay(start, end)) return formatDay(start);
+    // Leave the year off the first day when both days are in the same year,
+    // counted in the calendar on screen.
+    final sameYear = calendarParts(start).year == calendarParts(end).year;
+    return '${formatDay(start, year: !sameYear)} – ${formatDay(end)}';
   }
 
   @override

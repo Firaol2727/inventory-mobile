@@ -34,7 +34,7 @@ class _StaffPerformanceScreenState extends State<StaffPerformanceScreen> {
     return switch (_period) {
       StaffPeriod.today => today,
       StaffPeriod.week => today.subtract(Duration(days: today.weekday - 1)),
-      StaffPeriod.month => DateTime(now.year, now.month),
+      StaffPeriod.month => monthStartOf(now),
     };
   }
 
@@ -43,12 +43,11 @@ class _StaffPerformanceScreenState extends State<StaffPerformanceScreen> {
     return switch (_period) {
       StaffPeriod.today => DateTime(start.year, start.month, start.day + 1),
       StaffPeriod.week => DateTime(start.year, start.month, start.day + 7),
-      StaffPeriod.month => DateTime(start.year, start.month + 1),
+      StaffPeriod.month => nextMonthStartOf(start),
     };
   }
 
-  String _short(DateTime d) =>
-      '${d.day} ${context.l10n.monthsShort.split(' ')[d.month - 1]}';
+  String _short(DateTime d) => formatDay(d, year: false);
 
   String get _rangeLabel {
     final l10n = context.l10n;
@@ -60,8 +59,11 @@ class _StaffPerformanceScreenState extends State<StaffPerformanceScreen> {
         _short(_end.subtract(const Duration(days: 1))),
       ),
       StaffPeriod.month => l10n.staffPerfRangeMonth(
-        l10n.staffPerfMonths.split(' ')[start.month - 1],
-        '${start.year}',
+        // Full month names: Ethiopian in Amharic and Afaan Oromo.
+        showsEthiopianDates
+            ? monthName(calendarParts(start).month)
+            : l10n.staffPerfMonths.split(' ')[start.month - 1],
+        '${calendarParts(start).year}',
       ),
     };
   }

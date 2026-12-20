@@ -70,6 +70,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
               subtitle: '${shop?['name'] ?? l10n.subscriptionYourShop}',
               action: IconButton(
                 onPressed: () => Navigator.maybePop(context),
+                tooltip: l10n.back,
                 icon: const Icon(Icons.arrow_back_rounded),
               ),
             ),

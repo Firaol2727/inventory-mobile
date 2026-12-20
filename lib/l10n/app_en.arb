@@ -327,6 +327,14 @@
     }
   },
   "inventoryAddProduct": "Add product",
+  "inventoryPrintLabels": "Print labels",
+  "@inventoryPrintLabels": {
+    "description": "Tooltip of the button that makes a printable PDF of barcode labels for the products on screen."
+  },
+  "inventoryLabelsShareText": "Koo product labels",
+  "@inventoryLabelsShareText": {
+    "description": "Subject and text used when the product labels PDF is shared."
+  },
   "inventorySearchHint": "Search name or SKU",
   "inventoryLowStock": "Low stock",
   "@inventoryLowStock": {
@@ -1063,6 +1071,55 @@
   "salesTotalDue": "Total due",
   "salesCompleteSale": "Complete sale",
   "salesCompleted": "Sale completed",
+  "salesScanTooltip": "Scan barcode",
+  "@salesScanTooltip": {
+    "description": "Button next to the product search that opens the camera to scan product barcodes."
+  },
+  "salesScanTitle": "Scan products",
+  "salesScanHint": "Point the camera at a product's barcode. Each scan adds one to the sale.",
+  "salesScanDone": "Done",
+  "salesScanAdded": "{name} added · {count} in this sale",
+  "@salesScanAdded": {
+    "description": "Shown after a scan: the product was added. count = units of it now in the sale.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "salesScanNotFound": "No product with code {code}",
+  "@salesScanNotFound": {
+    "description": "Shown after a scan when no product has the scanned code as its item code (SKU).",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "salesScanOutOfStock": "{name} is out of stock",
+  "@salesScanOutOfStock": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "salesScanMaxInSale": "Only {count} of {name} in stock",
+  "@salesScanMaxInSale": {
+    "description": "Shown when a scan would add more of a product than the shop has in stock.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "salesScanCameraError": "The camera could not be opened. Allow camera access for Koo in the phone's settings.",
   "shopsTitle": "Your shops",
   "shopsAdd": "Add shop",
   "shopsOwnerSummary": "You own {owned} of {max} shops. Each shop has its own stock, staff and subscription.",
@@ -1313,6 +1370,66 @@
   "subscriptionNoSecrets": "Do not enter a bank password, PIN, or card details.",
   "subscriptionSendForReview": "Send for review",
   "subscriptionRequired": "Required",
+  "summaryTile": "Business summary",
+  "@summaryTile": {
+    "description": "Tile on the More screen (owners only) and title of the screen showing sales, costs and profit for a month or year."
+  },
+  "summaryTileSubtitle": "Sales, costs and profit for a month or year",
+  "summarySales": "Sales",
+  "summarySalesCount": "{count, plural, =0{No sales} =1{1 sale} other{{count} sales}}",
+  "@summarySalesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryCostOfGoods": "Cost of what you sold",
+  "@summaryCostOfGoods": {
+    "description": "What the items that were sold cost the shop to buy. Taken off sales to get profit."
+  },
+  "summaryProfit": "Profit",
+  "summaryStockBought": "Stock you bought",
+  "summaryStockBoughtNote": "Money spent on new stock. It is not taken off your profit until the stock is sold.",
+  "summaryStockBoughtTooMany": "More than 500 purchases. Choose a single month for an exact total.",
+  "summaryEstimateNote": "An estimate for your own records. It is not a tax return.",
+  "summaryShare": "Share summary",
+  "summaryShareTitle": "Koo summary, {period}",
+  "@summaryShareTitle": {
+    "description": "First line of the text shared from the business summary. period is a month and year, or a year.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryTaxLine": "Tax on sales ({rate}%)",
+  "@summaryTaxLine": {
+    "description": "Line on the business summary: the tax worked out from the sales total. rate is a percentage such as 2 or 2.5.",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryTaxTitle": "Tax",
+  "summaryTaxSetup": "Set up tax",
+  "summaryTaxChange": "Change tax",
+  "summaryTaxSwitch": "Show an estimate of my tax",
+  "summaryTaxRate": "Tax rate (%)",
+  "summaryTaxHelp": "Ask your tax office for your rate. Koo works it out as a share of your sales total.",
+  "summaryTaxInvalid": "Enter a rate above 0 and up to 100.",
+  "summaryTaxLineProfit": "Tax on profit ({rate}%)",
+  "@summaryTaxLineProfit": {
+    "description": "Line on the business summary: the tax worked out from the profit. rate is a percentage such as 30 or 2.5.",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryTaxBaseQuestion": "My tax is a percentage of",
+  "summaryTaxHelpProfit": "Ask your tax office for your rate. Koo works it out as a share of your profit, and a loss counts as zero. Profit tax is usually worked out for the whole year, so check the Year view.",
   "welcomeSkip": "Skip",
   "welcomeStart": "Get started",
   "welcomePageOf": "Page {current} of {total}",

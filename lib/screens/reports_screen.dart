@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../core/api_client.dart';
 import '../core/app_state.dart';
+import '../core/ethiopian_calendar.dart';
 import '../l10n/l10n.dart';
 import '../widgets/common.dart';
 import 'staff_performance_screen.dart';
@@ -19,8 +20,12 @@ class ReportsScreen extends StatefulWidget {
 class _ReportsScreenState extends State<ReportsScreen> {
   _ReportPeriod _period = _ReportPeriod.monthly;
   String _groupBy = 'total';
-  int _year = DateTime.now().year;
-  int _month = DateTime.now().month;
+  // A day inside the month (and year) being reported on. The month and year
+  // shown come from the calendar on screen: Ethiopian in Amharic and Afaan
+  // Oromo, Gregorian in English. What is sent to the API is always Gregorian.
+  DateTime _anchor = DateUtils.dateOnly(DateTime.now());
+  int get _year => calendarParts(_anchor).year;
+  int get _month => calendarParts(_anchor).month;
   String _categoryId = '';
   String _productId = '';
   bool _loading = false;
@@ -41,9 +46,9 @@ class _ReportsScreenState extends State<ReportsScreen> {
         final date = DateTime(today.year, today.month, today.day);
         return date.subtract(Duration(days: date.weekday - 1));
       case _ReportPeriod.monthly:
-        return DateTime(_year, _month);
+        return monthStartOf(_anchor);
       case _ReportPeriod.yearly:
-        return DateTime(_year);
+        return yearStartOf(_anchor);
     }
   }
 
@@ -52,9 +57,9 @@ class _ReportsScreenState extends State<ReportsScreen> {
       case _ReportPeriod.weekly:
         return _start.add(const Duration(days: 7));
       case _ReportPeriod.monthly:
-        return DateTime(_year, _month + 1);
+        return nextMonthStartOf(_anchor);
       case _ReportPeriod.yearly:
-        return DateTime(_year + 1);
+        return nextYearStartOf(_anchor);
     }
   }
 
@@ -62,15 +67,17 @@ class _ReportsScreenState extends State<ReportsScreen> {
 
   String get _rangeLabel => switch (_period) {
     _ReportPeriod.weekly =>
-      '${_dateLabel(_start)} – ${_dateLabel(_endExclusive.subtract(const Duration(days: 1)))}',
-    _ReportPeriod.monthly => '${_monthName(_month)} $_year',
+      '${formatDay(_start)} – ${formatDay(_endExclusive.subtract(const Duration(days: 1)))}',
+    _ReportPeriod.monthly => '${monthName(_month)} $_year',
     _ReportPeriod.yearly => '$_year',
   };
 
-  List<String> get _months => context.l10n.monthsShort.split(' ');
-  String _monthName(int month) => _months[month - 1];
-  String _dateLabel(DateTime date) =>
-      '${date.day} ${_monthName(date.month)} ${date.year}';
+  /// Whole days from [from] up to [to], counted on the calendar so a daylight
+  /// saving change cannot make a day short.
+  int _daysBetween(DateTime from, DateTime to) =>
+      DateTime.utc(to.year, to.month, to.day)
+          .difference(DateTime.utc(from.year, from.month, from.day))
+          .inDays;
 
   Future<void> _load() async {
     final requestId = ++_requestId;
@@ -85,7 +92,12 @@ class _ReportsScreenState extends State<ReportsScreen> {
           'from': _iso(_start),
           'to': _iso(_endExclusive),
           'groupBy': _groupBy,
-          'bucket': _period == _ReportPeriod.yearly ? 'month' : 'day',
+          // A Gregorian year is drawn from the server's monthly totals. An
+          // Ethiopian year has 13 months that do not line up with those, so
+          // its months are added up from daily totals instead.
+          'bucket': _period == _ReportPeriod.yearly && !showsEthiopianDates
+              ? 'month'
+              : 'day',
           'offsetMinutes': '${DateTime.now().timeZoneOffset.inMinutes}',
           if (_categoryId.isNotEmpty) 'categoryId': _categoryId,
           if (_productId.isNotEmpty) 'productId': _productId,
@@ -126,6 +138,10 @@ class _ReportsScreenState extends State<ReportsScreen> {
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
           child: SegmentedButton<_ReportPeriod>(
+            // Full width with no check icon: the three labels stay on screen
+            // at large text sizes and in longer languages.
+            showSelectedIcon: false,
+            expandedInsets: EdgeInsets.zero,
             segments: [
               ButtonSegment(
                 value: _ReportPeriod.weekly,
@@ -144,7 +160,6 @@ class _ReportsScreenState extends State<ReportsScreen> {
             onSelectionChanged: (selection) {
               setState(() {
                 _period = selection.first;
-                if (_period == _ReportPeriod.yearly) _month = 1;
               });
               _load();
             },
@@ -157,20 +172,28 @@ class _ReportsScreenState extends State<ReportsScreen> {
               children: [
                 if (_period == _ReportPeriod.monthly) ...[
                   Expanded(
-                    flex: 2,
                     child: DropdownButtonFormField<int>(
+                      // Rebuilt when the calendar or month changes so the field
+                      // never holds a value the list no longer has.
+                      key: ValueKey('report-month-$showsEthiopianDates-$_month'),
                       initialValue: _month,
+                      isExpanded: true,
                       decoration: InputDecoration(labelText: l10n.reportsMonth),
                       items: List.generate(
-                        12,
+                        monthsInYear,
                         (i) => DropdownMenuItem(
                           value: i + 1,
-                          child: Text(_months[i]),
+                          child: Text(
+                            monthName(i + 1),
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
                       ),
                       onChanged: (value) {
                         if (value != null) {
-                          setState(() => _month = value);
+                          setState(
+                            () => _anchor = calendarMonthStart(_year, value),
+                          );
                           _load();
                         }
                       },
@@ -180,10 +203,12 @@ class _ReportsScreenState extends State<ReportsScreen> {
                 ],
                 Expanded(
                   child: DropdownButtonFormField<int>(
+                    key: ValueKey('report-year-$showsEthiopianDates-$_year'),
                     initialValue: _year,
+                    isExpanded: true,
                     decoration: InputDecoration(labelText: l10n.reportsYear),
                     items: List.generate(7, (i) {
-                      final year = DateTime.now().year - i;
+                      final year = calendarParts(DateTime.now()).year - i;
                       return DropdownMenuItem(
                         value: year,
                         child: Text('$year'),
@@ -191,7 +216,9 @@ class _ReportsScreenState extends State<ReportsScreen> {
                     }),
                     onChanged: (value) {
                       if (value != null) {
-                        setState(() => _year = value);
+                        setState(
+                          () => _anchor = calendarMonthStart(value, _month),
+                        );
                         _load();
                       }
                     },
@@ -267,13 +294,18 @@ class _ReportsScreenState extends State<ReportsScreen> {
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-          child: Wrap(
-            spacing: 8,
-            children: [
-              _groupChip('total', l10n.reportsTotals),
-              _groupChip('product', l10n.reportsByProduct),
-              _groupChip('category', l10n.reportsByCategory),
-            ],
+          // Start-aligned like the Sales filters, not centred.
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                _groupChip('total', l10n.reportsTotals),
+                _groupChip('product', l10n.reportsByProduct),
+                _groupChip('category', l10n.reportsByCategory),
+              ],
+            ),
           ),
         ),
         Expanded(
@@ -380,36 +412,61 @@ class _ReportsScreenState extends State<ReportsScreen> {
       final date = text.length == 10 ? parsed : parsed.toUtc();
       series['${date.year}-${date.month}-${date.day}'] = row;
     }
+    // An Ethiopian year has 13 months, so its bars add up the daily totals.
+    if (_period == _ReportPeriod.yearly && showsEthiopianDates) {
+      return _ethiopianYearPoints(series);
+    }
     final count = switch (_period) {
       _ReportPeriod.weekly => 7,
-      _ReportPeriod.monthly => DateTime(_year, _month + 1, 0).day,
+      _ReportPeriod.monthly => _daysBetween(_start, _endExclusive),
       _ReportPeriod.yearly => 12,
     };
     return List.generate(count, (index) {
       final date = switch (_period) {
         _ReportPeriod.weekly => _start.add(Duration(days: index)),
-        _ReportPeriod.monthly => DateTime(_year, _month, index + 1),
-        _ReportPeriod.yearly => DateTime(_year, index + 1),
+        _ReportPeriod.monthly => DateUtils.addDaysToDate(_start, index),
+        _ReportPeriod.yearly => DateTime(_start.year, index + 1),
       };
       final row = series['${date.year}-${date.month}-${date.day}'];
       final weekday = context.l10n.reportsWeekdaysShort.split(' ')[index % 7];
       final label = switch (_period) {
         _ReportPeriod.weekly => weekday,
-        _ReportPeriod.monthly => '${index + 1}',
-        _ReportPeriod.yearly => _months[index],
+        _ReportPeriod.monthly => '${calendarParts(date).day}',
+        _ReportPeriod.yearly => monthShortName(index + 1),
       };
       // Shown above the chart when this bar is tapped.
       final detail = switch (_period) {
-        _ReportPeriod.weekly =>
-          '$weekday ${date.day} ${_monthName(date.month)}',
-        _ReportPeriod.monthly => '${date.day} ${_monthName(date.month)}',
-        _ReportPeriod.yearly => '${_months[index]} $_year',
+        _ReportPeriod.weekly => '$weekday ${formatDay(date, year: false)}',
+        _ReportPeriod.monthly => formatDay(date, year: false),
+        _ReportPeriod.yearly => '${monthName(index + 1)} $_year',
       };
       return _ChartPoint(
         label,
         detail,
         asDouble(row?['revenue']),
         asDouble(row?['netProfit']),
+      );
+    });
+  }
+
+  /// One bar per Ethiopian month (13 of them), each the sum of its days.
+  List<_ChartPoint> _ethiopianYearPoints(Map<String, Map> byDay) {
+    final year = _year;
+    return List.generate(13, (index) {
+      final month = index + 1;
+      final first = EthiopianDate(year, month, 1).toGregorian();
+      var revenue = 0.0, profit = 0.0;
+      for (var d = 0; d < EthiopianDate.daysInMonth(year, month); d++) {
+        final date = DateUtils.addDaysToDate(first, d);
+        final row = byDay['${date.year}-${date.month}-${date.day}'];
+        revenue += asDouble(row?['revenue']);
+        profit += asDouble(row?['netProfit']);
+      }
+      return _ChartPoint(
+        monthShortName(month),
+        '${monthName(month)} $year',
+        revenue,
+        profit,
       );
     });
   }
@@ -561,14 +618,18 @@ class _ReportsScreenState extends State<ReportsScreen> {
                     children: [
                       Icon(metric.$3, color: green, size: 19),
                       const SizedBox(height: 9),
-                      Text(
-                        metric.$2,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: ink,
-                          fontWeight: FontWeight.w800,
-                          fontSize: 16,
+                      // Shrinks a long amount to fit rather than cutting digits.
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(
+                          metric.$2,
+                          maxLines: 1,
+                          style: const TextStyle(
+                            color: ink,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 16,
+                          ),
                         ),
                       ),
                       const SizedBox(height: 3),

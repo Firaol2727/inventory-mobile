@@ -120,7 +120,9 @@ class DashboardScreen extends StatelessWidget {
                 const SizedBox(height: 22),
                 SectionTitle(l10n.dashboardQuickActions),
                 const SizedBox(height: 12),
-                Row(
+                IntrinsicHeight(
+                  child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Expanded(
                       child: _ActionTile(
@@ -149,6 +151,7 @@ class DashboardScreen extends StatelessWidget {
                       ),
                     ),
                   ],
+                  ),
                 ),
                 const SizedBox(height: 23),
                 SectionTitle(
@@ -281,7 +284,8 @@ class _ActionTile extends StatelessWidget {
     borderRadius: BorderRadius.circular(18),
     onTap: onTap,
     child: Container(
-      height: 94,
+      // Grows with the text size instead of clipping the label.
+      constraints: const BoxConstraints(minHeight: 94),
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 13),
       decoration: BoxDecoration(
         color: Colors.white,
@@ -303,7 +307,7 @@ class _ActionTile extends StatelessWidget {
           Text(
             label,
             textAlign: TextAlign.center,
-            maxLines: 1,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
               color: ink,

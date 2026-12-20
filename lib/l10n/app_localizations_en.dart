@@ -632,6 +632,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inventoryAddProduct => 'Add product';
 
   @override
+  String get inventoryPrintLabels => 'Print labels';
+
+  @override
+  String get inventoryLabelsShareText => 'Koo product labels';
+
+  @override
   String get inventorySearchHint => 'Search name or SKU';
 
   @override
@@ -1829,6 +1835,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get salesCompleted => 'Sale completed';
 
   @override
+  String get salesScanTooltip => 'Scan barcode';
+
+  @override
+  String get salesScanTitle => 'Scan products';
+
+  @override
+  String get salesScanHint =>
+      'Point the camera at a product\'s barcode. Each scan adds one to the sale.';
+
+  @override
+  String get salesScanDone => 'Done';
+
+  @override
+  String salesScanAdded(String name, int count) {
+    return '$name added · $count in this sale';
+  }
+
+  @override
+  String salesScanNotFound(String code) {
+    return 'No product with code $code';
+  }
+
+  @override
+  String salesScanOutOfStock(String name) {
+    return '$name is out of stock';
+  }
+
+  @override
+  String salesScanMaxInSale(String name, int count) {
+    return 'Only $count of $name in stock';
+  }
+
+  @override
+  String get salesScanCameraError =>
+      'The camera could not be opened. Allow camera access for Koo in the phone\'s settings.';
+
+  @override
   String get shopsTitle => 'Your shops';
 
   @override
@@ -2148,6 +2191,96 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get subscriptionRequired => 'Required';
+
+  @override
+  String get summaryTile => 'Business summary';
+
+  @override
+  String get summaryTileSubtitle =>
+      'Sales, costs and profit for a month or year';
+
+  @override
+  String get summarySales => 'Sales';
+
+  @override
+  String summarySalesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sales',
+      one: '1 sale',
+      zero: 'No sales',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get summaryCostOfGoods => 'Cost of what you sold';
+
+  @override
+  String get summaryProfit => 'Profit';
+
+  @override
+  String get summaryStockBought => 'Stock you bought';
+
+  @override
+  String get summaryStockBoughtNote =>
+      'Money spent on new stock. It is not taken off your profit until the stock is sold.';
+
+  @override
+  String get summaryStockBoughtTooMany =>
+      'More than 500 purchases. Choose a single month for an exact total.';
+
+  @override
+  String get summaryEstimateNote =>
+      'An estimate for your own records. It is not a tax return.';
+
+  @override
+  String get summaryShare => 'Share summary';
+
+  @override
+  String summaryShareTitle(String period) {
+    return 'Koo summary, $period';
+  }
+
+  @override
+  String summaryTaxLine(String rate) {
+    return 'Tax on sales ($rate%)';
+  }
+
+  @override
+  String get summaryTaxTitle => 'Tax';
+
+  @override
+  String get summaryTaxSetup => 'Set up tax';
+
+  @override
+  String get summaryTaxChange => 'Change tax';
+
+  @override
+  String get summaryTaxSwitch => 'Show an estimate of my tax';
+
+  @override
+  String get summaryTaxRate => 'Tax rate (%)';
+
+  @override
+  String get summaryTaxHelp =>
+      'Ask your tax office for your rate. Koo works it out as a share of your sales total.';
+
+  @override
+  String get summaryTaxInvalid => 'Enter a rate above 0 and up to 100.';
+
+  @override
+  String summaryTaxLineProfit(String rate) {
+    return 'Tax on profit ($rate%)';
+  }
+
+  @override
+  String get summaryTaxBaseQuestion => 'My tax is a percentage of';
+
+  @override
+  String get summaryTaxHelpProfit =>
+      'Ask your tax office for your rate. Koo works it out as a share of your profit, and a loss counts as zero. Profit tax is usually worked out for the whole year, so check the Year view.';
 
   @override
   String get welcomeSkip => 'Skip';

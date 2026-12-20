@@ -142,7 +142,7 @@ class _InventoryAppState extends State<InventoryApp>
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: const Color(0xfff3f5f4),
-      hintStyle: const TextStyle(color: Color(0xff929b9a)),
+      hintStyle: const TextStyle(color: Color(0xff67726f)),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
         borderSide: BorderSide.none,

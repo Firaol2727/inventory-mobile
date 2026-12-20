@@ -125,7 +125,12 @@ AppState _state(String role) {
     ];
 }
 
-Future<void> _show(WidgetTester tester, String code, Widget page) async {
+Future<void> _show(
+  WidgetTester tester,
+  String code,
+  Widget page, {
+  double textScale = 1,
+}) async {
   await tester.pumpWidget(
     MaterialApp(
       locale: Locale(code),
@@ -133,7 +138,12 @@ Future<void> _show(WidgetTester tester, String code, Widget page) async {
       supportedLocales: KooLocalizations.supportedLocales,
       builder: (context, child) {
         KooLocalizations.track(context);
-        return child!;
+        return MediaQuery(
+          data: MediaQuery.of(
+            context,
+          ).copyWith(textScaler: TextScaler.linear(textScale)),
+          child: child!,
+        );
       },
       home: page,
     ),
@@ -147,6 +157,38 @@ void _noOverflow(WidgetTester tester, String where) {
 }
 
 void main() {
+  // People raise the system text size for readability; every tab must still
+  // fit (no clipped labels or overflow) at 1.5x and 2x.
+  group('large text', () {
+    setUp(() {
+      final view =
+          TestWidgetsFlutterBinding.instance.platformDispatcher.views.first;
+      view.physicalSize = const Size(360, 780);
+      view.devicePixelRatio = 1;
+    });
+    tearDown(() {
+      final view =
+          TestWidgetsFlutterBinding.instance.platformDispatcher.views.first;
+      view.resetPhysicalSize();
+      view.resetDevicePixelRatio();
+    });
+
+    for (final scale in [1.5, 2.0]) {
+      for (final role in ['OWNER', 'SALES']) {
+        testWidgets('$role tabs at ${scale}x text', (tester) async {
+          final state = _state(role);
+          await _show(tester, 'en', HomeShell(state: state), textScale: scale);
+          final tabs = role == 'OWNER' ? 5 : 4;
+          for (var i = 0; i < tabs; i++) {
+            state.setTab(i);
+            await tester.pumpAndSettle();
+            _noOverflow(tester, '$role tab $i at ${scale}x');
+          }
+        });
+      }
+    }
+  });
+
   for (final code in ['en', 'am', 'om']) {
     group('[$code]', () {
       setUp(() {

@@ -644,6 +644,12 @@ class AppLocalizationsOm extends AppLocalizations {
   String get inventoryAddProduct => 'Meeshaa dabali';
 
   @override
+  String get inventoryPrintLabels => 'Mallattoo meeshaa maxxansi';
+
+  @override
+  String get inventoryLabelsShareText => 'Mallattoo meeshaa Koo';
+
+  @override
   String get inventorySearchHint => 'Maqaa ykn koodii meeshaatiin barbaadaa';
 
   @override
@@ -1854,6 +1860,43 @@ class AppLocalizationsOm extends AppLocalizations {
   String get salesCompleted => 'Gurgurtaan xumurameera';
 
   @override
+  String get salesScanTooltip => 'Baarkoodii iskaan godhi';
+
+  @override
+  String get salesScanTitle => 'Meeshaalee iskaan godhi';
+
+  @override
+  String get salesScanHint =>
+      'Kaameraa baarkoodii meeshaa irratti qabi. Iskaanii hundi gurgurtaatti tokko dabala.';
+
+  @override
+  String get salesScanDone => 'Xumureera';
+
+  @override
+  String salesScanAdded(String name, int count) {
+    return '$name dabalameera · gurgurtaa kana keessatti $count';
+  }
+
+  @override
+  String salesScanNotFound(String code) {
+    return 'Meeshaan koodii $code qabu hin argamne';
+  }
+
+  @override
+  String salesScanOutOfStock(String name) {
+    return '$name dhumeera';
+  }
+
+  @override
+  String salesScanMaxInSale(String name, int count) {
+    return '$name irraa $count qofa jira';
+  }
+
+  @override
+  String get salesScanCameraError =>
+      'Kaameraan banamuu hin dandeenye. Qindaa\'ina bilbilaa keessatti Koo\'f eeyyama kaameraa kenni.';
+
+  @override
   String get shopsTitle => 'Suuqiiwwan keessan';
 
   @override
@@ -2175,6 +2218,97 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get subscriptionRequired => 'Barbaachisaa dha';
+
+  @override
+  String get summaryTile => 'Cuunfaa daldalaa';
+
+  @override
+  String get summaryTileSubtitle =>
+      'Gurgurtaa, baasii fi bu\'aa ji\'aa ykn waggaa';
+
+  @override
+  String get summarySales => 'Gurgurtaa';
+
+  @override
+  String summarySalesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Gurgurtaa $count',
+      one: 'Gurgurtaa 1',
+      zero: 'Gurgurtaan hin jiru',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get summaryCostOfGoods => 'Gatii bittaa meeshaa gurgurtan';
+
+  @override
+  String get summaryProfit => 'Bu\'aa';
+
+  @override
+  String get summaryStockBought => 'Kuufama bitattan';
+
+  @override
+  String get summaryStockBoughtNote =>
+      'Maallaqa kuufama haaraaf baasame. Hanga kuufamni gurguramutti bu\'aa irraa hin hir\'atu.';
+
+  @override
+  String get summaryStockBoughtTooMany =>
+      'Bittaan 500 ol. Ida\'ama sirrii argachuuf ji\'a tokko filadhu.';
+
+  @override
+  String get summaryEstimateNote =>
+      'Madaallii galmee mataa keessaniif. Gabaasa taaksii miti.';
+
+  @override
+  String get summaryShare => 'Cuunfaa qoodi';
+
+  @override
+  String summaryShareTitle(String period) {
+    return 'Cuunfaa Koo, $period';
+  }
+
+  @override
+  String summaryTaxLine(String rate) {
+    return 'Taaksii gurgurtaa irratti ($rate%)';
+  }
+
+  @override
+  String get summaryTaxTitle => 'Taaksii';
+
+  @override
+  String get summaryTaxSetup => 'Taaksii qopheessi';
+
+  @override
+  String get summaryTaxChange => 'Taaksii jijjiiri';
+
+  @override
+  String get summaryTaxSwitch => 'Madaallii taaksii koo agarsiisi';
+
+  @override
+  String get summaryTaxRate => 'Safartuu taaksii (%)';
+
+  @override
+  String get summaryTaxHelp =>
+      'Safartuu ofiisii taaksii keessanii gaafadhaa. Koo ida\'ama gurgurtaa keessan irraa dhibbeentaan herregaa.';
+
+  @override
+  String get summaryTaxInvalid => 'Safartuu 0 ol hanga 100 galchaa.';
+
+  @override
+  String summaryTaxLineProfit(String rate) {
+    return 'Taaksii bu\'aa irratti ($rate%)';
+  }
+
+  @override
+  String get summaryTaxBaseQuestion =>
+      'Taaksiin koo dhibbeentaan kan herregamu irraa';
+
+  @override
+  String get summaryTaxHelpProfit =>
+      'Safartuu ofiisii taaksii keessanii gaafadhaa. Koo bu\'aa keessan irraa dhibbeentaan herregaa; hanqinni akka zeeroo ilaalama. Taaksiin bu\'aa yeroo baay\'ee waggaa guutuuf herregama, kanaaf kan waggaa ilaalaa.';
 
   @override
   String get welcomeSkip => 'Irra darbi';
