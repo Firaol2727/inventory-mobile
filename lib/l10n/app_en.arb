@@ -498,6 +498,28 @@
     }
   },
   "inventoryCategoryEmptyMessage": "No products in this category yet.",
+  "inventoryPrintDialogTitle": "Print barcode labels",
+  "inventoryPrintDialogMessage": "{count, plural, =1{Preparing 1 label. Do you want to include the selling price?} other{Preparing {count} labels. Do you want to include the selling price?}}",
+  "@inventoryPrintDialogMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inventoryIncludePrice": "Include selling price",
+  "inventoryIncludePriceHint": "Turn off to print name and barcode only",
+  "inventoryPrintAction": "Print labels",
+  "inventoryPrintOneLabel": "Print barcode",
+  "inventoryAddToRequested": "Add \"{query}\" to requested list",
+  "@inventoryAddToRequested": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryRequestedTooltip": "Customer requests",
   "legalTitle": "Terms and privacy",
   "@legalTitle": {
     "description": "Title of the screen with the Terms of Use and the Privacy Policy, and of its tile on the More screen."
@@ -713,6 +735,19 @@
   "moreSaveCategory": "Save category",
   "moreCategoryUpdated": "Category updated",
   "moreCategoryAdded": "Category added",
+  "moreCustomerRequests": "Customer requests",
+  "moreCustomerRequestsSubtitle": "{count, plural, =0{Record items customers ask for} =1{1 item waiting to be stocked} other{{count} items waiting to be stocked}}",
+  "@moreCustomerRequestsSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moreTransferProducts": "Transfer products",
+  "moreTransferProductsSubtitle": "Move stock from this shop to another shop",
+  "morePurchaseRequestsTitle": "Customer requests to check",
+  "morePurchaseRequestsHint": "Select any requested items included in this purchase",
   "notificationView": "View",
   "@notificationView": {
     "description": "Button on the banner shown when a sale notification arrives while Koo is open; opens Sales."
@@ -982,6 +1017,59 @@
   "reportsUnits": "Units",
   "reportsRevenue": "Revenue",
   "reportsCost": "Cost",
+  "requestsTitle": "Customer requests",
+  "requestsSubtitle": "Items customers asked for that were not in stock",
+  "requestsFilterPending": "Pending",
+  "requestsFilterPurchased": "Purchased",
+  "requestsFilterAll": "All",
+  "requestsEmptyTitle": "No requested items",
+  "requestsEmptyMessage": "When a customer asks for something not found, add it here so the owner can buy it.",
+  "requestsAddButton": "Add request",
+  "requestsDialogTitle": "Record requested item",
+  "requestsEditDialogTitle": "Edit requested item",
+  "requestsNameLabel": "Item name",
+  "requestsNameHint": "e.g. AA Batteries, 1L Olive Oil",
+  "requestsNotesLabel": "Notes (optional)",
+  "requestsNotesHint": "Brand, size, or customer details",
+  "requestsSaved": "Request saved",
+  "requestsUpdated": "Request updated",
+  "requestsDeleted": "Request removed",
+  "requestsAskedCount": "{count, plural, =1{Asked 1 time} other{Asked {count} times}}",
+  "@requestsAskedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "requestsAskedBy": "By {person} · {date}",
+  "@requestsAskedBy": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "requestsAskAgain": "+1 Asked",
+  "requestsAskAgainDone": "Request count updated",
+  "requestsAddProduct": "Add as product",
+  "requestsMarkPurchased": "Mark purchased",
+  "requestsDismiss": "Dismiss",
+  "requestsReopen": "Reopen",
+  "requestsStatusPending": "Pending",
+  "requestsStatusPurchased": "Purchased",
+  "requestsStatusDismissed": "Dismissed",
+  "requestsLinkedProduct": "Added as {name}",
+  "@requestsLinkedProduct": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "salesTodaySummary": "{count} today · {total}",
   "@salesTodaySummary": {
     "description": "Under the Sales title: number of completed sales today and their total money.",
@@ -1120,6 +1208,15 @@
     }
   },
   "salesScanCameraError": "The camera could not be opened. Allow camera access for Koo in the phone's settings.",
+  "salesNotFoundRecordRequest": "Item not found? Add to customer requests",
+  "salesRequestAdded": "\"{name}\" added to customer requests",
+  "@salesRequestAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "shopsTitle": "Your shops",
   "shopsAdd": "Add shop",
   "shopsOwnerSummary": "You own {owned} of {max} shops. Each shop has its own stock, staff and subscription.",
@@ -1430,6 +1527,63 @@
   },
   "summaryTaxBaseQuestion": "My tax is a percentage of",
   "summaryTaxHelpProfit": "Ask your tax office for your rate. Koo works it out as a share of your profit, and a loss counts as zero. Profit tax is usually worked out for the whole year, so check the Year view.",
+  "transfersTitle": "Stock transfers",
+  "transfersNew": "New transfer",
+  "transfersNeedTwoShops": "Create or join another shop in Your shops before transferring products.",
+  "transfersEmptyTitle": "No transfers yet",
+  "transfersEmptyMessage": "Move stock between your shops to balance inventory.",
+  "transfersSentTo": "Sent to {shop}",
+  "@transfersSentTo": {
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "transfersReceivedFrom": "Received from {shop}",
+  "@transfersReceivedFrom": {
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "transfersBy": "By {person} · {date}",
+  "@transfersBy": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "transfersFromShop": "From this shop",
+  "transfersToShop": "Destination shop",
+  "transfersSelectShop": "Choose destination shop",
+  "transfersNotesLabel": "Transfer note (optional)",
+  "transfersNotesHint": "Reason or delivery note",
+  "transfersSelectProducts": "Products to transfer",
+  "transfersSearchHint": "Search products in stock",
+  "transfersNoStock": "No products with stock available to transfer.",
+  "transfersAvailable": "{count} available",
+  "@transfersAvailable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "transfersSubmit": "{count, plural, =1{Transfer 1 unit} other{Transfer {count} units}}",
+  "@transfersSubmit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "transfersDone": "Products transferred",
   "welcomeSkip": "Skip",
   "welcomeStart": "Get started",
   "welcomePageOf": "Page {current} of {total}",

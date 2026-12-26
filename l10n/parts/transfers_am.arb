@@ -1,0 +1,21 @@
+{
+  "transfersTitle": "የክምችት ዝውውሮች",
+  "transfersNew": "አዲስ ዝውውር",
+  "transfersNeedTwoShops": "እቃ ከማዘዋወርዎ በፊት በ«ሱቆችዎ» ውስጥ ሌላ ሱቅ ይፍጠሩ።",
+  "transfersEmptyTitle": "እስካሁን ምንም ዝውውር የለም",
+  "transfersEmptyMessage": "ክምችቱን ለማመጣጠን በሱቆችዎ መካከል እቃዎችን ያዘዋውሩ።",
+  "transfersSentTo": "ወደ {shop} ተልኳል",
+  "transfersReceivedFrom": "ከ {shop} መጥቷል",
+  "transfersBy": "በ{person} · {date}",
+  "transfersFromShop": "ከዚህ ሱቅ",
+  "transfersToShop": "የሚሄድበት ሱቅ",
+  "transfersSelectShop": "የሚሄድበትን ሱቅ ይምረጡ",
+  "transfersNotesLabel": "የዝውውር ማስታወሻ (አማራጭ)",
+  "transfersNotesHint": "ምክንያት ወይም የማስረከቢያ ማስታወሻ",
+  "transfersSelectProducts": "የሚዘዋወሩ እቃዎች",
+  "transfersSearchHint": "በክምችት ያሉ እቃዎችን ይፈልጉ",
+  "transfersNoStock": "ለማዘዋወር በክምችት ያለ እቃ የለም።",
+  "transfersAvailable": "{count} አለ",
+  "transfersSubmit": "{count, plural, =1{1 እቃ አዘዋውር} other{{count} እቃዎችን አዘዋውር}}",
+  "transfersDone": "እቃዎቹ ተዘዋውረዋል"
+}

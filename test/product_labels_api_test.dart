@@ -41,5 +41,11 @@ void main() {
       'ids': ['p-1', 'p-2'],
     });
     expect(bytes, [0x25, 0x50, 0x44, 0x46]);
+
+    await state.downloadProductLabels(['p-1'], includePrice: false);
+    expect(sent, {
+      'ids': ['p-1'],
+      'includePrice': false,
+    });
   });
 }

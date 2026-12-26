@@ -84,5 +84,11 @@
   "moreSaveChanges": "Jijjiirama olkaa'i",
   "moreSaveCategory": "Gosa olkaa'i",
   "moreCategoryUpdated": "Gosni haaromfameera",
-  "moreCategoryAdded": "Gosni dabalameera"
+  "moreCategoryAdded": "Gosni dabalameera",
+  "moreCustomerRequests": "Gaaffii maamiltootaa",
+  "moreCustomerRequestsSubtitle": "{count, plural, =0{Meeshaalee maamiltoonni gaafatan galmeessaa} =1{Meeshaan 1 bitamuu eegaa jira} other{Meeshaaleen {count} bitamuu eegaa jiru}}",
+  "moreTransferProducts": "Meeshaa gara suuqii biraatti dabarsi",
+  "moreTransferProductsSubtitle": "Kuusaa suuqii kana irraa gara suuqii biraatti geessaa",
+  "morePurchaseRequestsTitle": "Gaaffii maamiltootaa ilaalamu",
+  "morePurchaseRequestsHint": "Meeshaalee gaafataman bittaa kana keessatti hammataman filadhaa"
 }

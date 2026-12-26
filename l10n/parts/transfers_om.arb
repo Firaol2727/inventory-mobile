@@ -1,0 +1,21 @@
+{
+  "transfersTitle": "Dabarsa kuusaa",
+  "transfersNew": "Dabarsa haaraa",
+  "transfersNeedTwoShops": "Meeshaa dabarsuu dura Suuqiiwwan keessan keessatti suuqii biraa uumaa.",
+  "transfersEmptyTitle": "Ammaaf dabarsi hin jiru",
+  "transfersEmptyMessage": "Kuusaa wal madaalchisuuf suuqiiwwan keessan gidduutti meeshaa dabarsaa.",
+  "transfersSentTo": "Gara {shop}tti ergame",
+  "transfersReceivedFrom": "{shop} irraa dhufe",
+  "transfersBy": "{person} · {date}",
+  "transfersFromShop": "Suuqii kana irraa",
+  "transfersToShop": "Suuqii itti ergamu",
+  "transfersSelectShop": "Suuqii itti ergamu filadhaa",
+  "transfersNotesLabel": "Yaadannoo dabarsaa (dirqama miti)",
+  "transfersNotesHint": "Sababa ykn yaadannoo geessuu",
+  "transfersSelectProducts": "Meeshaalee dabarsaman",
+  "transfersSearchHint": "Meeshaalee kuusaa keessa jiran barbaadaa",
+  "transfersNoStock": "Meeshaan dabarsamu kuusaa keessa hin jiru.",
+  "transfersAvailable": "{count} jira",
+  "transfersSubmit": "{count, plural, =1{Meeshaa 1 dabarsi} other{Meeshaalee {count} dabarsi}}",
+  "transfersDone": "Meeshaaleen dabarsamaniiru"
+}

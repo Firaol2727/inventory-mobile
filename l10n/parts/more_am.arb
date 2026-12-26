@@ -84,5 +84,11 @@
   "moreSaveChanges": "ለውጦቹን አስቀምጥ",
   "moreSaveCategory": "ምድቡን አስቀምጥ",
   "moreCategoryUpdated": "ምድቡ ተስተካክሏል",
-  "moreCategoryAdded": "ምድቡ ተጨምሯል"
+  "moreCategoryAdded": "ምድቡ ተጨምሯል",
+  "moreCustomerRequests": "የደንበኛ ጥያቄዎች",
+  "moreCustomerRequestsSubtitle": "{count, plural, =0{ደንበኞች የጠየቁትን እቃ መዝግቡ} =1{1 እቃ እንዲገዛ ይጠብቃል} other{{count} እቃዎች እንዲገዙ ይጠብቃሉ}}",
+  "moreTransferProducts": "እቃ ወደ ሌላ ሱቅ አዘዋውር",
+  "moreTransferProductsSubtitle": "ክምችት ከዚህ ሱቅ ወደ ሌላ ሱቅ ይውሰዱ",
+  "morePurchaseRequestsTitle": "የደንበኞች የተጠየቁ እቃዎች",
+  "morePurchaseRequestsHint": "በዚህ ግዢ ውስጥ የተካተቱ የተጠየቁ እቃዎችን ይምረጡ"
 }

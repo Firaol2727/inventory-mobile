@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../core/app_state.dart';
 import '../l10n/l10n.dart';
 import '../widgets/common.dart';
+import 'transfers_screen.dart';
 
 /// Lists every shop the signed-in user belongs to, lets them switch between
 /// them, and lets them add a new shop (up to the owner limit).
@@ -13,7 +14,20 @@ class ShopsScreen extends StatelessWidget {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: state,
     builder: (context, _) => Scaffold(
-      appBar: AppBar(title: Text(context.l10n.shopsTitle)),
+      appBar: AppBar(
+        title: Text(context.l10n.shopsTitle),
+        actions: [
+          if (state.isOwner && state.transferTargetShops.isNotEmpty)
+            IconButton(
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => TransfersScreen(state: state)),
+              ),
+              icon: const Icon(Icons.swap_horiz_rounded),
+              tooltip: context.l10n.moreTransferProducts,
+            ),
+        ],
+      ),
       floatingActionButton: state.canCreateShops
           ? FloatingActionButton.extended(
               onPressed: () => _add(context),

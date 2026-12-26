@@ -6,6 +6,7 @@ import '../core/scan_lookup.dart';
 import '../l10n/l10n.dart';
 import '../widgets/common.dart';
 import 'barcode_scanner_screen.dart';
+import 'requested_items_screen.dart';
 
 /// Label shown for a payment method code sent by the server.
 String _paymentLabel(AppLocalizations l10n, String code) => switch (code) {
@@ -773,6 +774,19 @@ class _CheckoutFormSheetState extends State<_CheckoutFormSheet> {
                       ? l10n.salesSearchPrompt
                       : l10n.salesNoMatch(query),
                   style: const TextStyle(color: muted),
+                ),
+              ),
+            if (query.isNotEmpty && matchingProducts.isEmpty)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: OutlinedButton.icon(
+                  onPressed: () => showRequestedItemDialog(
+                    context,
+                    widget.state,
+                    initialName: _productSearch.text.trim(),
+                  ),
+                  icon: const Icon(Icons.playlist_add_rounded, size: 18),
+                  label: Text(l10n.salesNotFoundRecordRequest),
                 ),
               ),
             ...visibleProducts.map((raw) {

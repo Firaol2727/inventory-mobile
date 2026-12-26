@@ -44,5 +44,7 @@
   "salesScanNotFound": "{code} ኮድ ያለው እቃ አልተገኘም",
   "salesScanOutOfStock": "{name} አልቋል",
   "salesScanMaxInSale": "ከ{name} {count} ብቻ ነው ያለው",
-  "salesScanCameraError": "ካሜራውን መክፈት አልተቻለም። በስልኩ ቅንብር ውስጥ ለKoo የካሜራ ፈቃድ ይስጡ።"
+  "salesScanCameraError": "ካሜራውን መክፈት አልተቻለም። በስልኩ ቅንብር ውስጥ ለKoo የካሜራ ፈቃድ ይስጡ።",
+  "salesNotFoundRecordRequest": "እቃው አልተገኘም? ወደ ደንበኛ ጥያቄዎች ጨምር",
+  "salesRequestAdded": "«{name}» ወደ ደንበኛ ጥያቄዎች ተጨምሯል"
 }

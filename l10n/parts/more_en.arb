@@ -109,5 +109,14 @@
   "moreSaveChanges": "Save changes",
   "moreSaveCategory": "Save category",
   "moreCategoryUpdated": "Category updated",
-  "moreCategoryAdded": "Category added"
+  "moreCategoryAdded": "Category added",
+  "moreCustomerRequests": "Customer requests",
+  "moreCustomerRequestsSubtitle": "{count, plural, =0{Record items customers ask for} =1{1 item waiting to be stocked} other{{count} items waiting to be stocked}}",
+  "@moreCustomerRequestsSubtitle": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "moreTransferProducts": "Transfer products",
+  "moreTransferProductsSubtitle": "Move stock from this shop to another shop",
+  "morePurchaseRequestsTitle": "Customer requests to check",
+  "morePurchaseRequestsHint": "Select any requested items included in this purchase"
 }

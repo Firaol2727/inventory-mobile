@@ -99,5 +99,15 @@
   "@inventoryAllCategories": { "description": "Category filter chip on the Stock tab that shows every product." },
   "inventoryProductCount": "{count, plural, =1{1 product} other{{count} products}}",
   "@inventoryProductCount": { "placeholders": { "count": { "type": "int" } } },
-  "inventoryCategoryEmptyMessage": "No products in this category yet."
+  "inventoryCategoryEmptyMessage": "No products in this category yet.",
+  "inventoryPrintDialogTitle": "Print barcode labels",
+  "inventoryPrintDialogMessage": "{count, plural, =1{Preparing 1 label. Do you want to include the selling price?} other{Preparing {count} labels. Do you want to include the selling price?}}",
+  "@inventoryPrintDialogMessage": { "placeholders": { "count": { "type": "int" } } },
+  "inventoryIncludePrice": "Include selling price",
+  "inventoryIncludePriceHint": "Turn off to print name and barcode only",
+  "inventoryPrintAction": "Print labels",
+  "inventoryPrintOneLabel": "Print barcode",
+  "inventoryAddToRequested": "Add \"{query}\" to requested list",
+  "@inventoryAddToRequested": { "placeholders": { "query": { "type": "String" } } },
+  "inventoryRequestedTooltip": "Customer requests"
 }

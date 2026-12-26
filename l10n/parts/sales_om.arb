@@ -44,5 +44,7 @@
   "salesScanNotFound": "Meeshaan koodii {code} qabu hin argamne",
   "salesScanOutOfStock": "{name} dhumeera",
   "salesScanMaxInSale": "{name} irraa {count} qofa jira",
-  "salesScanCameraError": "Kaameraan banamuu hin dandeenye. Qindaa'ina bilbilaa keessatti Koo'f eeyyama kaameraa kenni."
+  "salesScanCameraError": "Kaameraan banamuu hin dandeenye. Qindaa'ina bilbilaa keessatti Koo'f eeyyama kaameraa kenni.",
+  "salesNotFoundRecordRequest": "Meeshaan hin argamnee? Gara gaaffii maamiltootaatti dabali",
+  "salesRequestAdded": "\"{name}\" gara gaaffii maamiltootaatti dabalameera"
 }

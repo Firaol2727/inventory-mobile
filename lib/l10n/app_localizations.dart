@@ -1588,6 +1588,54 @@ abstract class AppLocalizations {
   /// **'No products in this category yet.'**
   String get inventoryCategoryEmptyMessage;
 
+  /// No description provided for @inventoryPrintDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Print barcode labels'**
+  String get inventoryPrintDialogTitle;
+
+  /// No description provided for @inventoryPrintDialogMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Preparing 1 label. Do you want to include the selling price?} other{Preparing {count} labels. Do you want to include the selling price?}}'**
+  String inventoryPrintDialogMessage(int count);
+
+  /// No description provided for @inventoryIncludePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Include selling price'**
+  String get inventoryIncludePrice;
+
+  /// No description provided for @inventoryIncludePriceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off to print name and barcode only'**
+  String get inventoryIncludePriceHint;
+
+  /// No description provided for @inventoryPrintAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Print labels'**
+  String get inventoryPrintAction;
+
+  /// No description provided for @inventoryPrintOneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Print barcode'**
+  String get inventoryPrintOneLabel;
+
+  /// No description provided for @inventoryAddToRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Add \"{query}\" to requested list'**
+  String inventoryAddToRequested(String query);
+
+  /// No description provided for @inventoryRequestedTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer requests'**
+  String get inventoryRequestedTooltip;
+
   /// Title of the screen with the Terms of Use and the Privacy Policy, and of its tile on the More screen.
   ///
   /// In en, this message translates to:
@@ -2296,6 +2344,42 @@ abstract class AppLocalizations {
   /// **'Category added'**
   String get moreCategoryAdded;
 
+  /// No description provided for @moreCustomerRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer requests'**
+  String get moreCustomerRequests;
+
+  /// No description provided for @moreCustomerRequestsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Record items customers ask for} =1{1 item waiting to be stocked} other{{count} items waiting to be stocked}}'**
+  String moreCustomerRequestsSubtitle(int count);
+
+  /// No description provided for @moreTransferProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer products'**
+  String get moreTransferProducts;
+
+  /// No description provided for @moreTransferProductsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Move stock from this shop to another shop'**
+  String get moreTransferProductsSubtitle;
+
+  /// No description provided for @morePurchaseRequestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer requests to check'**
+  String get morePurchaseRequestsTitle;
+
+  /// No description provided for @morePurchaseRequestsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select any requested items included in this purchase'**
+  String get morePurchaseRequestsHint;
+
   /// Button on the banner shown when a sale notification arrives while Koo is open; opens Sales.
   ///
   /// In en, this message translates to:
@@ -2950,6 +3034,180 @@ abstract class AppLocalizations {
   /// **'Cost'**
   String get reportsCost;
 
+  /// No description provided for @requestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer requests'**
+  String get requestsTitle;
+
+  /// No description provided for @requestsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Items customers asked for that were not in stock'**
+  String get requestsSubtitle;
+
+  /// No description provided for @requestsFilterPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get requestsFilterPending;
+
+  /// No description provided for @requestsFilterPurchased.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchased'**
+  String get requestsFilterPurchased;
+
+  /// No description provided for @requestsFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get requestsFilterAll;
+
+  /// No description provided for @requestsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No requested items'**
+  String get requestsEmptyTitle;
+
+  /// No description provided for @requestsEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'When a customer asks for something not found, add it here so the owner can buy it.'**
+  String get requestsEmptyMessage;
+
+  /// No description provided for @requestsAddButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add request'**
+  String get requestsAddButton;
+
+  /// No description provided for @requestsDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record requested item'**
+  String get requestsDialogTitle;
+
+  /// No description provided for @requestsEditDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit requested item'**
+  String get requestsEditDialogTitle;
+
+  /// No description provided for @requestsNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Item name'**
+  String get requestsNameLabel;
+
+  /// No description provided for @requestsNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. AA Batteries, 1L Olive Oil'**
+  String get requestsNameHint;
+
+  /// No description provided for @requestsNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get requestsNotesLabel;
+
+  /// No description provided for @requestsNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand, size, or customer details'**
+  String get requestsNotesHint;
+
+  /// No description provided for @requestsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Request saved'**
+  String get requestsSaved;
+
+  /// No description provided for @requestsUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Request updated'**
+  String get requestsUpdated;
+
+  /// No description provided for @requestsDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Request removed'**
+  String get requestsDeleted;
+
+  /// No description provided for @requestsAskedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Asked 1 time} other{Asked {count} times}}'**
+  String requestsAskedCount(int count);
+
+  /// No description provided for @requestsAskedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'By {person} · {date}'**
+  String requestsAskedBy(String person, String date);
+
+  /// No description provided for @requestsAskAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'+1 Asked'**
+  String get requestsAskAgain;
+
+  /// No description provided for @requestsAskAgainDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Request count updated'**
+  String get requestsAskAgainDone;
+
+  /// No description provided for @requestsAddProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Add as product'**
+  String get requestsAddProduct;
+
+  /// No description provided for @requestsMarkPurchased.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark purchased'**
+  String get requestsMarkPurchased;
+
+  /// No description provided for @requestsDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get requestsDismiss;
+
+  /// No description provided for @requestsReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen'**
+  String get requestsReopen;
+
+  /// No description provided for @requestsStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get requestsStatusPending;
+
+  /// No description provided for @requestsStatusPurchased.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchased'**
+  String get requestsStatusPurchased;
+
+  /// No description provided for @requestsStatusDismissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismissed'**
+  String get requestsStatusDismissed;
+
+  /// No description provided for @requestsLinkedProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Added as {name}'**
+  String requestsLinkedProduct(String name);
+
   /// Under the Sales title: number of completed sales today and their total money.
   ///
   /// In en, this message translates to:
@@ -3225,6 +3483,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The camera could not be opened. Allow camera access for Koo in the phone\'s settings.'**
   String get salesScanCameraError;
+
+  /// No description provided for @salesNotFoundRecordRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Item not found? Add to customer requests'**
+  String get salesNotFoundRecordRequest;
+
+  /// No description provided for @salesRequestAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" added to customer requests'**
+  String salesRequestAdded(String name);
 
   /// No description provided for @shopsTitle.
   ///
@@ -3879,6 +4149,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ask your tax office for your rate. Koo works it out as a share of your profit, and a loss counts as zero. Profit tax is usually worked out for the whole year, so check the Year view.'**
   String get summaryTaxHelpProfit;
+
+  /// No description provided for @transfersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock transfers'**
+  String get transfersTitle;
+
+  /// No description provided for @transfersNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New transfer'**
+  String get transfersNew;
+
+  /// No description provided for @transfersNeedTwoShops.
+  ///
+  /// In en, this message translates to:
+  /// **'Create or join another shop in Your shops before transferring products.'**
+  String get transfersNeedTwoShops;
+
+  /// No description provided for @transfersEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No transfers yet'**
+  String get transfersEmptyTitle;
+
+  /// No description provided for @transfersEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Move stock between your shops to balance inventory.'**
+  String get transfersEmptyMessage;
+
+  /// No description provided for @transfersSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to {shop}'**
+  String transfersSentTo(String shop);
+
+  /// No description provided for @transfersReceivedFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Received from {shop}'**
+  String transfersReceivedFrom(String shop);
+
+  /// No description provided for @transfersBy.
+  ///
+  /// In en, this message translates to:
+  /// **'By {person} · {date}'**
+  String transfersBy(String person, String date);
+
+  /// No description provided for @transfersFromShop.
+  ///
+  /// In en, this message translates to:
+  /// **'From this shop'**
+  String get transfersFromShop;
+
+  /// No description provided for @transfersToShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination shop'**
+  String get transfersToShop;
+
+  /// No description provided for @transfersSelectShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose destination shop'**
+  String get transfersSelectShop;
+
+  /// No description provided for @transfersNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer note (optional)'**
+  String get transfersNotesLabel;
+
+  /// No description provided for @transfersNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason or delivery note'**
+  String get transfersNotesHint;
+
+  /// No description provided for @transfersSelectProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Products to transfer'**
+  String get transfersSelectProducts;
+
+  /// No description provided for @transfersSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search products in stock'**
+  String get transfersSearchHint;
+
+  /// No description provided for @transfersNoStock.
+  ///
+  /// In en, this message translates to:
+  /// **'No products with stock available to transfer.'**
+  String get transfersNoStock;
+
+  /// No description provided for @transfersAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} available'**
+  String transfersAvailable(int count);
+
+  /// No description provided for @transfersSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Transfer 1 unit} other{Transfer {count} units}}'**
+  String transfersSubmit(int count);
+
+  /// No description provided for @transfersDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Products transferred'**
+  String get transfersDone;
 
   /// No description provided for @welcomeSkip.
   ///

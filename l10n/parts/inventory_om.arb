@@ -66,5 +66,13 @@
   "inventoryStockUpdated": "Kuusaan haaromeera",
   "inventoryAllCategories": "Hunda",
   "inventoryProductCount": "{count, plural, =1{Meeshaa 1} other{Meeshaalee {count}}}",
-  "inventoryCategoryEmptyMessage": "Gosa kana keessa ammaaf meeshaan hin jiru."
+  "inventoryCategoryEmptyMessage": "Gosa kana keessa ammaaf meeshaan hin jiru.",
+  "inventoryPrintDialogTitle": "Mallattoo baarkoodii maxxansi",
+  "inventoryPrintDialogMessage": "{count, plural, =1{Mallattoon 1 qophaa'aa jira. Gatiin gurgurtaa irratti haa maxxanfamuu?} other{Mallattoon {count} qophaa'aa jira. Gatiin gurgurtaa irratti haa maxxanfamuu?}}",
+  "inventoryIncludePrice": "Gatii gurgurtaa dabali",
+  "inventoryIncludePriceHint": "Maqaa fi baarkoodii qofa maxxansuuf cufi",
+  "inventoryPrintAction": "Mallattoo maxxansi",
+  "inventoryPrintOneLabel": "Baarkoodii maxxansi",
+  "inventoryAddToRequested": "\"{query}\" gara tarree gaaffii maamiltootaatti dabali",
+  "inventoryRequestedTooltip": "Gaaffii maamiltootaa"
 }

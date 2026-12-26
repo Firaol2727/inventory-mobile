@@ -75,6 +75,7 @@ class AppState extends ChangeNotifier {
   List<dynamic> categories = [];
   List<dynamic> purchases = [];
   List<dynamic> expenses = [];
+  List<dynamic> requestedItems = [];
 
   /// The server's view of products and sales (offline sales not included).
   List<dynamic> _serverProducts = [];
@@ -133,6 +134,14 @@ class AppState extends ChangeNotifier {
 
   /// Only shop owners may open more shops; sales staff never can.
   bool get canCreateShops => isOwner && ownedShopCount > 0;
+  int get pendingRequestCount => requestedItems
+      .where((raw) => raw is Map && raw['status'] == 'PENDING')
+      .length;
+  List<Map<String, dynamic>> get transferTargetShops => [
+    for (final raw in shops)
+      if (raw is Map && raw['current'] != true && raw['role'] == 'OWNER')
+        Map<String, dynamic>.from(raw),
+  ];
   Map? get currentShop {
     for (final shop in shops) {
       if (shop is Map && shop['current'] == true) return shop;
@@ -314,9 +323,66 @@ class AppState extends ChangeNotifier {
     );
   }
 
-  /// PDF of barcode labels (SKU barcode, name and selling price) for these products.
-  Future<List<int>> downloadProductLabels(List<String> productIds) =>
-      api.postForDownload('/products/labels', {'ids': productIds});
+  /// PDF of barcode labels (SKU barcode, name and optional selling price) for these products.
+  Future<List<int>> downloadProductLabels(
+    List<String> productIds, {
+    bool includePrice = true,
+  }) => api.postForDownload('/products/labels', {
+    'ids': productIds,
+    if (!includePrice) 'includePrice': false,
+  });
+
+  /// Records a customer request for an item that was not found in stock.
+  Future<void> addRequestedItem({required String name, String? notes}) async {
+    await api.post('/requested-items', {
+      'name': name.trim(),
+      if ((notes ?? '').trim().isNotEmpty) 'notes': notes!.trim(),
+    });
+    await refresh();
+  }
+
+  /// Increments how many times customers asked for a pending requested item.
+  Future<void> incrementRequestedItem(String id) async {
+    await api.post('/requested-items/$id/increment');
+    await refresh();
+  }
+
+  /// Updates a requested item (name, notes, or owner status change).
+  Future<void> updateRequestedItem(
+    String id,
+    Map<String, dynamic> body,
+  ) async {
+    await api.patch('/requested-items/$id', body);
+    await refresh();
+  }
+
+  /// Deletes a requested item.
+  Future<void> deleteRequestedItem(String id) async {
+    await api.delete('/requested-items/$id');
+    await refresh();
+  }
+
+  /// Lists stock transfers involving the active shop (owner only).
+  Future<List<Map<String, dynamic>>> loadTransfers() async {
+    final rows = await api.get('/transfers');
+    return [
+      for (final row in rows as List) Map<String, dynamic>.from(row as Map),
+    ];
+  }
+
+  /// Transfers stock from the active shop to another shop owned by this user.
+  Future<void> transferProducts({
+    required String toShopId,
+    required List<Map<String, dynamic>> items,
+    String? notes,
+  }) async {
+    await api.post('/transfers', {
+      'toShopId': toShopId,
+      'items': items,
+      if ((notes ?? '').trim().isNotEmpty) 'notes': notes!.trim(),
+    });
+    await refresh();
+  }
 
   Future<void> _applySession(Map response) async {
     api.token = response['accessToken'] as String;
@@ -458,6 +524,7 @@ class AppState extends ChangeNotifier {
     _serverSales = [];
     purchases = [];
     expenses = [];
+    requestedItems = [];
     shops = [];
     ownedShopCount = 0;
     topProductIds = [];
@@ -477,6 +544,7 @@ class AppState extends ChangeNotifier {
       _serverSales = [];
       purchases = [];
       expenses = [];
+      requestedItems = [];
       notifyListeners();
       return;
     }
@@ -510,6 +578,7 @@ class AppState extends ChangeNotifier {
         api.get('/shops/me/subscription'),
         api.get('/shops/mine'),
         api.get('/sales/top-products'),
+        api.get('/requested-items'),
       ]);
       _serverProducts = List<dynamic>.from(results[0] as List);
       _serverSales = List<dynamic>.from(results[1] as List);
@@ -518,6 +587,7 @@ class AppState extends ChangeNotifier {
       subscription = Map<String, dynamic>.from(results[3] as Map);
       _applyShops(results[4]);
       _applyTopProducts(results[5]);
+      requestedItems = List<dynamic>.from(results[6] as List);
       purchases = [];
       expenses = [];
       return;
@@ -532,6 +602,7 @@ class AppState extends ChangeNotifier {
       api.get('/shops/me/subscription'),
       api.get('/shops/mine'),
       api.get('/sales/top-products'),
+      api.get('/requested-items'),
     ]);
     categories = List<dynamic>.from(loadedCategories as List);
     dashboard = Map<String, dynamic>.from(results[0] as Map);
@@ -542,6 +613,7 @@ class AppState extends ChangeNotifier {
     subscription = Map<String, dynamic>.from(results[5] as Map);
     _applyShops(results[6]);
     _applyTopProducts(results[7]);
+    requestedItems = List<dynamic>.from(results[8] as List);
   }
 
   /// Tries the server now. Returns true when it was reached.
@@ -934,6 +1006,7 @@ class AppState extends ChangeNotifier {
   Map<String, dynamic>? get _claims =>
       api.token == null ? null : _claimsFromToken(api.token!);
   String? get _userId => _claims?['sub'] as String?;
+  String? get currentUserId => _userId;
   String? get _shopId => _claims?['shopId'] as String?;
 
   static String _safe(String id) =>
@@ -969,6 +1042,7 @@ class AppState extends ChangeNotifier {
         'sales': _serverSales,
         'purchases': purchases,
         'expenses': expenses,
+        'requestedItems': requestedItems,
         'shops': shops,
         'maxOwnedShops': maxOwnedShops,
         'ownedCount': ownedShopCount,
@@ -996,6 +1070,9 @@ class AppState extends ChangeNotifier {
       _serverSales = List<dynamic>.from(data['sales'] as List);
       purchases = List<dynamic>.from(data['purchases'] as List);
       expenses = List<dynamic>.from(data['expenses'] as List);
+      requestedItems = List<dynamic>.from(
+        data['requestedItems'] as List? ?? const [],
+      );
       _applyShops(data);
       topProductIds = [for (final id in data['topProductIds'] as List) '$id'];
       lastSyncedAt =

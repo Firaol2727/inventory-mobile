@@ -75,5 +75,8 @@
     "description": "Shown when a scan would add more of a product than the shop has in stock.",
     "placeholders": { "name": { "type": "String" }, "count": { "type": "int" } }
   },
-  "salesScanCameraError": "The camera could not be opened. Allow camera access for Koo in the phone's settings."
+  "salesScanCameraError": "The camera could not be opened. Allow camera access for Koo in the phone's settings.",
+  "salesNotFoundRecordRequest": "Item not found? Add to customer requests",
+  "salesRequestAdded": "\"{name}\" added to customer requests",
+  "@salesRequestAdded": { "placeholders": { "name": { "type": "String" } } }
 }

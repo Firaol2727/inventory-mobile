@@ -8,6 +8,34 @@ import '../l10n/l10n.dart';
 import '../widgets/product_photo.dart';
 import '../core/app_state.dart';
 import '../widgets/common.dart';
+import 'requested_items_screen.dart';
+
+/// Opens the add/edit product bottom sheet. [initialName] and [requestedItemId]
+/// are passed when creating a product from a customer request.
+Future<void> showProductFormSheet(
+  BuildContext context,
+  AppState state, {
+  Map<String, dynamic>? product,
+  String? initialName,
+  String? requestedItemId,
+}) async {
+  if (product == null && state.categories.isEmpty) {
+    showMessage(context, context.l10n.inventoryNeedCategory, error: true);
+    return;
+  }
+  await showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Colors.transparent,
+    builder: (_) => _ProductFormSheet(
+      state: state,
+      parentContext: context,
+      product: product,
+      initialName: initialName,
+      requestedItemId: requestedItemId,
+    ),
+  );
+}
 
 class InventoryScreen extends StatefulWidget {
   const InventoryScreen({super.key, required this.state});
@@ -32,16 +60,38 @@ class _InventoryScreenState extends State<InventoryScreen> {
     super.dispose();
   }
 
-  /// Makes a PDF of shelf labels for the products on screen and shares it (print, save or send).
-  Future<void> _printLabels(
+  /// Asks the shop owner whether to include the selling price on the barcode labels,
+  /// then creates and shares the PDF. Staff print with price directly.
+  Future<void> _requestPrintLabels(
     BuildContext context,
     List<String> productIds,
   ) async {
+    var includePrice = true;
+    if (widget.state.isOwner) {
+      final chosen = await showDialog<bool>(
+        context: context,
+        builder: (_) => _PrintLabelsDialog(count: productIds.length),
+      );
+      if (chosen == null || !context.mounted) return;
+      includePrice = chosen;
+    }
+    await _printLabels(context, productIds, includePrice: includePrice);
+  }
+
+  /// Makes a PDF of shelf labels for the products on screen and shares it (print, save or send).
+  Future<void> _printLabels(
+    BuildContext context,
+    List<String> productIds, {
+    bool includePrice = true,
+  }) async {
     final l10n = context.l10n;
     final box = context.findRenderObject() as RenderBox?;
     setState(() => _printing = true);
     try {
-      final bytes = await widget.state.downloadProductLabels(productIds);
+      final bytes = await widget.state.downloadProductLabels(
+        productIds,
+        includePrice: includePrice,
+      );
       final directory = await getTemporaryDirectory();
       final stamp = DateTime.now().toIso8601String().substring(0, 10);
       final file = File('${directory.path}/Koo-product-labels-$stamp.pdf');
@@ -106,14 +156,30 @@ class _InventoryScreenState extends State<InventoryScreen> {
             widget.state.products.length,
             lowCount,
           ),
-          // Everyone can print labels for the products they see; only the owner adds products.
+          // Everyone can record requested items and print labels; only the owner adds products.
           action: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
+              Badge(
+                isLabelVisible: widget.state.pendingRequestCount > 0,
+                label: Text('${widget.state.pendingRequestCount}'),
+                child: IconButton.outlined(
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) =>
+                          RequestedItemsScreen(state: widget.state),
+                    ),
+                  ),
+                  icon: const Icon(Icons.playlist_add_outlined),
+                  tooltip: l10n.inventoryRequestedTooltip,
+                ),
+              ),
+              const SizedBox(width: 8),
               IconButton.outlined(
                 onPressed: _printing || filtered.isEmpty
                     ? null
-                    : () => _printLabels(context, [
+                    : () => _requestPrintLabels(context, [
                         for (final raw in filtered) '${(raw as Map)['id']}',
                       ]),
                 icon: _printing
@@ -221,6 +287,23 @@ class _InventoryScreenState extends State<InventoryScreen> {
                             : l10n.inventoryEmptyStaffMessage,
                         icon: Icons.inventory_2_outlined,
                       ),
+                      if (_search.text.trim().isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 24),
+                          child: OutlinedButton.icon(
+                            onPressed: () => showRequestedItemDialog(
+                              context,
+                              widget.state,
+                              initialName: _search.text.trim(),
+                            ),
+                            icon: const Icon(Icons.playlist_add_rounded),
+                            label: Text(
+                              l10n.inventoryAddToRequested(
+                                _search.text.trim(),
+                              ),
+                            ),
+                          ),
+                        ),
                     ],
                   )
                 : ListView.separated(
@@ -244,19 +327,8 @@ class _InventoryScreenState extends State<InventoryScreen> {
     );
   }
 
-  Future<void> _showProductForm(BuildContext context) async {
-    if (widget.state.categories.isEmpty) {
-      showMessage(context, context.l10n.inventoryNeedCategory, error: true);
-      return;
-    }
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) =>
-          _ProductFormSheet(state: widget.state, parentContext: context),
-    );
-  }
+  Future<void> _showProductForm(BuildContext context) =>
+      showProductFormSheet(context, widget.state);
 
   Future<void> _showProductDetails(
     BuildContext context,
@@ -382,26 +454,41 @@ class _InventoryScreenState extends State<InventoryScreen> {
                 ],
               ),
               const SizedBox(height: 8),
-              TextButton.icon(
-                onPressed: () async {
-                  try {
-                    final rows =
-                        await widget.state.api.get(
-                              '/products/${product['id']}/movements',
-                            )
-                            as List;
-                    if (context.mounted) {
-                      Navigator.pop(sheetContext);
-                      _showMovements(context, product, rows);
-                    }
-                  } catch (e) {
-                    if (context.mounted) {
-                      showMessage(context, e.toString(), error: true);
-                    }
-                  }
-                },
-                icon: const Icon(Icons.history_rounded),
-                label: Text(l10n.inventoryViewHistory),
+              Wrap(
+                spacing: 8,
+                children: [
+                  TextButton.icon(
+                    onPressed: () async {
+                      try {
+                        final rows =
+                            await widget.state.api.get(
+                                  '/products/${product['id']}/movements',
+                                )
+                                as List;
+                        if (context.mounted) {
+                          Navigator.pop(sheetContext);
+                          _showMovements(context, product, rows);
+                        }
+                      } catch (e) {
+                        if (context.mounted) {
+                          showMessage(context, e.toString(), error: true);
+                        }
+                      }
+                    },
+                    icon: const Icon(Icons.history_rounded),
+                    label: Text(l10n.inventoryViewHistory),
+                  ),
+                  TextButton.icon(
+                    onPressed: _printing
+                        ? null
+                        : () {
+                            Navigator.pop(sheetContext);
+                            _requestPrintLabels(context, ['${product['id']}']);
+                          },
+                    icon: const Icon(Icons.print_outlined),
+                    label: Text(l10n.inventoryPrintOneLabel),
+                  ),
+                ],
               ),
             ],
           ],
@@ -833,10 +920,14 @@ class _ProductFormSheet extends StatefulWidget {
     required this.state,
     required this.parentContext,
     this.product,
+    this.initialName,
+    this.requestedItemId,
   });
   final AppState state;
   final BuildContext parentContext;
   final Map<String, dynamic>? product;
+  final String? initialName;
+  final String? requestedItemId;
   @override
   State<_ProductFormSheet> createState() => _ProductFormSheetState();
 }
@@ -957,7 +1048,9 @@ class _ProductFormSheetState extends State<_ProductFormSheet> {
   void initState() {
     super.initState();
     final product = widget.product;
-    _name = TextEditingController(text: product?['name']?.toString() ?? '');
+    _name = TextEditingController(
+      text: product?['name']?.toString() ?? widget.initialName ?? '',
+    );
     _sku = TextEditingController(text: product?['sku']?.toString() ?? '');
     _cost = TextEditingController(text: '${product?['costPrice'] ?? 0}');
     _price = TextEditingController(text: '${product?['sellingPrice'] ?? 0}');
@@ -1105,6 +1198,8 @@ class _ProductFormSheetState extends State<_ProductFormSheet> {
                 'costPrice': double.parse(_cost.text),
                 'sellingPrice': double.parse(_price.text),
                 if (!_isEdit) 'quantity': int.parse(_opening.text),
+                if (!_isEdit && widget.requestedItemId != null)
+                  'requestedItemId': widget.requestedItemId,
                 'reorderLevel': int.parse(_reorder.text),
               };
               final photo = _photo;
@@ -1257,4 +1352,56 @@ class _AdjustmentSheetState extends State<_AdjustmentSheet> {
       ),
     ),
   );
+}
+
+class _PrintLabelsDialog extends StatefulWidget {
+  const _PrintLabelsDialog({required this.count});
+  final int count;
+
+  @override
+  State<_PrintLabelsDialog> createState() => _PrintLabelsDialogState();
+}
+
+class _PrintLabelsDialogState extends State<_PrintLabelsDialog> {
+  bool _includePrice = true;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(l10n.inventoryPrintDialogTitle),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.inventoryPrintDialogMessage(widget.count),
+            style: const TextStyle(color: muted, fontSize: 13.5),
+          ),
+          const SizedBox(height: 12),
+          SwitchListTile.adaptive(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.inventoryIncludePrice),
+            subtitle: Text(
+              l10n.inventoryIncludePriceHint,
+              style: const TextStyle(fontSize: 12),
+            ),
+            value: _includePrice,
+            onChanged: (value) => setState(() => _includePrice = value),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l10n.cancel),
+        ),
+        FilledButton.icon(
+          onPressed: () => Navigator.pop(context, _includePrice),
+          icon: const Icon(Icons.print_outlined, size: 18),
+          label: Text(l10n.inventoryPrintAction),
+        ),
+      ],
+    );
+  }
 }

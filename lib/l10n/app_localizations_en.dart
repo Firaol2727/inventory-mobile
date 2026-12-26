@@ -862,6 +862,42 @@ class AppLocalizationsEn extends AppLocalizations {
       'No products in this category yet.';
 
   @override
+  String get inventoryPrintDialogTitle => 'Print barcode labels';
+
+  @override
+  String inventoryPrintDialogMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Preparing $count labels. Do you want to include the selling price?',
+      one: 'Preparing 1 label. Do you want to include the selling price?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inventoryIncludePrice => 'Include selling price';
+
+  @override
+  String get inventoryIncludePriceHint =>
+      'Turn off to print name and barcode only';
+
+  @override
+  String get inventoryPrintAction => 'Print labels';
+
+  @override
+  String get inventoryPrintOneLabel => 'Print barcode';
+
+  @override
+  String inventoryAddToRequested(String query) {
+    return 'Add \"$query\" to requested list';
+  }
+
+  @override
+  String get inventoryRequestedTooltip => 'Customer requests';
+
+  @override
   String get legalTitle => 'Terms and privacy';
 
   @override
@@ -1269,6 +1305,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get moreCategoryAdded => 'Category added';
+
+  @override
+  String get moreCustomerRequests => 'Customer requests';
+
+  @override
+  String moreCustomerRequestsSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items waiting to be stocked',
+      one: '1 item waiting to be stocked',
+      zero: 'Record items customers ask for',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get moreTransferProducts => 'Transfer products';
+
+  @override
+  String get moreTransferProductsSubtitle =>
+      'Move stock from this shop to another shop';
+
+  @override
+  String get morePurchaseRequestsTitle => 'Customer requests to check';
+
+  @override
+  String get morePurchaseRequestsHint =>
+      'Select any requested items included in this purchase';
 
   @override
   String get notificationView => 'View';
@@ -1711,6 +1776,107 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportsCost => 'Cost';
 
   @override
+  String get requestsTitle => 'Customer requests';
+
+  @override
+  String get requestsSubtitle =>
+      'Items customers asked for that were not in stock';
+
+  @override
+  String get requestsFilterPending => 'Pending';
+
+  @override
+  String get requestsFilterPurchased => 'Purchased';
+
+  @override
+  String get requestsFilterAll => 'All';
+
+  @override
+  String get requestsEmptyTitle => 'No requested items';
+
+  @override
+  String get requestsEmptyMessage =>
+      'When a customer asks for something not found, add it here so the owner can buy it.';
+
+  @override
+  String get requestsAddButton => 'Add request';
+
+  @override
+  String get requestsDialogTitle => 'Record requested item';
+
+  @override
+  String get requestsEditDialogTitle => 'Edit requested item';
+
+  @override
+  String get requestsNameLabel => 'Item name';
+
+  @override
+  String get requestsNameHint => 'e.g. AA Batteries, 1L Olive Oil';
+
+  @override
+  String get requestsNotesLabel => 'Notes (optional)';
+
+  @override
+  String get requestsNotesHint => 'Brand, size, or customer details';
+
+  @override
+  String get requestsSaved => 'Request saved';
+
+  @override
+  String get requestsUpdated => 'Request updated';
+
+  @override
+  String get requestsDeleted => 'Request removed';
+
+  @override
+  String requestsAskedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Asked $count times',
+      one: 'Asked 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String requestsAskedBy(String person, String date) {
+    return 'By $person · $date';
+  }
+
+  @override
+  String get requestsAskAgain => '+1 Asked';
+
+  @override
+  String get requestsAskAgainDone => 'Request count updated';
+
+  @override
+  String get requestsAddProduct => 'Add as product';
+
+  @override
+  String get requestsMarkPurchased => 'Mark purchased';
+
+  @override
+  String get requestsDismiss => 'Dismiss';
+
+  @override
+  String get requestsReopen => 'Reopen';
+
+  @override
+  String get requestsStatusPending => 'Pending';
+
+  @override
+  String get requestsStatusPurchased => 'Purchased';
+
+  @override
+  String get requestsStatusDismissed => 'Dismissed';
+
+  @override
+  String requestsLinkedProduct(String name) {
+    return 'Added as $name';
+  }
+
+  @override
   String salesTodaySummary(int count, String total) {
     return '$count today · $total';
   }
@@ -1870,6 +2036,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get salesScanCameraError =>
       'The camera could not be opened. Allow camera access for Koo in the phone\'s settings.';
+
+  @override
+  String get salesNotFoundRecordRequest =>
+      'Item not found? Add to customer requests';
+
+  @override
+  String salesRequestAdded(String name) {
+    return '\"$name\" added to customer requests';
+  }
 
   @override
   String get shopsTitle => 'Your shops';
@@ -2281,6 +2456,82 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get summaryTaxHelpProfit =>
       'Ask your tax office for your rate. Koo works it out as a share of your profit, and a loss counts as zero. Profit tax is usually worked out for the whole year, so check the Year view.';
+
+  @override
+  String get transfersTitle => 'Stock transfers';
+
+  @override
+  String get transfersNew => 'New transfer';
+
+  @override
+  String get transfersNeedTwoShops =>
+      'Create or join another shop in Your shops before transferring products.';
+
+  @override
+  String get transfersEmptyTitle => 'No transfers yet';
+
+  @override
+  String get transfersEmptyMessage =>
+      'Move stock between your shops to balance inventory.';
+
+  @override
+  String transfersSentTo(String shop) {
+    return 'Sent to $shop';
+  }
+
+  @override
+  String transfersReceivedFrom(String shop) {
+    return 'Received from $shop';
+  }
+
+  @override
+  String transfersBy(String person, String date) {
+    return 'By $person · $date';
+  }
+
+  @override
+  String get transfersFromShop => 'From this shop';
+
+  @override
+  String get transfersToShop => 'Destination shop';
+
+  @override
+  String get transfersSelectShop => 'Choose destination shop';
+
+  @override
+  String get transfersNotesLabel => 'Transfer note (optional)';
+
+  @override
+  String get transfersNotesHint => 'Reason or delivery note';
+
+  @override
+  String get transfersSelectProducts => 'Products to transfer';
+
+  @override
+  String get transfersSearchHint => 'Search products in stock';
+
+  @override
+  String get transfersNoStock =>
+      'No products with stock available to transfer.';
+
+  @override
+  String transfersAvailable(int count) {
+    return '$count available';
+  }
+
+  @override
+  String transfersSubmit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Transfer $count units',
+      one: 'Transfer 1 unit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get transfersDone => 'Products transferred';
 
   @override
   String get welcomeSkip => 'Skip';

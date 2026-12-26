@@ -66,5 +66,13 @@
   "inventoryStockUpdated": "ክምችቱ ተስተካክሏል",
   "inventoryAllCategories": "ሁሉም",
   "inventoryProductCount": "{count, plural, =1{1 እቃ} other{{count} እቃዎች}}",
-  "inventoryCategoryEmptyMessage": "በዚህ ምድብ ውስጥ እስካሁን እቃ የለም።"
+  "inventoryCategoryEmptyMessage": "በዚህ ምድብ ውስጥ እስካሁን እቃ የለም።",
+  "inventoryPrintDialogTitle": "የባርኮድ መለያዎችን አትም",
+  "inventoryPrintDialogMessage": "{count, plural, =1{1 መለያ በመዘጋጀት ላይ ነው። የመሸጫ ዋጋው አብሮ ይታተም?} other{{count} መለያዎች በመዘጋጀት ላይ ናቸው። የመሸጫ ዋጋው አብሮ ይታተም?}}",
+  "inventoryIncludePrice": "የመሸጫ ዋጋውን አካትት",
+  "inventoryIncludePriceHint": "ስሙን እና ባርኮዱን ብቻ ለማተም ያጥፉት",
+  "inventoryPrintAction": "መለያዎችን አትም",
+  "inventoryPrintOneLabel": "ባርኮድ አትም",
+  "inventoryAddToRequested": "«{query}» ወደ ተጠየቁ እቃዎች ዝርዝር ጨምር",
+  "inventoryRequestedTooltip": "የደንበኛ ጥያቄዎች"
 }

@@ -849,6 +849,40 @@ class AppLocalizationsAm extends AppLocalizations {
   String get inventoryCategoryEmptyMessage => 'በዚህ ምድብ ውስጥ እስካሁን እቃ የለም።';
 
   @override
+  String get inventoryPrintDialogTitle => 'የባርኮድ መለያዎችን አትም';
+
+  @override
+  String inventoryPrintDialogMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count መለያዎች በመዘጋጀት ላይ ናቸው። የመሸጫ ዋጋው አብሮ ይታተም?',
+      one: '1 መለያ በመዘጋጀት ላይ ነው። የመሸጫ ዋጋው አብሮ ይታተም?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inventoryIncludePrice => 'የመሸጫ ዋጋውን አካትት';
+
+  @override
+  String get inventoryIncludePriceHint => 'ስሙን እና ባርኮዱን ብቻ ለማተም ያጥፉት';
+
+  @override
+  String get inventoryPrintAction => 'መለያዎችን አትም';
+
+  @override
+  String get inventoryPrintOneLabel => 'ባርኮድ አትም';
+
+  @override
+  String inventoryAddToRequested(String query) {
+    return '«$query» ወደ ተጠየቁ እቃዎች ዝርዝር ጨምር';
+  }
+
+  @override
+  String get inventoryRequestedTooltip => 'የደንበኛ ጥያቄዎች';
+
+  @override
   String get legalTitle => 'ውልና ግላዊነት';
 
   @override
@@ -1249,6 +1283,33 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get moreCategoryAdded => 'ምድቡ ተጨምሯል';
+
+  @override
+  String get moreCustomerRequests => 'የደንበኛ ጥያቄዎች';
+
+  @override
+  String moreCustomerRequestsSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count እቃዎች እንዲገዙ ይጠብቃሉ',
+      one: '1 እቃ እንዲገዛ ይጠብቃል',
+      zero: 'ደንበኞች የጠየቁትን እቃ መዝግቡ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get moreTransferProducts => 'እቃ ወደ ሌላ ሱቅ አዘዋውር';
+
+  @override
+  String get moreTransferProductsSubtitle => 'ክምችት ከዚህ ሱቅ ወደ ሌላ ሱቅ ይውሰዱ';
+
+  @override
+  String get morePurchaseRequestsTitle => 'የደንበኞች የተጠየቁ እቃዎች';
+
+  @override
+  String get morePurchaseRequestsHint => 'በዚህ ግዢ ውስጥ የተካተቱ የተጠየቁ እቃዎችን ይምረጡ';
 
   @override
   String get notificationView => 'ይመልከቱ';
@@ -1675,6 +1736,106 @@ class AppLocalizationsAm extends AppLocalizations {
   String get reportsCost => 'የግዢ ዋጋ';
 
   @override
+  String get requestsTitle => 'የደንበኛ ጥያቄዎች';
+
+  @override
+  String get requestsSubtitle => 'ደንበኞች የጠየቋቸውና በክምችት ያልነበሩ እቃዎች';
+
+  @override
+  String get requestsFilterPending => 'በመጠባበቅ ላይ';
+
+  @override
+  String get requestsFilterPurchased => 'የተገዙ';
+
+  @override
+  String get requestsFilterAll => 'ሁሉም';
+
+  @override
+  String get requestsEmptyTitle => 'ምንም የተጠየቀ እቃ የለም';
+
+  @override
+  String get requestsEmptyMessage =>
+      'ደንበኛ ያልተገኘ እቃ ሲጠይቅ፣ ባለቤቱ እንዲገዛው እዚህ ይጨምሩት።';
+
+  @override
+  String get requestsAddButton => 'ጥያቄ ጨምር';
+
+  @override
+  String get requestsDialogTitle => 'የተጠየቀ እቃ መዝግብ';
+
+  @override
+  String get requestsEditDialogTitle => 'የተጠየቀ እቃ አስተካክል';
+
+  @override
+  String get requestsNameLabel => 'የእቃው ስም';
+
+  @override
+  String get requestsNameHint => 'ምሳሌ፦ ባትሪ፣ የወይራ ዘይት';
+
+  @override
+  String get requestsNotesLabel => 'ማስታወሻ (አማራጭ)';
+
+  @override
+  String get requestsNotesHint => 'ብራንድ፣ መጠን ወይም የደንበኛ ዝርዝር';
+
+  @override
+  String get requestsSaved => 'ጥያቄው ተቀምጧል';
+
+  @override
+  String get requestsUpdated => 'ጥያቄው ተስተካክሏል';
+
+  @override
+  String get requestsDeleted => 'ጥያቄው ተወግዷል';
+
+  @override
+  String requestsAskedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ጊዜ ተጠይቋል',
+      one: '1 ጊዜ ተጠይቋል',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String requestsAskedBy(String person, String date) {
+    return 'በ$person · $date';
+  }
+
+  @override
+  String get requestsAskAgain => '+1 ተጠይቋል';
+
+  @override
+  String get requestsAskAgainDone => 'የጥያቄ ብዛቱ ተዘምኗል';
+
+  @override
+  String get requestsAddProduct => 'እንደ አዲስ እቃ ጨምር';
+
+  @override
+  String get requestsMarkPurchased => 'ተገዝቷል በል';
+
+  @override
+  String get requestsDismiss => 'አሰናብት';
+
+  @override
+  String get requestsReopen => 'ዳግም ክፈት';
+
+  @override
+  String get requestsStatusPending => 'በመጠባበቅ ላይ';
+
+  @override
+  String get requestsStatusPurchased => 'ተገዝቷል';
+
+  @override
+  String get requestsStatusDismissed => 'ተሰናብቷል';
+
+  @override
+  String requestsLinkedProduct(String name) {
+    return 'እንደ $name ተጨምሯል';
+  }
+
+  @override
   String salesTodaySummary(int count, String total) {
     return 'ዛሬ $count · $total';
   }
@@ -1831,6 +1992,14 @@ class AppLocalizationsAm extends AppLocalizations {
   @override
   String get salesScanCameraError =>
       'ካሜራውን መክፈት አልተቻለም። በስልኩ ቅንብር ውስጥ ለKoo የካሜራ ፈቃድ ይስጡ።';
+
+  @override
+  String get salesNotFoundRecordRequest => 'እቃው አልተገኘም? ወደ ደንበኛ ጥያቄዎች ጨምር';
+
+  @override
+  String salesRequestAdded(String name) {
+    return '«$name» ወደ ደንበኛ ጥያቄዎች ተጨምሯል';
+  }
 
   @override
   String get shopsTitle => 'ሱቆችዎ';
@@ -2239,6 +2408,79 @@ class AppLocalizationsAm extends AppLocalizations {
   @override
   String get summaryTaxHelpProfit =>
       'መጠኑን ከታክስ ቢሮዎ ይጠይቁ። Koo ከትርፍዎ ላይ በመቶኛ ያሰላዋል፤ ኪሳራ እንደ ዜሮ ይቆጠራል። የትርፍ ታክስ ብዙውን ጊዜ ለአንድ ዓመት ሙሉ ይሰላል፣ ስለዚህ የዓመቱን እይታ ይመልከቱ።';
+
+  @override
+  String get transfersTitle => 'የክምችት ዝውውሮች';
+
+  @override
+  String get transfersNew => 'አዲስ ዝውውር';
+
+  @override
+  String get transfersNeedTwoShops => 'እቃ ከማዘዋወርዎ በፊት በ«ሱቆችዎ» ውስጥ ሌላ ሱቅ ይፍጠሩ።';
+
+  @override
+  String get transfersEmptyTitle => 'እስካሁን ምንም ዝውውር የለም';
+
+  @override
+  String get transfersEmptyMessage => 'ክምችቱን ለማመጣጠን በሱቆችዎ መካከል እቃዎችን ያዘዋውሩ።';
+
+  @override
+  String transfersSentTo(String shop) {
+    return 'ወደ $shop ተልኳል';
+  }
+
+  @override
+  String transfersReceivedFrom(String shop) {
+    return 'ከ $shop መጥቷል';
+  }
+
+  @override
+  String transfersBy(String person, String date) {
+    return 'በ$person · $date';
+  }
+
+  @override
+  String get transfersFromShop => 'ከዚህ ሱቅ';
+
+  @override
+  String get transfersToShop => 'የሚሄድበት ሱቅ';
+
+  @override
+  String get transfersSelectShop => 'የሚሄድበትን ሱቅ ይምረጡ';
+
+  @override
+  String get transfersNotesLabel => 'የዝውውር ማስታወሻ (አማራጭ)';
+
+  @override
+  String get transfersNotesHint => 'ምክንያት ወይም የማስረከቢያ ማስታወሻ';
+
+  @override
+  String get transfersSelectProducts => 'የሚዘዋወሩ እቃዎች';
+
+  @override
+  String get transfersSearchHint => 'በክምችት ያሉ እቃዎችን ይፈልጉ';
+
+  @override
+  String get transfersNoStock => 'ለማዘዋወር በክምችት ያለ እቃ የለም።';
+
+  @override
+  String transfersAvailable(int count) {
+    return '$count አለ';
+  }
+
+  @override
+  String transfersSubmit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count እቃዎችን አዘዋውር',
+      one: '1 እቃ አዘዋውር',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get transfersDone => 'እቃዎቹ ተዘዋውረዋል';
 
   @override
   String get welcomeSkip => 'ዝለል';

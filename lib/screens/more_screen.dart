@@ -11,10 +11,12 @@ import 'delete_account_screen.dart';
 import 'export_screen.dart';
 import 'legal_screen.dart';
 import 'records_screen.dart';
+import 'requested_items_screen.dart';
 import 'shops_screen.dart';
 import 'staff_performance_screen.dart';
 import 'summary_screen.dart';
 import 'subscription_screen.dart';
+import 'transfers_screen.dart';
 import 'welcome_screen.dart';
 
 class MoreScreen extends StatelessWidget {
@@ -42,6 +44,21 @@ class MoreScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 _ShopsTile(state: state),
+                const SizedBox(height: 8),
+                _OperationTile(
+                  icon: Icons.playlist_add_check_rounded,
+                  title: context.l10n.moreCustomerRequests,
+                  subtitle: context.l10n.moreCustomerRequestsSubtitle(
+                    state.pendingRequestCount,
+                  ),
+                  tint: const Color(0xffe5f2ef),
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => RequestedItemsScreen(state: state),
+                    ),
+                  ),
+                ),
                 const SizedBox(height: 8),
                 _ContactTile(state: state),
                 const SizedBox(height: 8),
@@ -119,6 +136,34 @@ class MoreScreen extends StatelessWidget {
                 subtitle: context.l10n.moreReceivePurchaseSubtitle,
                 tint: const Color(0xfffff0dc),
                 onTap: () => _showPurchase(context),
+              ),
+              const SizedBox(height: 8),
+              _OperationTile(
+                icon: Icons.playlist_add_check_rounded,
+                title: context.l10n.moreCustomerRequests,
+                subtitle: context.l10n.moreCustomerRequestsSubtitle(
+                  state.pendingRequestCount,
+                ),
+                tint: const Color(0xffe5f2ef),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => RequestedItemsScreen(state: state),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              _OperationTile(
+                icon: Icons.swap_horiz_rounded,
+                title: context.l10n.moreTransferProducts,
+                subtitle: context.l10n.moreTransferProductsSubtitle,
+                tint: const Color(0xffe7eef8),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => TransfersScreen(state: state),
+                  ),
+                ),
               ),
               const SizedBox(height: 8),
               _OperationTile(
@@ -261,6 +306,7 @@ class _PurchaseFormState extends State<_PurchaseForm> {
   final _notes = TextEditingController();
   final Map<String, int> _counts = {};
   final Map<String, TextEditingController> _costs = {};
+  final Set<String> _fulfilledRequestIds = {};
 
   @override
   void dispose() {
@@ -281,6 +327,10 @@ class _PurchaseFormState extends State<_PurchaseForm> {
 
   @override
   Widget build(BuildContext context) {
+    final pendingRequests = widget.state.requestedItems
+        .whereType<Map>()
+        .where((item) => item['status'] == 'PENDING')
+        .toList();
     final chosen = _counts.entries.where((entry) => entry.value > 0).toList();
     final total = chosen.fold<double>(0, (sum, entry) {
       final product =
@@ -314,6 +364,64 @@ class _PurchaseFormState extends State<_PurchaseForm> {
             ),
           ),
           const SizedBox(height: 15),
+          if (pendingRequests.isNotEmpty) ...[
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: const Color(0xffeef6f4),
+                borderRadius: BorderRadius.circular(15),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.l10n.morePurchaseRequestsTitle,
+                    style: const TextStyle(
+                      color: ink,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 13.5,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    context.l10n.morePurchaseRequestsHint,
+                    style: const TextStyle(color: muted, fontSize: 11.5),
+                  ),
+                  const SizedBox(height: 6),
+                  for (final req in pendingRequests)
+                    CheckboxListTile(
+                      dense: true,
+                      contentPadding: EdgeInsets.zero,
+                      controlAffinity: ListTileControlAffinity.leading,
+                      value: _fulfilledRequestIds.contains('${req['id']}'),
+                      onChanged: (checked) => setState(() {
+                        final id = '${req['id']}';
+                        if (checked == true) {
+                          _fulfilledRequestIds.add(id);
+                        } else {
+                          _fulfilledRequestIds.remove(id);
+                        }
+                      }),
+                      title: Text(
+                        '${req['name']} (×${req['requestCount'] ?? 1})',
+                        style: const TextStyle(
+                          color: ink,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      subtitle: '${req['notes'] ?? ''}'.trim().isEmpty
+                          ? null
+                          : Text(
+                              '${req['notes']}',
+                              style: const TextStyle(fontSize: 11.5),
+                            ),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+          ],
           Text(
             context.l10n.moreDeliveredItems,
             style: const TextStyle(color: ink, fontWeight: FontWeight.w700),
@@ -444,6 +552,8 @@ class _PurchaseFormState extends State<_PurchaseForm> {
                         await widget.state.api.post('/purchases', {
                           'supplier': supplier,
                           if (notes.isNotEmpty) 'notes': notes,
+                          if (_fulfilledRequestIds.isNotEmpty)
+                            'requestedItemIds': _fulfilledRequestIds.toList(),
                           'items': items,
                         });
                         await widget.state.refresh();

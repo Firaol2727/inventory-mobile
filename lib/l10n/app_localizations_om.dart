@@ -875,6 +875,43 @@ class AppLocalizationsOm extends AppLocalizations {
       'Gosa kana keessa ammaaf meeshaan hin jiru.';
 
   @override
+  String get inventoryPrintDialogTitle => 'Mallattoo baarkoodii maxxansi';
+
+  @override
+  String inventoryPrintDialogMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Mallattoon $count qophaa\'aa jira. Gatiin gurgurtaa irratti haa maxxanfamuu?',
+      one:
+          'Mallattoon 1 qophaa\'aa jira. Gatiin gurgurtaa irratti haa maxxanfamuu?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inventoryIncludePrice => 'Gatii gurgurtaa dabali';
+
+  @override
+  String get inventoryIncludePriceHint =>
+      'Maqaa fi baarkoodii qofa maxxansuuf cufi';
+
+  @override
+  String get inventoryPrintAction => 'Mallattoo maxxansi';
+
+  @override
+  String get inventoryPrintOneLabel => 'Baarkoodii maxxansi';
+
+  @override
+  String inventoryAddToRequested(String query) {
+    return '\"$query\" gara tarree gaaffii maamiltootaatti dabali';
+  }
+
+  @override
+  String get inventoryRequestedTooltip => 'Gaaffii maamiltootaa';
+
+  @override
   String get legalTitle => 'Haala fi iccitii';
 
   @override
@@ -1293,6 +1330,35 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get moreCategoryAdded => 'Gosni dabalameera';
+
+  @override
+  String get moreCustomerRequests => 'Gaaffii maamiltootaa';
+
+  @override
+  String moreCustomerRequestsSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Meeshaaleen $count bitamuu eegaa jiru',
+      one: 'Meeshaan 1 bitamuu eegaa jira',
+      zero: 'Meeshaalee maamiltoonni gaafatan galmeessaa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get moreTransferProducts => 'Meeshaa gara suuqii biraatti dabarsi';
+
+  @override
+  String get moreTransferProductsSubtitle =>
+      'Kuusaa suuqii kana irraa gara suuqii biraatti geessaa';
+
+  @override
+  String get morePurchaseRequestsTitle => 'Gaaffii maamiltootaa ilaalamu';
+
+  @override
+  String get morePurchaseRequestsHint =>
+      'Meeshaalee gaafataman bittaa kana keessatti hammataman filadhaa';
 
   @override
   String get notificationView => 'Ilaali';
@@ -1735,6 +1801,107 @@ class AppLocalizationsOm extends AppLocalizations {
   String get reportsCost => 'Gatii bittaa';
 
   @override
+  String get requestsTitle => 'Gaaffii maamiltootaa';
+
+  @override
+  String get requestsSubtitle =>
+      'Meeshaalee maamiltoonni gaafatanii kuusaa keessatti hin argamne';
+
+  @override
+  String get requestsFilterPending => 'Eegaa jira';
+
+  @override
+  String get requestsFilterPurchased => 'Bitameera';
+
+  @override
+  String get requestsFilterAll => 'Hunda';
+
+  @override
+  String get requestsEmptyTitle => 'Meeshaan gaafatame hin jiru';
+
+  @override
+  String get requestsEmptyMessage =>
+      'Maamilli meeshaa hin argamne yoo gaafate, abbaan suuqii akka bituuf asitti dabalaa.';
+
+  @override
+  String get requestsAddButton => 'Gaaffii dabali';
+
+  @override
+  String get requestsDialogTitle => 'Meeshaa gaafatame galmeessi';
+
+  @override
+  String get requestsEditDialogTitle => 'Meeshaa gaafatame gulaali';
+
+  @override
+  String get requestsNameLabel => 'Maqaa meeshaa';
+
+  @override
+  String get requestsNameHint => 'Fkn: Baatirii AA, Zayita ejersaa';
+
+  @override
+  String get requestsNotesLabel => 'Yaadannoo (dirqama miti)';
+
+  @override
+  String get requestsNotesHint => 'Gosa, hanga ykn odeeffannoo maamilaa';
+
+  @override
+  String get requestsSaved => 'Gaaffiin olkaa\'ameera';
+
+  @override
+  String get requestsUpdated => 'Gaaffiin haaromfameera';
+
+  @override
+  String get requestsDeleted => 'Gaaffiin haqameera';
+
+  @override
+  String requestsAskedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Yeroo $count gaafatame',
+      one: 'Yeroo 1 gaafatame',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String requestsAskedBy(String person, String date) {
+    return '$person · $date';
+  }
+
+  @override
+  String get requestsAskAgain => '+1 Gaafatame';
+
+  @override
+  String get requestsAskAgainDone => 'Baay\'inni gaaffii haaromeera';
+
+  @override
+  String get requestsAddProduct => 'Akka meeshaa haaraatti dabali';
+
+  @override
+  String get requestsMarkPurchased => 'Bitameera jedhi';
+
+  @override
+  String get requestsDismiss => 'Dhiisi';
+
+  @override
+  String get requestsReopen => 'Deebisi';
+
+  @override
+  String get requestsStatusPending => 'Eegaa jira';
+
+  @override
+  String get requestsStatusPurchased => 'Bitameera';
+
+  @override
+  String get requestsStatusDismissed => 'Dhiifameera';
+
+  @override
+  String requestsLinkedProduct(String name) {
+    return 'Akka ${name}tti dabalameera';
+  }
+
+  @override
   String salesTodaySummary(int count, String total) {
     return 'Har\'a $count · $total';
   }
@@ -1895,6 +2062,15 @@ class AppLocalizationsOm extends AppLocalizations {
   @override
   String get salesScanCameraError =>
       'Kaameraan banamuu hin dandeenye. Qindaa\'ina bilbilaa keessatti Koo\'f eeyyama kaameraa kenni.';
+
+  @override
+  String get salesNotFoundRecordRequest =>
+      'Meeshaan hin argamnee? Gara gaaffii maamiltootaatti dabali';
+
+  @override
+  String salesRequestAdded(String name) {
+    return '\"$name\" gara gaaffii maamiltootaatti dabalameera';
+  }
 
   @override
   String get shopsTitle => 'Suuqiiwwan keessan';
@@ -2309,6 +2485,81 @@ class AppLocalizationsOm extends AppLocalizations {
   @override
   String get summaryTaxHelpProfit =>
       'Safartuu ofiisii taaksii keessanii gaafadhaa. Koo bu\'aa keessan irraa dhibbeentaan herregaa; hanqinni akka zeeroo ilaalama. Taaksiin bu\'aa yeroo baay\'ee waggaa guutuuf herregama, kanaaf kan waggaa ilaalaa.';
+
+  @override
+  String get transfersTitle => 'Dabarsa kuusaa';
+
+  @override
+  String get transfersNew => 'Dabarsa haaraa';
+
+  @override
+  String get transfersNeedTwoShops =>
+      'Meeshaa dabarsuu dura Suuqiiwwan keessan keessatti suuqii biraa uumaa.';
+
+  @override
+  String get transfersEmptyTitle => 'Ammaaf dabarsi hin jiru';
+
+  @override
+  String get transfersEmptyMessage =>
+      'Kuusaa wal madaalchisuuf suuqiiwwan keessan gidduutti meeshaa dabarsaa.';
+
+  @override
+  String transfersSentTo(String shop) {
+    return 'Gara ${shop}tti ergame';
+  }
+
+  @override
+  String transfersReceivedFrom(String shop) {
+    return '$shop irraa dhufe';
+  }
+
+  @override
+  String transfersBy(String person, String date) {
+    return '$person · $date';
+  }
+
+  @override
+  String get transfersFromShop => 'Suuqii kana irraa';
+
+  @override
+  String get transfersToShop => 'Suuqii itti ergamu';
+
+  @override
+  String get transfersSelectShop => 'Suuqii itti ergamu filadhaa';
+
+  @override
+  String get transfersNotesLabel => 'Yaadannoo dabarsaa (dirqama miti)';
+
+  @override
+  String get transfersNotesHint => 'Sababa ykn yaadannoo geessuu';
+
+  @override
+  String get transfersSelectProducts => 'Meeshaalee dabarsaman';
+
+  @override
+  String get transfersSearchHint => 'Meeshaalee kuusaa keessa jiran barbaadaa';
+
+  @override
+  String get transfersNoStock => 'Meeshaan dabarsamu kuusaa keessa hin jiru.';
+
+  @override
+  String transfersAvailable(int count) {
+    return '$count jira';
+  }
+
+  @override
+  String transfersSubmit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Meeshaalee $count dabarsi',
+      one: 'Meeshaa 1 dabarsi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get transfersDone => 'Meeshaaleen dabarsamaniiru';
 
   @override
   String get welcomeSkip => 'Irra darbi';
